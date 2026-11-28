@@ -1,0 +1,74 @@
+CARTELLA IMMAGINI (300px x 200px in formato .png)
+====================================================
+Inserisci in questa cartella:
+1) logo.png (il logo dell'app Pasta Master)
+2) Tutte le seguenti immagini dei formati di pasta:
+
+- Caserecce.png
+- bucatini.png
+- capellini.png
+- castellane.png
+- cellentani.png
+- conchiglie_rigate.png
+- conchigliette.png
+- corallini.png
+- ditali_lisci.png
+- ditalini_rigati.png
+- ditaloni_lisci.png
+- ditaloni_rigati.png
+- farfalle-INT.png
+- farfalle.png
+- fusilli-BRO.png
+- fusilli-INT.png
+- fusilli-SG.png
+- fusilli.png
+- fusilli_bucati.png
+- fusilloni-BRO.png
+- gnocchetti_sardi.png
+- gnocchi.png
+- gramigna.png
+- linguine-BRO.png
+- linguine-INT.png
+- linguine.png
+- lumachine.png
+- mezze_maniche-BRO.png
+- mezze_maniche.png
+- mezze_penne_rigate-BRO.png
+- mezze_penne_rigate-INT.png
+- mezze_penne_rigate.png
+- midolline.png
+- mini_farfalle.png
+- orecchiette.png
+- pasta_mista.png
+- penne_lisce.png
+- penne_rigate-BRO.png
+- penne_rigate-INT.png
+- penne_rigate-SG.png
+- penne_rigate.png
+- pennette_rigate.png
+- pipe_rigate.png
+- pipette_rigate.png
+- puntine.png
+- reginette.png
+- rigatoni.png
+- risoni.png
+- sedani_rigati.png
+- sedanini_rigati.png
+- spaghetti-BRO.png
+- spaghetti-INT.png
+- spaghetti-SG.png
+- spaghetti.png
+- spaghetti_grossi.png
+- spaghetti_quadrati-BRO.png
+- spaghetti_tagliati.png
+- spaghettini.png
+- spaghettoni-BRO.png
+- spaghettoni.png
+- tagliatelle.png
+- tempestine.png
+- tortiglioni-BRO.png
+- tortiglioni-INT.png
+- tortiglioni-SG.png
+- tortiglioni.png
+- trofie.png
+- ziti_tagliati.png
