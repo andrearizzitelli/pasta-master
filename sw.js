@@ -1,4 +1,4 @@
-const CACHE_NAME = "pasta-master-v1";
+const CACHE_NAME = "pasta-master-v2";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
