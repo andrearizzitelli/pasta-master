@@ -92,7 +92,7 @@
 <body class="min-h-screen flex flex-col justify-between selection:bg-amber-200">
 
     <!-- =====================================================================
-         SEZIONE 1: CONFIGURAZIONE FACILE (COLORI E FRASI MOTIVAZIONALI)
+         SEZIONE 1: CONFIGURAZIONE FACILE (COLORI, DIPENDENTI E FRASI MOTIVAZIONALI)
          ===================================================================== -->
     <script id="app-config-script">
         const APP_CONFIG = {
@@ -108,8 +108,40 @@
             },
             // Logo dell'app (nella cartella img/)
             logoPath: "img/logo.png",
+
+            // Liste per generare nomi casuali di dipendenti Barilla
+            clienti: {
+                nomi: [
+                    "Gianmaria", "Ubaldo", "Artemio", "Ermenegildo", "Giangiacomo",
+                    "Aristide", "Alvaro", "Teodoro", "Barnaba", "Sigismondo",
+                    "Evaristo", "Calogero", "Pantaleo", "Severino", "Mario Pio",
+                    "Piersilvio", "Luca", "Luciano", "Maurizio", "Gianluca",
+                    "Pippo", "Pierpiero", "Gennaro", "Ciro", "Vito", "Donato",
+                    "Oronzo", "Manuel", "Jimmy", "Pasquale", "Enzo", "Felice",
+                    "Carcarlo", "Mario Pio", "Guido Maria", "Gianbruno", "Marlon",
+                    "Kevin", "Chanel", "Jessica", "Nathan", "Michael", "Achille",
+                    "Margherita", "Cleopatra", "Ginevra", "Anastasia", "Guendalina",
+                    "Ortensia", "Filomena", "Brunilde", "Domitilla", "Caterina",
+                    "Olimpia", "Isabella", "Beatrice", "Penelope", "Fiorenza", 
+                    "Ortensia", "Eufemia", "Cunegonda", "Gelsomina", "Genoveffa", 
+                    "Addolorata", "Teodolinda", "Ermenegilda", "Consolata", "Allegra", 
+                ],
+                cognomi: [
+                    "Cipollino", "Biscotto", "Sbadiglio", "Forchetta", "Pravettoni",
+                    "Vacanza", "Imperatore", "Scolapasta", "Pappardella", "Berlusconi",
+                    "Cotto", "Baffone", "Schifone", "Senzaquattrini", "Grissini",
+                    "Fagiolini", "Farfallone", "Maltagliati", "Capellone", "Scoppiato",
+                    "Zuppetta", "Inbrodo", "Carciofo", "Ortica", "Frollini", "Panzerotti", 
+                    "Cavatappi", "Strozzapreti", "Battipanni", "Tagliolini", "Vitali", 
+                    "Baudo", "Sassaroli", "Cicerchia", "Catone", "Calboni", "Filini", 
+                    "Fantoni", "Cavallo", "La Pezza", "Baudaffi", "Pettinari", "Brega", 
+                    "Corleone", "Mazzanti Vien dal Mare", "Balabam", "Barambani", "Semenzara", 
+                    "Maria Ricciardelli", "Di Traverso", "Sbilenco", "Della Muffa", "Di Sbieco", 
+                    "Esposito", "Brambilla", "Fumagalli", "Cacace", "Scognamiglio", "Zappalà",
+                ]
+            },
             
-            // Frasi motivazionali per i quiz (20 domande)
+            // Frasi motivazionali per i quiz (12 domande)
             frasiQuiz: {
                 perfetto: [
                     "Zero errori, devo stringerti la mano! Sei un vero Pasta Master!",
@@ -133,22 +165,25 @@
                 ]
             },
 
-            // Frasi motivazionali per la Simulazione Bolla
+            // Frasi motivazionali per la Simulazione Bolla ({NOME} viene sostituito col nome casuale del dipendente)
             frasiBolla: {
                 perfetto: [
-                    "Zero errori, il cliente è soddisfatto, devo stringerti la mano!",
-                    "Bolla evasa alla perfezione! Pesatura e scelta dei formati impeccabili!",
-                    "Il cliente era così contento che ti ha lasciato la mancia, complimenti!"
+                    "Scatolone perfetto! {NOME} ti manda i complimenti fin dal reparto confezionamento!",
+                    "Zero errori! {NOME} ha controllato ogni singolo pacco con il bilancino ed è rimasto senza parole!",
+                    "Capolavoro assoluto! {NOME} ha proposto di intitolarti una linea di trafilatura al bronzo!",
+                    "Bolla evasa con precisione chirurgica! {NOME} dice che neanche il mastro pastaio avrebbe fatto di meglio!"
                 ],
                 buono: [
-                    "Buon lavoro ma ci sono alcuni errori: continua a esercitarti!",
-                    "Sei stato bravo ma puoi fare ancora meglio, continua a esercitarti con i pesi e i pacchi!",
-                    "Buona preparazione dello scatolone, ma controlla bene i pacchi da 500g e il senza glutine!"
+                    "Buon lavoro, ma c'è qualche sbavatura: {NOME} ha dovuto sistemare un paio di pacchi nello scatolone!",
+                    "Ci sei quasi! {NOME} apprezza l'impegno, ma ti consiglia di ricontrollare bene pesi e formati!",
+                    "Scatolone quasi perfetto! {NOME} ha trovato qualche errore, ma dice che con un altro po' di pratica sarai imbattibile!",
+                    "Non male! {NOME} ha chiuso un occhio su quei piccoli errori, ma la prossima volta vuole la perfezione!"
                 ],
                 scarso: [
-                    "Non ne hai azzeccata una, il cliente è arrabbiatissimo! Riprova facendo attenzione ai pesi!",
-                    "Attenzione agli scatoloni! Controlla bene quanti pacchi servono per fare 1 kg!",
-                    "Non ci siamo, serve un ripasso!"
+                    "Cos'hai combinato?! {NOME} è andato a lamentarsi direttamente in direzione con lo scatolone in mano!",
+                    "Disastro in corsia! {NOME} ha aperto lo scatolone e non riusciva a credere ai suoi occhi!",
+                    "Aiuto! {NOME} sta ancora cercando di capire cosa hai messo dentro quel cartone... serve un ripasso urgente!",
+                    "Allarme rosso al magazzino! {NOME} ti ha mandato un biglietto: 'Controlla meglio pesi e formati prima di chiudere lo scatolone!'"
                 ]
             }
         };
@@ -182,7 +217,7 @@
             { id: "mezze_penne_rigate_imu", nome: "Mezze penne rigate IMU", codice: "n.70", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Sugo all'arrabbiata, salsiccia e funghi", img: "img/mezze_penne_rigate.png", desc: "Taglio diagonale e superficie rigata in formato corto e compatto." },
             { id: "midolline", nome: "Midolline", codice: "n.24", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pastina", ricetta: "Passati di verdure, brodo ristretto", img: "img/midolline.png", desc: "Pastina a forma di piccoli semi allungati, ideale per minestrine delicate." },
             { id: "mini_farfalle", nome: "Mini farfalle", codice: "", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pastina", ricetta: "Brodo vegetale, pastina al formaggino o burro", img: "img/mini_farfalle.png", desc: "Versione mignon delle classiche farfalle, ideale per brodi e piatti per bambini." },
-{ id: "pasta_mista", nome: "Pasta mista", codice: "n.54", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Pasta e patate alla napoletana, minestre di legumi", img: "img/pasta_mista.png", desc: "Assortimento di diversi formati corti, perfetto per minestre e pasta e patate." },
+            { id: "pasta_mista", nome: "Pasta mista", codice: "n.54", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Pasta e patate alla napoletana, minestre di legumi", img: "img/pasta_mista.png", desc: "Assortimento di diversi formati corti, perfetto per minestre e pasta e patate." },
             { id: "penne_lisce", nome: "Penne lisce", codice: "n.71", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Penne alla vodka, quattro formaggi, sugo cremoso", img: "img/penne_lisce.png", desc: "Taglio diagonale con superficie esterna liscia, esalta i sughi cremosi." },
             { id: "penne_rigate_imu", nome: "Penne rigate IMU", codice: "n.73", peso: 1000, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Arrabbiata, ragù alla bolognese, pomodoro e basilico", img: "img/penne_rigate.png", desc: "Taglio diagonale e rigatura esterna, uno dei formati più amati in assoluto." },
             { id: "pennette_rigate_imu", nome: "Pennette rigate IMU", codice: "n.72", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Sugo di verdure, pomodoro fresco, pesto leggero", img: "img/pennette_rigate.png", desc: "Penne rigate dal diametro più sottile, delicate e veloci da cuocere." },
@@ -193,8 +228,8 @@
             { id: "risoni", nome: "Risoni", codice: "n.26", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pastina", ricetta: "Minestre di verdure, pasta risottata, insalate fredde", img: "img/risoni.png", desc: "Pastina a forma di chicco di riso, ideale per minestre o risottature." },
             { id: "sedani_rigati_imu", nome: "Sedani rigati IMU", codice: "n.94", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Ragù di carne, funghi porcini, sugo alla boscaiola", img: "img/sedani_rigati.png", desc: "Tubi leggermente curvi e rigati con taglio dritto." },
             { id: "sedanini_rigati", nome: "Sedanini rigati", codice: "n.53", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Pasta e piselli, sughi delicati di verdure", img: "img/sedanini_rigati.png", desc: "Versione più piccola e sottile dei sedani rigati." },
-            { id: "spaghetti", nome: "Spaghetti", codice: "n.5", peso: 1000, categoria: "classici", pack: "plastica", tipo: "Pasta lunga", ricetta: "Pomodoro e basilico, aglio olio e peperoncino, carbonara", img: "img/spaghetti.png", desc: "Il formato simbolo della pasta italiana (confezione in plastica)." },
-            { id: "spaghetti_imu", nome: "Spaghetti IMU", codice: "n.5", peso: 1000, categoria: "classici", pack: "cartoncino", tipo: "Pasta lunga", ricetta: "Pomodoro e basilico, aglio olio e peperoncino, carbonara", img: "img/spaghetti.png", desc: "Il formato simbolo della pasta italiana (confezione in cartoncino IMU)." },
+            { id: "spaghetti", nome: "Spaghetti", codice: "n.5", peso: 1000, categoria: "classici", pack: "plastica", tipo: "Pasta lunga", ricetta: "Pomodoro e basilico, aglio olio e peperoncino, carbonara", img: "img/spaghetti.png", desc: "Il formato simbolo della pasta italiana." },
+            { id: "spaghetti_imu", nome: "Spaghetti IMU", codice: "n.5", peso: 1000, categoria: "classici", pack: "cartoncino", tipo: "Pasta lunga", ricetta: "Pomodoro e basilico, aglio olio e peperoncino, carbonara", img: "img/spaghetti.png", desc: "Il formato simbolo della pasta italiana." },
             { id: "spaghetti_grossi", nome: "Spaghetti grossi", codice: "n.7", peso: 1000, categoria: "classici", pack: "plastica", tipo: "Pasta lunga", ricetta: "Cacio e pepe, carbonara, sughi di pesce corposi", img: "img/spaghetti_grossi.png", desc: "Spaghetti dallo spessore maggiore per una tenuta di cottura ancora più tenace." },
             { id: "spaghetti_tagliati", nome: "Spaghetti tagliati", codice: "n.38", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pastina", ricetta: "Zuppa di lenticchie, pasta e fagioli, minestrone", img: "img/spaghetti_tagliati.png", desc: "Piccoli segmenti di spaghetto pensati per zuppe, minestre e legumi." },
             { id: "spaghettini", nome: "Spaghettini", codice: "n.3", peso: 1000, categoria: "classici", pack: "plastica", tipo: "Pasta lunga", ricetta: "Pomodorini freschi e basilico, sughi veloci di pesce", img: "img/spaghettini.png", desc: "Spaghetti più sottili del n.5, ideali per condimenti leggeri a base di olio o pomodoro fresco." },
@@ -202,44 +237,48 @@
             { id: "tempestine", nome: "Tempestine", codice: "n.21", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pastina", ricetta: "Brodo ristretto, minestrine per bambini", img: "img/tempestine.png", desc: "Micro-sfere di pasta da brodo, tra i formati più minuti." },
             { id: "tortiglioni_imu", nome: "Tortiglioni IMU", codice: "n.83", peso: 1000, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Ragù alla bolognese, salsiccia e funghi, pasta al forno", img: "img/tortiglioni.png", desc: "Grandi tubi con rigatura elicoidale profonda che avvolge il condimento." },
             { id: "ziti_tagliati_imu", nome: "Ziti tagliati IMU", codice: "n.74", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Ragù napoletano alla genovese, timballi al forno", img: "img/ziti_tagliati.png", desc: "Tubi lisci di medio-grande diametro tagliati corti, tradizionali per sughi al forno." },
-// ================= CATEGORIA: SPECIALITA (In ordine alfabetico) =================
-{ id: "cellentani", nome: "Cellentani", codice: "", peso: 500, categoria: "specialita", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Melanzane e salsiccia, pesto e pomodorini", img: "img/cellentani.png", desc: "Tubi rigati avvolti a spirale (cavatappi), divertenti e versatili." },
-{ id: "fusilli_bucati_corti", nome: "Fusilli bucati corti", codice: "n.292", peso: 500, categoria: "specialita", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Ragù napoletano, ricotta e pomodoro", img: "img/fusilli_bucati_corti.png", desc: "Spirali corte e forate al centro, ispirate alla tradizione campana." },
-{ id: "orecchiette", nome: "Orecchiette", codice: "", peso: 500, categoria: "specialita", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Cime di rapa, pomodorini e ricotta marzotica", img: "img/orecchiette.png", desc: "Dischetti concavi ruvidi all'esterno, simbolo della tradizione pugliese." },
-{ id: "reginette", nome: "Reginette", codice: "", peso: 500, categoria: "specialita", pack: "cartoncino", tipo: "Pasta lunga", ricetta: "Ragù di selvaggina o carne, sugo ai funghi", img: "img/reginette.png", desc: "Fettucce lunghe con bordi arricciati a onda che trattengono sughi ricchi." },
-{ id: "tagliatelle", nome: "Tagliatelle", codice: "", peso: 500, categoria: "specialita", pack: "cartoncino", tipo: "Nidi", ricetta: "Ragù alla bolognese, funghi porcini, tartufo", img: "img/tagliatelle.png", desc: "Nastri lunghi e piatti della tradizione emiliana, ideali col ragù alla bolognese." },
-{ id: "trofie", nome: "Trofie", codice: "", peso: 500, categoria: "specialita", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Pesto alla genovese con patate e fagiolini", img: "img/trofie.png", desc: "Bastoncini affusolati e attorcigliati tipici della Liguria, nati per il pesto." },
-// ================= CATEGORIA: AL BRONZO (Tutti 500g, senza numero, ordine alfabetico) =================
-{ id: "fusilli_bro", nome: "Fusilli al bronzo", codice: "", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta corta", ricetta: "Pesto alla genovese, sughi di verdure e speck", img: "img/fusilli-BRO.png", desc: "Trafilati al bronzo per una superficie ruvida e porosa che lega perfettamente il sugo." },
-{ id: "fusilloni_bro", nome: "Fusilloni al bronzo", codice: "", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta corta", ricetta: "Ragù di salsiccia, crema di zucchine e gamberi", img: "img/fusilloni-BRO.png", desc: "Grandi spirali ruvide trafilate al bronzo, di grande presenza nel piatto." },
-{ id: "linguine_bro", nome: "Linguine al bronzo", codice: "", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta lunga", ricetta: "Vongole e bottarga, sugo allo scoglio", img: "img/linguine-BRO.png", desc: "Linguine ruvide e porose grazie alla trafilatura al bronzo." },
-{ id: "mezzi_rigatoni_bro", nome: "Mezzi rigatoni al bronzo", codice: "", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta corta", ricetta: "Amatriciana, carbonara, ragù di manzo", img: "img/mezzi_rigatoni-BRO.png", desc: "Diametro generoso, scanalature molto marcate sulla superficie e consistenza estremamente corposa." },
-{ id: "mezze_penne_rigate_bro", nome: "Mezze penne rigate al bronzo", codice: "", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta corta", ricetta: "Sugo all'arrabbiata, crema di peperoni", img: "img/mezze_penne_rigate-BRO.png", desc: "Mezze penne rigate trafilate al bronzo per trattenere condimenti cremosi." },
-{ id: "penne_rigate_bro", nome: "Penne rigate al bronzo", codice: "", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta corta", ricetta: "Ragù ricco, sugo di pomodoro e pancetta", img: "img/penne_rigate-BRO.png", desc: "Penne rigate dalla rugosità artigianale data dalla trafila in bronzo." },
-{ id: "spaghetti_bro", nome: "Spaghetti al bronzo", codice: "", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta lunga", ricetta: "Spaghetti al pomodoro, cacio e pepe, vongole", img: "img/spaghetti-BRO.png", desc: "Spaghetti ruvidi e opachi, trattengono il sugo come pasta fatta in casa." },
-{ id: "spaghetti_quadrati_bro", nome: "Spaghetti quadrati al bronzo", codice: "", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta lunga", ricetta: "Carbonara, gricia, sughi corposi di carne", img: "img/spaghetti_quadrati-BRO.png", desc: "Spaghetti a sezione quadrata trafilati al bronzo, decisi e corposi." },
-{ id: "spaghettoni_bro", nome: "Spaghettoni al bronzo", codice: "", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta lunga", ricetta: "Cacio e pepe, aglio olio e peperoncino, carbonara", img: "img/spaghettoni-BRO.png", desc: "Spaghettoni spessi e porosi trafilati al bronzo, eccellenti al dente." },
-{ id: "tortiglioni_bro", nome: "Tortiglioni al bronzo", codice: "", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta corta", ricetta: "Ragù di carne, sugo alla boscaiola", img: "img/tortiglioni-BRO.png", desc: "Tortiglioni dall'elevata ruvidità, catturano ogni condimento." },
-// ================= CATEGORIA: INTEGRALI (Tutti 500g, senza numero, ordine alfabetico) =================
-{ id: "farfalle_int", nome: "Farfalle integrali", codice: "", peso: 500, categoria: "integrali", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Zucchine e gamberetti, pesto e pomodorini", img: "img/farfalle-INT.png", desc: "Farfalle ricche di fibre da semola integrale di grano duro." },
-{ id: "fusilli_int", nome: "Fusilli integrali", codice: "", peso: 500, categoria: "integrali", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Verdure grigliate, pesto alla genovese", img: "img/fusilli-INT.png", desc: "Fusilli integrali dal gusto rustico e ricco di fibre." },
-{ id: "linguine_int", nome: "Linguine integrali", codice: "", peso: 500, categoria: "integrali", pack: "cartoncino", tipo: "Pasta lunga", ricetta: "Sugo di pesce spada e melanzane, pomodorini", img: "img/linguine-INT.png", desc: "Linguine da semola integrale, perfette con verdure e sughi leggeri." },
-{ id: "mezze_penne_rigate_int", nome: "Mezze penne rigate integrali", codice: "", peso: 500, categoria: "integrali", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Sugo con broccoli e acciughe, pomodoro fresco", img: "img/mezze_penne_rigate-INT.png", desc: "Mezze penne rigate integrali, ottima tenuta di cottura e alto contenuto di fibre." },
-{ id: "penne_rigate_int", nome: "Penne rigate integrali", codice: "", peso: 500, categoria: "integrali", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Arrabbiata, ragù di verdure, pomodoro e basilico", img: "img/penne_rigate-INT.png", desc: "Penne rigate integrali dal sapore pieno e genuino." },
-{ id: "spaghetti_int", nome: "Spaghetti integrali", codice: "", peso: 500, categoria: "integrali", pack: "cartoncino", tipo: "Pasta lunga", ricetta: "Aglio olio e peperoncino, verdure saltate", img: "img/spaghetti-INT.png", desc: "Spaghetti da semola integrale di grano duro, fonte naturale di fibre." },
-{ id: "tortiglioni_int", nome: "Tortiglioni integrali", codice: "", peso: 500, categoria: "integrali", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Ragù di carne o lenticchie, funghi e ricotta", img: "img/tortiglioni-INT.png", desc: "Tortiglioni integrali corposi e saporiti." },
-// ================= CATEGORIA: SENZA GLUTINE (Tutti 400g, senza numero, ordine alfabetico) =================
-{ id: "fusilli_sg", nome: "Fusilli senza glutine", codice: "", peso: 400, categoria: "senza_glutine", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Pesto, pomodorini e mozzarella, insalate di pasta", img: "img/fusilli-SG.png", desc: "Fusilli preparati con mais e riso, senza glutine, formato da 400g." },
-{ id: "penne_rigate_sg", nome: "Penne rigate senza glutine", codice: "", peso: 400, categoria: "senza_glutine", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Arrabbiata, ragù alla bolognese, pomodoro e basilico", img: "img/penne_rigate-SG.png", desc: "Penne rigate senza glutine dal gusto equilibrato e ottima tenuta, formato da 400g." },
-{ id: "spaghetti_sg", nome: "Spaghetti senza glutine", codice: "", peso: 400, categoria: "senza_glutine", pack: "cartoncino", tipo: "Pasta lunga", ricetta: "Carbonara, vongole, pomodoro e basilico", img: "img/spaghetti-SG.png", desc: "Spaghetti senza glutine di mais e riso, formato da 400g." },
-{ id: "tortiglioni_sg", nome: "Tortiglioni senza glutine", codice: "", peso: 400, categoria: "senza_glutine", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Ragù di carne, salsiccia e funghi, sugo alla Norma", img: "img/tortiglioni-SG.png", desc: "Tortiglioni senza glutine ideali con ogni condimento, formato da 400g." }
+
+            // ================= CATEGORIA: SPECIALITA (In ordine alfabetico) =================
+            { id: "cellentani", nome: "Cellentani", codice: "", peso: 500, categoria: "specialita", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Melanzane e salsiccia, pesto e pomodorini", img: "img/cellentani.png", desc: "Tubi rigati avvolti a spirale (cavatappi), divertenti e versatili." },
+            { id: "fusilli_bucati_corti", nome: "Fusilli bucati corti", codice: "n.292", peso: 500, categoria: "specialita", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Ragù napoletano, ricotta e pomodoro", img: "img/fusilli_bucati_corti.png", desc: "Spirali corte e forate al centro, ispirate alla tradizione campana." },
+            { id: "orecchiette", nome: "Orecchiette", codice: "", peso: 500, categoria: "specialita", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Cime di rapa, pomodorini e ricotta marzotica", img: "img/orecchiette.png", desc: "Dischetti concavi ruvidi all'esterno, simbolo della tradizione pugliese." },
+            { id: "reginette", nome: "Reginette", codice: "", peso: 500, categoria: "specialita", pack: "cartoncino", tipo: "Pasta lunga", ricetta: "Ragù di selvaggina o carne, sugo ai funghi", img: "img/reginette.png", desc: "Fettucce lunghe con bordi arricciati a onda che trattengono sughi ricchi." },
+            { id: "tagliatelle", nome: "Tagliatelle", codice: "", peso: 500, categoria: "specialita", pack: "cartoncino", tipo: "Nidi", ricetta: "Ragù alla bolognese, funghi porcini, tartufo", img: "img/tagliatelle.png", desc: "Nastri lunghi e piatti della tradizione emiliana, ideali col ragù alla bolognese." },
+            { id: "trofie", nome: "Trofie", codice: "", peso: 500, categoria: "specialita", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Pesto alla genovese con patate e fagiolini", img: "img/trofie.png", desc: "Bastoncini affusolati e attorcigliati tipici della Liguria, nati per il pesto." },
+
+            // ================= CATEGORIA: AL BRONZO (Tutti 500g, senza numero, ordine alfabetico) =================
+            { id: "fusilli_bro", nome: "Fusilli al bronzo", codice: "", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta corta", ricetta: "Pesto alla genovese, sughi di verdure e speck", img: "img/fusilli-BRO.png", desc: "Trafilati al bronzo per una superficie ruvida e porosa che lega perfettamente il sugo." },
+            { id: "fusilloni_bro", nome: "Fusilloni al bronzo", codice: "", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta corta", ricetta: "Ragù di salsiccia, crema di zucchine e gamberi", img: "img/fusilloni-BRO.png", desc: "Grandi spirali ruvide trafilate al bronzo, di grande presenza nel piatto." },
+            { id: "linguine_bro", nome: "Linguine al bronzo", codice: "", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta lunga", ricetta: "Vongole e bottarga, sugo allo scoglio", img: "img/linguine-BRO.png", desc: "Linguine ruvide e porose grazie alla trafilatura al bronzo." },
+            { id: "mezzi_rigatoni_bro", nome: "Mezzi rigatoni al bronzo", codice: "", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta corta", ricetta: "Amatriciana, carbonara, ragù di manzo", img: "img/mezzi_rigatoni-BRO.png", desc: "Diametro generoso, scanalature molto marcate sulla superficie e consistenza estremamente corposa." },
+            { id: "mezze_penne_rigate_bro", nome: "Mezze penne rigate al bronzo", codice: "", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta corta", ricetta: "Sugo all'arrabbiata, crema di peperoni", img: "img/mezze_penne_rigate-BRO.png", desc: "Mezze penne rigate trafilate al bronzo per trattenere condimenti cremosi." },
+            { id: "penne_rigate_bro", nome: "Penne rigate al bronzo", codice: "", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta corta", ricetta: "Ragù ricco, sugo di pomodoro e pancetta", img: "img/penne_rigate-BRO.png", desc: "Penne rigate dalla rugosità artigianale data dalla trafila in bronzo." },
+            { id: "spaghetti_bro", nome: "Spaghetti al bronzo", codice: "", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta lunga", ricetta: "Spaghetti al pomodoro, cacio e pepe, vongole", img: "img/spaghetti-BRO.png", desc: "Spaghetti ruvidi e opachi, trattengono il sugo come pasta fatta in casa." },
+            { id: "spaghetti_quadrati_bro", nome: "Spaghetti quadrati al bronzo", codice: "", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta lunga", ricetta: "Carbonara, gricia, sughi corposi di carne", img: "img/spaghetti_quadrati-BRO.png", desc: "Spaghetti a sezione quadrata trafilati al bronzo, decisi e corposi." },
+            { id: "spaghettoni_bro", nome: "Spaghettoni al bronzo", codice: "", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta lunga", ricetta: "Cacio e pepe, aglio olio e peperoncino, carbonara", img: "img/spaghettoni-BRO.png", desc: "Spaghettoni spessi e porosi trafilati al bronzo, eccellenti al dente." },
+            { id: "tortiglioni_bro", nome: "Tortiglioni al bronzo", codice: "", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta corta", ricetta: "Ragù di carne, sugo alla boscaiola", img: "img/tortiglioni-BRO.png", desc: "Tortiglioni dall'elevata ruvidità, catturano ogni condimento." },
+
+            // ================= CATEGORIA: INTEGRALI (Tutti 500g, senza numero, ordine alfabetico) =================
+            { id: "farfalle_int", nome: "Farfalle integrali", codice: "", peso: 500, categoria: "integrali", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Zucchine e gamberetti, pesto e pomodorini", img: "img/farfalle-INT.png", desc: "Farfalle ricche di fibre da semola integrale di grano duro." },
+            { id: "fusilli_int", nome: "Fusilli integrali", codice: "", peso: 500, categoria: "integrali", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Verdure grigliate, pesto alla genovese", img: "img/fusilli-INT.png", desc: "Fusilli integrali dal gusto rustico e ricco di fibre." },
+            { id: "linguine_int", nome: "Linguine integrali", codice: "", peso: 500, categoria: "integrali", pack: "cartoncino", tipo: "Pasta lunga", ricetta: "Sugo di pesce spada e melanzane, pomodorini", img: "img/linguine-INT.png", desc: "Linguine da semola integrale, perfette con verdure e sughi leggeri." },
+            { id: "mezze_penne_rigate_int", nome: "Mezze penne rigate integrali", codice: "", peso: 500, categoria: "integrali", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Sugo con broccoli e acciughe, pomodoro fresco", img: "img/mezze_penne_rigate-INT.png", desc: "Mezze penne rigate integrali, ottima tenuta di cottura e alto contenuto di fibre." },
+            { id: "penne_rigate_int", nome: "Penne rigate integrali", codice: "", peso: 500, categoria: "integrali", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Arrabbiata, ragù di verdure, pomodoro e basilico", img: "img/penne_rigate-INT.png", desc: "Penne rigate integrali dal sapore pieno e genuino." },
+            { id: "spaghetti_int", nome: "Spaghetti integrali", codice: "", peso: 500, categoria: "integrali", pack: "cartoncino", tipo: "Pasta lunga", ricetta: "Aglio olio e peperoncino, verdure saltate", img: "img/spaghetti-INT.png", desc: "Spaghetti da semola integrale di grano duro, fonte naturale di fibre." },
+            { id: "tortiglioni_int", nome: "Tortiglioni integrali", codice: "", peso: 500, categoria: "integrali", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Ragù di carne o lenticchie, funghi e ricotta", img: "img/tortiglioni-INT.png", desc: "Tortiglioni integrali corposi e saporiti." },
+
+            // ================= CATEGORIA: SENZA GLUTINE (Tutti 400g, senza numero, ordine alfabetico) =================
+            { id: "fusilli_sg", nome: "Fusilli senza glutine", codice: "", peso: 400, categoria: "senza_glutine", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Pesto, pomodorini e mozzarella, insalate di pasta", img: "img/fusilli-SG.png", desc: "Fusilli preparati con mais e riso, senza glutine." },
+            { id: "penne_rigate_sg", nome: "Penne rigate senza glutine", codice: "", peso: 400, categoria: "senza_glutine", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Arrabbiata, ragù alla bolognese, pomodoro e basilico", img: "img/penne_rigate-SG.png", desc: "Penne rigate senza glutine dal gusto equilibrato e ottima tenuta." },
+            { id: "spaghetti_sg", nome: "Spaghetti senza glutine", codice: "", peso: 400, categoria: "senza_glutine", pack: "cartoncino", tipo: "Pasta lunga", ricetta: "Carbonara, vongole, pomodoro e basilico", img: "img/spaghetti-SG.png", desc: "Spaghetti senza glutine di mais e riso." },
+            { id: "tortiglioni_sg", nome: "Tortiglioni senza glutine", codice: "", peso: 400, categoria: "senza_glutine", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Ragù di carne, salsiccia e funghi, sugo alla Norma", img: "img/tortiglioni-SG.png", desc: "Tortiglioni senza glutine ideali con ogni condimento." }
         ];
     </script>
 
     <!-- =====================================================================
          HEADER DELL'APPLICAZIONE
          ===================================================================== -->
-    <header class="bg-white/90 backdrop-blur-md border-b border-amber-200 sticky top-0 z-40 shadow-sm">
+    <header class="bg-[#001F5B] border-b-2 border-[#00338D] sticky top-0 z-40 shadow-md">
         <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
             <!-- Logo e Titolo -->
             <button onclick="goHome()" class="flex items-center gap-3 text-left focus:outline-none group">
@@ -250,22 +289,22 @@
                     </div>
                 </div>
                 <div>
-                    <h1 class="text-xl sm:text-2xl font-bold text-amber-700 leading-tight tracking-tight">Pasta Master</h1>
-                    <p class="text-xs text-slate-500 hidden sm:block">Il simulatore della Quota Pasta</p>
+                    <h1 class="text-xl sm:text-2xl font-bold text-white leading-tight tracking-tight">Pasta Master</h1>
+                    <p class="text-xs text-blue-200 hidden sm:block">Il simulatore della Quota Pasta</p>
                 </div>
             </button>
 
             <!-- Controlli Rapidi (Audio, Musica, Home) -->
             <div class="flex items-center gap-1.5 sm:gap-2">
-                <button id="btn-toggle-sfx" onclick="toggleSFX()" title="Attiva/Disattiva Effetti Sonori" class="p-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition text-sm font-medium flex items-center gap-1">
+                <button id="btn-toggle-sfx" onclick="toggleSFX()" title="Attiva/Disattiva Effetti Sonori" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 transition text-sm font-medium flex items-center gap-1">
                     <span id="icon-sfx">🔊</span>
                     <span class="hidden md:inline">Suoni</span>
                 </button>
-                <button id="btn-toggle-music" onclick="toggleMusic()" title="Attiva/Disattiva Musica di sottofondo" class="p-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition text-sm font-medium flex items-center gap-1">
+                <button id="btn-toggle-music" onclick="toggleMusic()" title="Attiva/Disattiva Musica di sottofondo" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 transition text-sm font-medium flex items-center gap-1">
                     <span id="icon-music">🎵</span>
                     <span class="hidden md:inline">Musica: OFF</span>
                 </button>
-                <button id="btn-home-nav" onclick="goHome()" class="hidden p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold transition flex items-center gap-1">
+                <button id="btn-home-nav" onclick="goHome()" class="hidden p-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-900 text-sm font-bold transition flex items-center gap-1 shadow-xs">
                     <span>🏠</span>
                     <span class="hidden sm:inline">Menu</span>
                 </button>
@@ -281,14 +320,15 @@
     </main>
 
     <!-- =====================================================================
-         FOOTER FISSO COME RICHIESTO
+         FOOTER
          ===================================================================== -->
     <footer class="bg-white border-t border-amber-200 py-5 px-4 text-center text-sm text-slate-600 mt-8">
       <div class="max-w-4xl mx-auto flex flex-col items-center justify-center gap-2">
-          <p class="font-medium text-slate-700">
-            Training Formati & Ordini • Ideata da Andrea Rizzitelli – Job Coach
-          </p>
-          <div class="flex items-center justify-center gap-2 text-slate-500">
+          <div class="font-medium text-slate-700 leading-snug">
+              <p class="font-semibold text-amber-800">Training Formati &amp; Ordini</p>
+              <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Ideato da Andrea Rizzitelli <span class="whitespace-nowrap">– Job Coach</span></p>
+          </div>
+          <div class="flex items-center justify-center gap-2 text-slate-500 mt-0.5">
               <span>per</span>
                   <a href="https://www.facebook.com/associazioneifun/" 
                      target="_blank" 
@@ -428,9 +468,7 @@
         }
 
         // -------------------- UTILITY IMMAGINI & TAG PACK --------------------
-        // Genera un SVG fallback elegante se l'immagine PNG locale non è ancora presente
         function getFallbackSVG(item) {
-            const label = encodeURIComponent(item.nome);
             const catColor = item.categoria === 'bronzo' ? '#92400e' :
                              item.categoria === 'integrali' ? '#78350f' :
                              item.categoria === 'senza_glutine' ? '#047857' : '#d97706';
@@ -444,12 +482,9 @@
             return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
         }
 
-        // Restituisce l'HTML dell'immagine della pasta con l'eventuale TAG "plastica" o "cartoncino" in alto a sx
         function renderPastaImageHTML(item, forceShowTag = true, customClass = "w-full rounded-xl pasta-card-img") {
-            // Il tag "plastica" o "cartoncino" va mostrato solo per i formati classici (e specialita se hanno pack)
             let tagHTML = '';
-            //if (forceShowTag && item.categoria === 'classici' && item.pack) {
-              if (forceShowTag && item.pack) {
+            if (forceShowTag && item.codice === 'n.5') {
                 const isCarta = item.pack === 'cartoncino';
                 const badgeStyle = isCarta
                     ? 'bg-amber-800 text-amber-50 border-amber-300'
@@ -490,6 +525,14 @@
             return list[Math.floor(Math.random() * list.length)];
         }
 
+        function generateRandomDipendenteBarilla() {
+            const nomi = APP_CONFIG.clienti.nomi;
+            const cognomi = APP_CONFIG.clienti.cognomi;
+            const nome = nomi[Math.floor(Math.random() * nomi.length)];
+            const cognome = cognomi[Math.floor(Math.random() * cognomi.length)];
+            return `${nome} ${cognome}`;
+        }
+
         function shuffleArray(arr) {
             const copy = [...arr];
             for (let i = copy.length - 1; i > 0; i--) {
@@ -514,7 +557,7 @@
                             </span>
                             <h2 class="text-2xl sm:text-4xl font-bold mb-2">Diventa un vero Pasta Master!</h2>
                             <p class="text-amber-50 text-sm sm:text-base">
-                                Scegli una modalità di allenamento per imparare a riconoscere tutti i formati di pasta, i loro codici, i pesi e preparare gli scatoloni dei clienti senza errori.
+                                Scegli una modalità di allenamento per imparare a riconoscere tutti i formati di pasta, i loro codici, i pesi e preparare gli scatoloni dei dipendenti senza errori.
                             </p>
                         </div>
                         <div class="hidden md:flex absolute right-8 top-1/2 -translate-y-1/2 text-8xl opacity-25 select-none">
@@ -586,7 +629,7 @@
                                         <span class="px-2.5 py-1 bg-amber-400/20 text-amber-300 border border-amber-400/40 rounded-lg text-[11px] font-bold uppercase">Simulazione lavoro</span>
                                     </div>
                                     <h4 class="font-display text-lg font-bold text-amber-300">6. Completa la bolla</h4>
-                                    <p class="text-xs text-slate-300 mt-1">Simula l'ordine di un cliente: scegli i formati e calcola quanti pacchi inserire nello scatolone!</p>
+                                    <p class="text-xs text-slate-300 mt-1">Simula la quota pasta di un dipendente Barilla (10–20 formati, max 30 kg): scegli le confezioni e calcola quanti pacchi inserire!</p>
                                 </div>
                                 <span class="mt-4 text-xs font-bold text-amber-300 flex items-center gap-1">Prepara scatolone →</span>
                             </button>
@@ -639,7 +682,6 @@
                 { id: 'senza_glutine', label: 'Senza Glutine' }
             ];
 
-            // Ordiniamo per categoria secondo l'ordine naturale e poi alfabeticamente per nome
             const catOrder = { classici: 1, specialita: 2, bronzo: 3, integrali: 4, senza_glutine: 5 };
             const filtered = PASTA_DATABASE
                 .filter(item => {
@@ -693,9 +735,11 @@
                                             <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">
                                                 ${formatCategoriaLabel(item.categoria)}
                                             </span>
-                                            <span class="text-xs font-extrabold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-md">
-                                                ⚖️ ${formatPeso(item.peso)}
-                                            </span>
+                                            ${item.tipo ? `
+                                                <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">
+                                                    ${item.tipo}
+                                                </span>
+                                            ` : ''}
                                         </div>
                                         <h3 class="font-display text-lg font-bold text-slate-800 mt-1">
                                             ${item.nome} ${item.codice ? `<span class="text-amber-600">(${item.codice})</span>` : ''}
@@ -707,11 +751,11 @@
                                             </p>
                                         ` : ''}
                                     </div>
-                                    ${item.tipo ? `
-                                        <div class="mt-3 pt-2 border-t border-slate-100 flex items-center text-xs text-slate-600">
-                                            <span>Tipologia: <strong class="text-amber-800">${item.tipo}</strong></span>
+                                    <div class="mt-3 pt-2.5 border-t border-slate-100">
+                                        <div class="w-full text-center text-xs px-3 py-1.5 rounded-md border ${item.pack === 'plastica' ? 'bg-sky-100 text-sky-900 border-sky-200' : 'bg-amber-100 text-amber-900 border-amber-200'}">
+                                            Confezione ${item.pack ? `in <strong>${item.pack}</strong> ` : ''}da <strong>${formatPeso(item.peso)}</strong>
                                         </div>
-                                    ` : ''}
+                                    </div>
                                 </div>
                             </div>
                         `).join('')}
@@ -754,10 +798,8 @@
 
         function generateSingleQuestion(type) {
             if (type === 'associa_codice') {
-                // Solo paste che hanno un codice numerico
                 const withCode = PASTA_DATABASE.filter(p => p.codice && p.codice.trim() !== "");
                 const target = withCode[Math.floor(Math.random() * withCode.length)];
-                // Distrattori con nomi diversi
                 const others = shuffleArray(withCode.filter(p => p.nome !== target.nome)).slice(0, 3);
                 const options = shuffleArray([target, ...others]);
                 return { type, target, options };
@@ -765,7 +807,6 @@
 
             if (type === 'ricorda_peso') {
                 const target = PASTA_DATABASE[Math.floor(Math.random() * PASTA_DATABASE.length)];
-                // Le opzioni di peso possibili nell'app sono 400g, 500g, 1 kg (+ 250g come 4a opzione didattica)
                 const options = [
                     { label: "400 g (Senza Glutine)", value: 400 },
                     { label: "500 g (Mezzo chilo)", value: 500 },
@@ -777,7 +818,6 @@
 
             if (type === 'indovina_nome' || type === 'trova_forma') {
                 const target = PASTA_DATABASE[Math.floor(Math.random() * PASTA_DATABASE.length)];
-                // Se target è spaghetti o spaghetti_imu, includiamo volentieri l'altro tra i distrattori per allenare la distinzione carta/plastica!
                 let pool = PASTA_DATABASE.filter(p => p.id !== target.id);
                 let distractors = [];
                 if (target.id === 'spaghetti') {
@@ -932,7 +972,6 @@
                 </div>`;
             }
 
-            // Box feedback immediato dopo la scelta
             let feedbackBanner = '';
             if (quizState.answered) {
                 const isRight = checkQuestionCorrect(q, quizState.selectedOptionIndex);
@@ -1066,66 +1105,73 @@
             `;
         }
 
-        // -------------------- MODALITÀ 6: SIMULAZIONE BOLLA CLIENTE --------------------
+        // -------------------- MODALITÀ 6: SIMULAZIONE BOLLA QUOTA PASTA --------------------
         let bollaState = null;
 
         function startBollaSimulation() {
             playSound('click');
             document.getElementById('btn-home-nav').classList.remove('hidden');
 
-            // Generiamo una bolla realistica:
-            // - Totale complessivo <= 30 kg
-            // - Gli ultimi formati della bolla sono SEMPRE "al bronzo" (totale al bronzo <= 10 kg)
-            // - Prime righe: formati classici, specialita, integrali o senza glutine (max 20 kg)
+            // Generiamo una bolla realistica con 10 - 20 formati diversi e peso totale MAI superiore a 30 kg
+            const MAX_TOTAL_KG = 30;
+            const totalTargetLines = Math.floor(Math.random() * 11) + 10; // da 10 a 20 righe
+
             const nonBronzoPool = shuffleArray(PASTA_DATABASE.filter(p => p.categoria !== 'bronzo'));
             const bronzoPool = shuffleArray(PASTA_DATABASE.filter(p => p.categoria === 'bronzo'));
 
-            const orderLines = [];
-            let standardKgTotal = 0;
-            const numStandardLines = 4; // 4 formati standard/integrali/SG
+            // Gli ultimi formati della bolla sono SEMPRE "al bronzo" (da 2 a 3 righe al bronzo in coda)
+            const numBronzoLines = Math.min(bronzoPool.length, Math.floor(Math.random() * 2) + 2); // 2 o 3 righe al bronzo
+            const numStandardLines = Math.min(nonBronzoPool.length, totalTargetLines - numBronzoLines);
 
-            for (let i = 0; i < numStandardLines && i < nonBronzoPool.length; i++) {
-                const item = nonBronzoPool[i];
-                // Scegliamo kg richiesti tra 2, 3, 4 o 5 kg rispettando il tetto di 20 kg per lasciare spazio al bronzo
-                const possibleKgs = [2, 3, 4, 5].filter(k => standardKgTotal + k <= 20);
-                if (possibleKgs.length === 0) break;
-                const reqKg = possibleKgs[Math.floor(Math.random() * possibleKgs.length)];
-                standardKgTotal += reqKg;
+            const selectedItems = [
+                ...nonBronzoPool.slice(0, numStandardLines),
+                ...bronzoPool.slice(0, numBronzoLines)
+            ];
 
-                // Calcolo pacchi attesi: Math.ceil((reqKg * 1000) / item.peso)
-                // Es: 3 kg di senza glutine (400g) -> 3000 / 400 = 7.5 -> 8 pacchi (3.2 kg, in eccesso!)
+            // Partiamo assegnando 1 kg a ciascun formato così ogni riga ha almeno 1 kg
+            const kgs = new Array(selectedItems.length).fill(1);
+            let remainingBudget = MAX_TOTAL_KG - selectedItems.length; // es. con 15 righe -> 15 kg residui
+
+            // Molto di rado (circa 8% delle volte) assegniamo una richiesta speciale da 10 o 12 kg a una riga standard se il budget lo consente
+            if (Math.random() < 0.08 && numStandardLines > 0) {
+                const bigTarget = Math.random() < 0.5 ? 10 : 12;
+                const extraNeeded = bigTarget - 1;
+                if (remainingBudget >= extraNeeded) {
+                    const luckyIdx = Math.floor(Math.random() * numStandardLines);
+                    kgs[luckyIdx] += extraNeeded;
+                    remainingBudget -= extraNeeded;
+                }
+            }
+
+            // Distribuiamo il budget residuo in modo casuale rispettando sempre il tetto totale di 30 kg
+            // (con un 30% di possibilità di fermarsi anche leggermente sotto i 30 kg, es. 26-29 kg)
+            const targetTotalKg = MAX_TOTAL_KG - (Math.random() < 0.3 ? Math.floor(Math.random() * 4) : 0);
+            let currentSum = kgs.reduce((a, b) => a + b, 0);
+
+            let safetyCounter = 0;
+            while (currentSum < targetTotalKg && safetyCounter < 200) {
+                safetyCounter++;
+                const idx = Math.floor(Math.random() * selectedItems.length);
+                const isBronzo = selectedItems[idx].categoria === 'bronzo';
+                const maxPerLine = isBronzo ? 3 : 6;
+                if (kgs[idx] < maxPerLine) {
+                    kgs[idx] += 1;
+                    currentSum += 1;
+                }
+            }
+
+            const orderLines = selectedItems.map((item, idx) => {
+                const reqKg = kgs[idx];
                 const expectedPacks = Math.ceil((reqKg * 1000) / item.peso);
-
-                orderLines.push({
+                return {
                     item,
                     requestedKg: reqKg,
                     expectedPacks,
                     selectedPastaId: null,
                     addedPacks: 0,
                     completed: false
-                });
-            }
-
-            // Ultimi formati: SEMPRE al bronzo (max 10 kg in totale)
-            let bronzoKgTotal = 0;
-            const numBronzoLines = 2; // 2 formati al bronzo in coda alla bolla
-            for (let i = 0; i < numBronzoLines && i < bronzoPool.length; i++) {
-                const item = bronzoPool[i];
-                const possibleKgs = [2, 3, 4, 5].filter(k => bronzoKgTotal + k <= 10 && (standardKgTotal + bronzoKgTotal + k) <= 30);
-                if (possibleKgs.length === 0) break;
-                const reqKg = possibleKgs[Math.floor(Math.random() * possibleKgs.length)];
-                bronzoKgTotal += reqKg;
-                const expectedPacks = Math.ceil((reqKg * 1000) / item.peso);
-
-                orderLines.push({
-                    item,
-                    requestedKg: reqKg,
-                    expectedPacks,
-                    selectedPastaId: null,
-                    addedPacks: 0,
-                    completed: false
-                });
-            }
+                };
+            });
 
             // Per ogni riga della bolla prepariamo 6 immagini candidate (quella giusta + 5 distrattori plausibili)
             orderLines.forEach(line => {
@@ -1141,12 +1187,11 @@
                 line.candidateImages = shuffleArray([line.item, ...distractors, ...others]);
             });
 
-            const clienti = ["Ristorante Da Peppino", "Trattoria Bella Napoli", "Osteria del Borgo", "Alimentari Rossi", "Mensa Scolastica Centro"];
-            const clienteNome = clienti[Math.floor(Math.random() * clienti.length)];
-            const bollaNum = Math.floor(100 + Math.random() * 900);
+            const dipendenteNome = generateRandomDipendenteBarilla();
+            const bollaNum = Math.floor(1000 + Math.random() * 9000);
 
             bollaState = {
-                clienteNome,
+                dipendenteNome,
                 bollaNum,
                 lines: orderLines,
                 currentLineIndex: 0
@@ -1166,11 +1211,11 @@
                     <!-- Intestazione Bolla di Consegna -->
                     <div class="bg-white rounded-3xl border-2 border-slate-300 shadow-sm overflow-hidden">
                         <div class="bg-slate-800 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
-                            <div class="flex items-center gap-2">
-                                <span class="text-xl">📋</span>
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-2xl">📋</span>
                                 <div>
-                                    <h2 class="font-display text-lg font-bold leading-tight">Bolla Cliente #${bollaState.bollaNum} — ${bollaState.clienteNome}</h2>
-                                    <p class="text-[11px] text-slate-300">Peso totale ordine: ${totalRequestedKg} kg (Max 30 kg • Ultimi formati al bronzo max 10 kg)</p>
+                                    <h2 class="font-display text-lg font-bold leading-tight">Bolla Quota Pasta #${bollaState.bollaNum} — ${bollaState.dipendenteNome}</h2>
+                                    <p class="text-[11px] text-slate-300">${bollaState.lines.length} formati • Peso totale: ${totalRequestedKg} kg</p>
                                 </div>
                             </div>
                             <span class="px-3 py-1 rounded-full bg-amber-400 text-slate-900 font-bold text-xs">
@@ -1178,15 +1223,14 @@
                             </span>
                         </div>
 
-                        <!-- Tabella Riepilogo Bolla -->
-                        <div class="p-4 overflow-x-auto bg-slate-50 border-b border-slate-200">
+                        <!-- Tabella Riepilogo Bolla (solo Stato, Codice, Formato di Pasta, Quantità Richiesta) -->
+                        <div class="p-4 overflow-x-auto max-h-56 overflow-y-auto bg-slate-50 border-b border-slate-200">
                             <table class="w-full text-left text-xs sm:text-sm">
-                                <thead>
+                                <thead class="sticky top-0 bg-slate-50">
                                     <tr class="text-slate-500 border-b border-slate-200">
                                         <th class="pb-2 font-semibold">Stato</th>
                                         <th class="pb-2 font-semibold">Codice</th>
                                         <th class="pb-2 font-semibold">Formato di Pasta</th>
-                                        <th class="pb-2 font-semibold">Tipologia</th>
                                         <th class="pb-2 font-semibold text-right">Quantità Richiesta</th>
                                     </tr>
                                 </thead>
@@ -1195,12 +1239,11 @@
                                         const isCurrent = i === idx;
                                         const isDone = i < idx;
                                         return `
-                                            <tr class="${isCurrent ? 'bg-amber-100/80 font-bold text-slate-900' : isDone ? 'text-slate-400 line-through' : 'text-slate-600'}">
-                                                <td class="py-2 pr-2">${isDone ? '✅' : isCurrent ? '👉' : '⏳'}</td>
-                                                <td class="py-2 pr-2 font-mono">${l.item.codice || '—'}</td>
-                                                <td class="py-2 pr-2">${l.item.nome}</td>
-                                                <td class="py-2 pr-2 text-xs">${formatCategoriaLabel(l.item.categoria)}</td>
-                                                <td class="py-2 text-right font-bold text-amber-700">${l.requestedKg} kg</td>
+                                            <tr class="${isCurrent ? 'bg-amber-100/90 font-bold text-slate-900' : isDone ? 'text-slate-400 line-through' : 'text-slate-600'}">
+                                                <td class="py-1.5 pr-2">${isDone ? '✅' : isCurrent ? '👉' : '⏳'}</td>
+                                                <td class="py-1.5 pr-2 font-mono">${l.item.codice ? l.item.codice : '-'}</td>
+                                                <td class="py-1.5 pr-2">${l.item.nome}</td>
+                                                <td class="py-1.5 text-right font-bold ${l.requestedKg >= 10 ? 'text-rose-600' : 'text-amber-700'}">${l.requestedKg} kg</td>
                                             </tr>
                                         `;
                                     }).join('')}
@@ -1212,14 +1255,14 @@
                         <div class="p-5 sm:p-6">
                             <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 mb-6 flex flex-col sm:flex-row items-center justify-between gap-3">
                                 <div>
-                                    <span class="text-xs font-bold uppercase text-amber-800 tracking-wider">Articolo da prelevare ora:</span>
+                                    <span class="text-xs font-bold uppercase text-amber-800 tracking-wider">Articolo da prelevare ora per ${bollaState.dipendenteNome}:</span>
                                     <h3 class="font-display text-2xl font-bold text-slate-900">
                                         ${line.item.nome} ${line.item.codice ? `<span class="text-amber-600">(${line.item.codice})</span>` : ''}
                                     </h3>
                                 </div>
                                 <div class="bg-white px-5 py-2.5 rounded-xl border border-amber-300 text-center shrink-0">
                                     <span class="block text-[11px] uppercase font-bold text-slate-500">Quantità richiesta</span>
-                                    <span class="font-display text-2xl font-extrabold text-amber-600">${line.requestedKg} kg</span>
+                                    <span class="font-display text-2xl font-extrabold ${line.requestedKg >= 10 ? 'text-rose-600' : 'text-amber-600'}">${line.requestedKg} kg</span>
                                 </div>
                             </div>
 
@@ -1279,7 +1322,7 @@
                             <!-- Bottone Conferma Riga -->
                             <div class="mt-6 flex justify-end">
                                 <button onclick="confirmBollaLine()" class="btn-game w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base shadow-md">
-                                    ${idx < bollaState.lines.length - 1 ? 'Metti nello scatolone e passa al prossimo →' : 'Chiudi scatolone e consegna bolla 🚚'}
+                                    ${idx < bollaState.lines.length - 1 ? 'Metti nello scatolone e passa al prossimo →' : 'Chiudi scatolone e consegna quota 🚚'}
                                 </button>
                             </div>
                         </div>
@@ -1298,7 +1341,7 @@
         function changeBollaPacks(delta) {
             const line = bollaState.lines[bollaState.currentLineIndex];
             const next = line.addedPacks + delta;
-            if (next < 0 || next > 30) return;
+            if (next < 0 || next > 40) return;
             line.addedPacks = next;
             playSound('box');
             renderBollaStep();
@@ -1326,6 +1369,36 @@
             }
         }
 
+        // Genera la spiegazione dettagliata differenziando i 3 casi di errore
+        function buildBollaErrorExplanation(line, chosenItem, isFormaOk, isPacksOk, expectedTotalKgStr) {
+            const chosenName = chosenItem ? chosenItem.nome : "un altro formato";
+            const targetName = line.item.nome;
+
+            // Spiegazione sul formato (se errato)
+            const formatErrorText = `Hai preso <strong>${chosenName}</strong> invece di <strong>${targetName}</strong>!`;
+
+            // Spiegazione sul calcolo pacchi (se errato)
+            let packsErrorText = "";
+            if (line.item.categoria === 'senza_glutine') {
+                packsErrorText = `${targetName} è in formato senza glutine da 400 g: per coprire ${line.requestedKg} kg si va in eccesso con ${line.expectedPacks} pacchi (= ${expectedTotalKgStr} kg), mentre tu ne hai messi ${line.addedPacks}.`;
+            } else if (line.item.peso === 500) {
+                packsErrorText = `${targetName} è in formato da 500 g (mezzo chilo): per fare ${line.requestedKg} kg servono ${line.requestedKg} × 2 = ${line.expectedPacks} pacchi (tu ne hai inseriti ${line.addedPacks}).`;
+            } else {
+                packsErrorText = `${targetName} è in formato da 1 kg: per fare ${line.requestedKg} kg servono esattamente ${line.expectedPacks} pacchi (tu ne hai inseriti ${line.addedPacks}).`;
+            }
+
+            if (!isFormaOk && isPacksOk) {
+                // Caso 1: Numero pacchi corretto, formato sbagliato
+                return `${formatErrorText} Il numero di pacchi (${line.addedPacks} pz) invece era giusto per ${line.requestedKg} kg.`;
+            } else if (isFormaOk && !isPacksOk) {
+                // Caso 2: Formato corretto, numero pacchi sbagliato
+                return packsErrorText;
+            } else {
+                // Caso 3: Entrambi errati
+                return `Doppio errore! ${formatErrorText} Inoltre, hai sbagliato anche il conteggio dei pacchi: ${packsErrorText}`;
+            }
+        }
+
         function renderBollaSummary() {
             playSound('finish');
             const container = document.getElementById('app-container');
@@ -1343,15 +1416,9 @@
                 const expectedTotalGrams = line.expectedPacks * line.item.peso;
                 const expectedTotalKgStr = (expectedTotalGrams / 1000).toFixed(expectedTotalGrams % 1000 === 0 ? 0 : 1).replace('.', ',');
 
-                // Spiegazione didattica chiara
-                let explanation = "";
-                if (line.item.categoria === 'senza_glutine') {
-                    explanation = `La pasta senza glutine è in pacchi da 400 g: per coprire ${line.requestedKg} kg si va in eccesso con ${line.expectedPacks} pacchi (= ${expectedTotalKgStr} kg).`;
-                } else if (line.item.peso === 500) {
-                    explanation = `${line.item.nome} è in formato da 500 g (mezzo chilo): per fare ${line.requestedKg} kg servono ${line.requestedKg} × 2 = ${line.expectedPacks} pacchi.`;
-                } else {
-                    explanation = `${line.item.nome} è in formato da 1 kg: per fare ${line.requestedKg} kg servono esattamente ${line.expectedPacks} pacchi.`;
-                }
+                const explanation = !isLinePerfect
+                    ? buildBollaErrorExplanation(line, chosenItem, isFormaOk, isPacksOk, expectedTotalKgStr)
+                    : "";
 
                 return `
                     <div class="p-4 rounded-2xl border-2 ${isLinePerfect ? 'bg-emerald-50/70 border-emerald-300' : 'bg-rose-50/70 border-rose-300'}">
@@ -1382,7 +1449,7 @@
                         </div>
 
                         ${!isLinePerfect ? `
-                            <p class="mt-2.5 text-xs text-slate-700 bg-white/80 p-2.5 rounded-xl border border-rose-200">
+                            <p class="mt-2.5 text-xs text-slate-700 bg-white/80 p-2.5 rounded-xl border border-rose-200 leading-relaxed">
                                 💡 <strong>Spiegazione:</strong> ${explanation}
                             </p>
                         ` : ''}
@@ -1396,13 +1463,15 @@
             if (pct === 100) { phraseList = APP_CONFIG.frasiBolla.perfetto; icon = "🤝"; }
             else if (pct >= 50) { phraseList = APP_CONFIG.frasiBolla.buono; icon = "👍"; }
 
-            const giudizio = getRandomPhrase(phraseList);
+            const giudizioTemplate = getRandomPhrase(phraseList);
+            const giudizio = giudizioTemplate.replace(/\{NOME\}/g, bollaState.dipendenteNome);
 
             container.innerHTML = `
                 <div class="max-w-3xl mx-auto space-y-5 animate-pop">
                     <div class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-amber-300 shadow-lg text-center">
                         <div class="text-6xl mb-2">${icon}</div>
-                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-800">Riepilogo Consegna Bolla #${bollaState.bollaNum}</h2>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-800">Riepilogo Quota Pasta #${bollaState.bollaNum}</h2>
+                        <p class="text-sm font-semibold text-amber-700 mt-1">Dipendente: ${bollaState.dipendenteNome}</p>
                         
                         <div class="flex justify-center gap-4 my-5">
                             <div class="bg-amber-50 px-5 py-3 rounded-2xl border border-amber-200">
@@ -1426,7 +1495,7 @@
 
                         <div class="flex flex-col sm:flex-row gap-3 justify-center">
                             <button onclick="startBollaSimulation()" class="btn-game px-6 py-3 rounded-xl bg-amber-600 text-white font-bold">
-                                📦 Nuova Bolla Cliente
+                                📦 Nuova Quota Pasta
                             </button>
                             <button onclick="goHome()" class="btn-game px-6 py-3 rounded-xl bg-slate-200 text-slate-800 font-bold">
                                 🏠 Torna al Menu
@@ -1460,3 +1529,4 @@
     </script>
 </body>
 </html>
+
