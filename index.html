@@ -383,7 +383,7 @@
     </div>
 
     <!-- =====================================================================
-         LOGICA APPLICATIVA, AUDIO SYNTH, QUIZ E SIMULATORE BOLLA
+         LOGICA APPLICATIVA, AUDIO SYNTH, QUIZ, SIMULATORE BOLLA E BOLLA VOCALE
          ===================================================================== -->
     <script>
         // -------------------- APPLICAZIONE TEMA DA CONFIG --------------------
@@ -422,9 +422,8 @@
                     oscillator: { type: "sine" },
                     envelope: { attack: 0.05, decay: 0.2, sustain: 0.2, release: 0.6 }
                 }).toDestination();
-                synthMusic.volume.value = -18; // Molto discreta e non invasiva
+                synthMusic.volume.value = -18;
 
-                // Melodia allegra stile tarantella/cucina italiana leggera
                 const melody = [
                     "C4", "E4", "G4", "E4", "A4", "G4", "E4", "C4",
                     "D4", "F4", "A4", "F4", "G4", "F4", "D4", "B3"
@@ -491,6 +490,17 @@
         }
 
         // -------------------- UTILITY IMMAGINI & TAG PACK --------------------
+        function getCatalogCategoryStyle(cat) {
+            const styles = {
+                classici: 'bg-[#1C3676] text-white border border-[#93B4E8]',
+                specialita: 'bg-blue-950 text-white border border-blue-400',
+                bronzo: 'bg-[#B22B30] text-white border border-[#F5C2C4]',
+                integrali: 'bg-[#CF6C2B] text-white border border-[#F6D2B8]',
+                senza_glutine: 'bg-[#0177B5] text-white border border-[#B3E0F7]'
+            };
+            return styles[cat] || 'bg-[#1C3676] text-white border border-[#93B4E8]';
+        }
+        
         function getFallbackSVG(item) {
             const catColor = item.categoria === 'bronzo' ? '#92400e' :
                              item.categoria === 'integrali' ? '#78350f' :
@@ -535,8 +545,8 @@
 
         function formatCategoriaLabel(cat) {
             const map = {
-                classici: "Formati Classici",
-                specialita: "Specialità",
+                classici: "I Classici",
+                specialita: "Specialita'",
                 bronzo: "Al Bronzo",
                 integrali: "Integrali",
                 senza_glutine: "Senza Glutine"
@@ -567,6 +577,7 @@
 
         // -------------------- NAVIGAZIONE & HOME --------------------
         function goHome() {
+            stopSpeech();
             playSound('click');
             document.getElementById('btn-home-nav').classList.add('hidden');
             const container = document.getElementById('app-container');
@@ -669,6 +680,29 @@
                             </div>
                         </button>
                     </div>
+
+                    <!-- Strumento Operativo sul Campo: Bolla Vocale -->
+                    <div class="pt-1">
+                        <button onclick="openBollaVocale()" class="btn-game w-full bg-gradient-to-r from-[#001F5B] to-blue-900 hover:from-blue-950 hover:to-blue-800 text-white border-2 border-amber-400 rounded-2xl p-5 text-left flex items-center justify-between gap-4 shadow-md group">
+                            <div class="flex items-center gap-4">
+                                <div class="w-14 h-14 rounded-2xl bg-sky-100 text-[#001F5B] border-2 border-sky-300 flex items-center justify-center text-3xl shrink-0 group-hover:scale-110 transition-transform shadow-sm">
+                                    🗣️
+                                </div>
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <h4 class="font-display text-xl font-bold text-amber-300">Bolla Vocale</h4>
+                                        <span class="px-2.5 py-0.5 bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 rounded-md text-[11px] font-bold uppercase">
+                                            Prelievo guidato
+                                        </span>
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-blue-100 mt-1">
+                                        Legge una riga alla volta e ti guida nel prelievo
+                                    </p>
+                                </div>
+                            </div>
+                            <span class="text-amber-300 font-bold text-lg shrink-0 group-hover:translate-x-1 transition-transform">→</span>
+                        </button>
+                    </div>
                 </div>
             `;
         }
@@ -678,6 +712,7 @@
         let catalogSearch = '';
 
         function openCatalog() {
+            stopSpeech();
             playSound('click');
             document.getElementById('btn-home-nav').classList.remove('hidden');
             renderCatalog();
@@ -699,7 +734,7 @@
             const categories = [
                 { id: 'tutti', label: 'Tutti' },
                 { id: 'classici', label: 'I Classici' },
-                { id: 'specialita', label: 'Specialità' },
+                { id: 'specialita', label: "Specialita'" },
                 { id: 'bronzo', label: 'Al Bronzo' },
                 { id: 'integrali', label: 'Integrali' },
                 { id: 'senza_glutine', label: 'Senza Glutine' }
@@ -755,7 +790,7 @@
                                 <div class="p-4 flex-grow flex flex-col justify-between">
                                     <div>
                                         <div class="flex items-center justify-between gap-2 mb-1">
-                                            <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">
+                                            <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md ${getCatalogCategoryStyle(item.categoria)}">
                                                 ${formatCategoriaLabel(item.categoria)}
                                             </span>
                                             ${item.tipo ? `
@@ -792,6 +827,7 @@
         let quizState = null;
 
         function startQuiz(mode) {
+            stopSpeech();
             playSound('click');
             document.getElementById('btn-home-nav').classList.remove('hidden');
 
@@ -1132,18 +1168,17 @@
         let bollaState = null;
 
         function startBollaSimulation() {
+            stopSpeech();
             playSound('click');
             document.getElementById('btn-home-nav').classList.remove('hidden');
 
-            // Generiamo una bolla realistica con 10 - 20 formati diversi e peso totale MAI superiore a 30 kg
             const MAX_TOTAL_KG = 30;
-            const totalTargetLines = Math.floor(Math.random() * 11) + 10; // da 10 a 20 righe
+            const totalTargetLines = Math.floor(Math.random() * 11) + 10;
 
             const nonBronzoPool = shuffleArray(PASTA_DATABASE.filter(p => p.categoria !== 'bronzo'));
             const bronzoPool = shuffleArray(PASTA_DATABASE.filter(p => p.categoria === 'bronzo'));
 
-            // Gli ultimi formati della bolla sono SEMPRE "al bronzo" (da 2 a 3 righe al bronzo in coda)
-            const numBronzoLines = Math.min(bronzoPool.length, Math.floor(Math.random() * 2) + 2); // 2 o 3 righe al bronzo
+            const numBronzoLines = Math.min(bronzoPool.length, Math.floor(Math.random() * 2) + 2);
             const numStandardLines = Math.min(nonBronzoPool.length, totalTargetLines - numBronzoLines);
 
             const selectedItems = [
@@ -1151,11 +1186,9 @@
                 ...bronzoPool.slice(0, numBronzoLines)
             ];
 
-            // Partiamo assegnando 1 kg a ciascun formato così ogni riga ha almeno 1 kg
             const kgs = new Array(selectedItems.length).fill(1);
-            let remainingBudget = MAX_TOTAL_KG - selectedItems.length; // es. con 15 righe -> 15 kg residui
+            let remainingBudget = MAX_TOTAL_KG - selectedItems.length;
 
-            // Molto di rado (circa 8% delle volte) assegniamo una richiesta speciale da 10 o 12 kg a una riga standard se il budget lo consente
             if (Math.random() < 0.08 && numStandardLines > 0) {
                 const bigTarget = Math.random() < 0.5 ? 10 : 12;
                 const extraNeeded = bigTarget - 1;
@@ -1166,8 +1199,6 @@
                 }
             }
 
-            // Distribuiamo il budget residuo in modo casuale rispettando sempre il tetto totale di 30 kg
-            // (con un 30% di possibilità di fermarsi anche leggermente sotto i 30 kg, es. 26-29 kg)
             const targetTotalKg = MAX_TOTAL_KG - (Math.random() < 0.3 ? Math.floor(Math.random() * 4) : 0);
             let currentSum = kgs.reduce((a, b) => a + b, 0);
 
@@ -1196,7 +1227,6 @@
                 };
             });
 
-            // Per ogni riga della bolla prepariamo 6 immagini candidate (quella giusta + 5 distrattori plausibili)
             orderLines.forEach(line => {
                 let distractors = [];
                 if (line.item.id === 'spaghetti') {
@@ -1249,7 +1279,7 @@
                             </span>
                         </div>
 
-                        <!-- Tabella Riepilogo Bolla (solo Stato, Codice, Formato di Pasta, Quantità Richiesta) -->
+                        <!-- Tabella Riepilogo Bolla -->
                         <div class="p-4 overflow-x-auto max-h-56 overflow-y-auto bg-slate-50 border-b border-slate-200">
                             <table class="w-full text-left text-xs sm:text-sm">
                                 <thead class="sticky top-0 bg-slate-50">
@@ -1395,15 +1425,12 @@
             }
         }
 
-        // Genera la spiegazione dettagliata differenziando i 3 casi di errore
         function buildBollaErrorExplanation(line, chosenItem, isFormaOk, isPacksOk, expectedTotalKgStr) {
             const chosenName = chosenItem ? chosenItem.nome : "un altro formato";
             const targetName = line.item.nome;
 
-            // Spiegazione sul formato (se errato)
             const formatErrorText = `Hai preso <strong>${chosenName}</strong> invece di <strong>${targetName}</strong>!`;
 
-            // Spiegazione sul calcolo pacchi (se errato)
             let packsErrorText = "";
             if (line.item.categoria === 'senza_glutine') {
                 packsErrorText = `${targetName} è in formato senza glutine da 400 g: per coprire ${line.requestedKg} kg si va in eccesso con ${line.expectedPacks} pacchi (= ${expectedTotalKgStr} kg), mentre tu ne hai messi ${line.addedPacks}.`;
@@ -1414,13 +1441,10 @@
             }
 
             if (!isFormaOk && isPacksOk) {
-                // Caso 1: Numero pacchi corretto, formato sbagliato
                 return `${formatErrorText} Il numero di pacchi (${line.addedPacks} pz) invece era giusto per ${line.requestedKg} kg.`;
             } else if (isFormaOk && !isPacksOk) {
-                // Caso 2: Formato corretto, numero pacchi sbagliato
                 return packsErrorText;
             } else {
-                // Caso 3: Entrambi errati
                 return `Doppio errore! ${formatErrorText} Inoltre, hai sbagliato anche il conteggio dei pacchi: ${packsErrorText}`;
             }
         }
@@ -1532,6 +1556,774 @@
             `;
         }
 
+        // -------------------- NUOVA MODALITÀ: BOLLA VOCALE (OPERATIVA) --------------------
+        const BV_TEAMS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'S'];
+
+        // Catalogo dedicato per la Bolla Vocale: ordinato alfabeticamente per nome formato (A -> Z)
+        function buildBollaVocaleCatalog() {
+            return PASTA_DATABASE.map(item => ({
+                ...item,
+                codiceNum: item.codice ? item.codice.replace(/[^0-9]/g, '') : ''
+            })).sort((a, b) => {
+                const byName = a.nome.localeCompare(b.nome, 'it', { sensitivity: 'base' });
+                if (byName !== 0) return byName;
+                return a.categoria.localeCompare(b.categoria, 'it', { sensitivity: 'base' });
+            });
+        }
+
+        const BV_CATALOG = buildBollaVocaleCatalog();
+
+        let bvState = {
+            step: 'setup', // 'setup' | 'picking' | 'summary'
+            cliente: '',
+            team: '',
+            searchQuery: '',
+            lineFilter: 'tutti',
+            items: [], // Array di { uid, pasta, kg }
+            currentIndex: 0
+        };
+
+        function getBvLineaInfo(pasta) {
+            if (pasta.categoria === 'bronzo') {
+              return {
+                label: 'AL BRONZO',
+                badgeClass: 'bg-[#B22B30] text-white border-[#F5C2C4]',
+                speech: 'categoria Al Bronzo'
+              };
+            }
+            if (pasta.categoria === 'senza_glutine') {
+              return {
+                label: 'SENZA GLUTINE',
+                badgeClass: 'bg-[#0177B5] text-white border-[#B3E0F7]',
+                speech: 'categoria Senza Glutine'
+              };
+            } if (pasta.categoria === 'integrali') {
+              return {
+                label: 'INTEGRALI',
+                badgeClass: 'bg-[#CF6C2B] text-white border-[#F6D2B8]',
+                speech: 'categoria Integrali'
+              };
+            } if (pasta.categoria === 'specialita') {
+              return {
+                label: "SPECIALITA'",
+                badgeClass: 'bg-blue-950 text-white border-blue-400',
+                speech: 'categoria Specialità'
+              };
+            } return {
+                label: 'I CLASSICI',
+                badgeClass: 'bg-[#1C3676] text-white border-[#93B4E8]',
+                speech: 'categoria I Classici'
+            };
+        }
+
+        function getBvFullDenomination(pasta) {
+            let nameUpper = pasta.nome.toUpperCase();
+            const linea = getBvLineaInfo(pasta);
+            if (pasta.categoria === 'bronzo' && !nameUpper.includes('BRONZO')) {
+                nameUpper += ' • AL BRONZO';
+            } else if (pasta.categoria === 'senza_glutine' && !nameUpper.includes('GLUTINE') && !nameUpper.includes('GLUTEN')) {
+                nameUpper += ' • SENZA GLUTINE';
+            } else if (pasta.categoria === 'integrali' && !nameUpper.includes('INTEGRAL')) {
+                nameUpper += ' • INTEGRALI';
+            }
+            return { nameUpper, linea };
+        }
+
+        // Sintesi Vocale (Web Speech API - Italiano it-IT)
+        function stopSpeech() {
+            try {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                }
+            } catch (e) {
+                console.warn("Errore arresto sintesi vocale:", e);
+            }
+        }
+
+        function speakItalian(text, rate = 0.88) {
+            try {
+                if (!('speechSynthesis' in window)) return;
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.lang = 'it-IT';
+                utter.rate = rate;
+                utter.pitch = 1.0;
+                utter.volume = 1.0;
+
+                const voices = window.speechSynthesis.getVoices();
+                const itVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('it'));
+                if (itVoice) utter.voice = itVoice;
+
+                window.speechSynthesis.speak(utter);
+            } catch (e) {
+                console.warn("Sintesi vocale non disponibile:", e);
+            }
+        }
+
+        function openBollaVocale() {
+            stopSpeech();
+            playSound('click');
+            document.getElementById('btn-home-nav').classList.remove('hidden');
+            bvState.step = 'setup';
+            renderBollaVocale();
+        }
+
+        function renderBollaVocale() {
+            if (bvState.step === 'setup') {
+                renderBollaVocaleSetup();
+            } else if (bvState.step === 'picking') {
+                renderBollaVocalePicking();
+            } else if (bvState.step === 'summary') {
+                renderBollaVocaleSummary();
+            }
+        }
+
+        // SCHERMATA 1 — CARICA BOLLA (EDUCATORE)
+        function setBvCliente(val) {
+            bvState.cliente = val.toUpperCase();
+        }
+
+        function selectBvTeam(teamLetter) {
+            playSound('click');
+            bvState.team = teamLetter;
+            renderBollaVocaleSetup();
+        }
+
+        function setBvSearch(val) {
+            bvState.searchQuery = val.toLowerCase().trim();
+            const listEl = document.getElementById('bv-catalog-list');
+            if (listEl) {
+                listEl.innerHTML = renderBvCatalogListHTML();
+            }
+        }
+
+        function setBvLineFilter(filterId) {
+            playSound('click');
+            bvState.lineFilter = filterId;
+            renderBollaVocaleSetup();
+        }
+
+        function getFilteredBvCatalog() {
+            return BV_CATALOG.filter(p => {
+                const matchLine = bvState.lineFilter === 'tutti' || p.categoria === bvState.lineFilter;
+                if (!matchLine) return false;
+                if (!bvState.searchQuery) return true;
+                const linea = getBvLineaInfo(p);
+                return (
+                    p.nome.toLowerCase().includes(bvState.searchQuery) ||
+                    p.codiceNum.toLowerCase().includes(bvState.searchQuery) ||
+                    p.codice.toLowerCase().includes(bvState.searchQuery) ||
+                    linea.label.toLowerCase().includes(bvState.searchQuery)
+                );
+            });
+        }
+
+        function addBvItem(pastaId, deltaKg) {
+            const pasta = BV_CATALOG.find(p => p.id === pastaId);
+            if (!pasta) return;
+
+            const existingIdx = bvState.items.findIndex(r => r.pasta.id === pastaId);
+            if (existingIdx >= 0) {
+                const newKg = bvState.items[existingIdx].kg + deltaKg;
+                if (newKg <= 0) {
+                    bvState.items.splice(existingIdx, 1);
+                } else {
+                    bvState.items[existingIdx].kg = newKg;
+                }
+            } else if (deltaKg > 0) {
+                bvState.items.push({
+                    uid: `${pastaId}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+                    pasta,
+                    kg: deltaKg
+                });
+            }
+
+            playSound('box');
+            refreshBvSetupDynamicSections();
+        }
+
+        function adjustBvRowKg(index, deltaKg) {
+            const row = bvState.items[index];
+            if (!row) return;
+            const nextKg = row.kg + deltaKg;
+            if (nextKg <= 0) {
+                bvState.items.splice(index, 1);
+            } else {
+                row.kg = nextKg;
+            }
+            playSound('box');
+            refreshBvSetupDynamicSections();
+        }
+
+        function removeBvRow(index) {
+            playSound('click');
+            bvState.items.splice(index, 1);
+            refreshBvSetupDynamicSections();
+        }
+
+        function clearBvBolla() {
+            playSound('click');
+            bvState.items = [];
+            refreshBvSetupDynamicSections();
+        }
+
+        function refreshBvSetupDynamicSections() {
+            const listEl = document.getElementById('bv-catalog-list');
+            const summaryEl = document.getElementById('bv-order-summary');
+            const totalBadgeEl = document.getElementById('bv-total-kg-badge');
+            if (listEl) listEl.innerHTML = renderBvCatalogListHTML();
+            if (summaryEl) summaryEl.innerHTML = renderBvOrderSummaryHTML();
+            if (totalBadgeEl) {
+                const totKg = bvState.items.reduce((s, r) => s + r.kg, 0);
+                totalBadgeEl.textContent = `${totKg} kg`;
+            }
+        }
+
+        function renderBvCatalogListHTML() {
+            const list = getFilteredBvCatalog();
+            if (list.length === 0) {
+                return `<div class="p-6 text-center text-sm text-slate-500">Nessun formato trovato con questi filtri.</div>`;
+            }
+
+            return list.map(p => {
+                const inOrder = bvState.items.find(r => r.pasta.id === p.id);
+                const qtyInOrder = inOrder ? inOrder.kg : 0;
+                const linea = getBvLineaInfo(p);
+                const packLabel = p.pack === 'plastica' ? 'Plastica' : 'Cartoncino';
+
+                return `
+                    <div class="flex items-center justify-between gap-2 px-3 py-2.5 border-b border-slate-200 last:border-b-0 ${qtyInOrder > 0 ? 'bg-amber-50/90' : 'bg-white hover:bg-slate-50'}">
+                        <div class="min-w-0 flex-grow">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <p class="font-bold text-slate-900 text-sm leading-snug">${p.nome}</p>
+                                ${p.codiceNum ? `
+                                    <span class="px-2 py-0.5 rounded-md text-xs font-mono font-semibold bg-transparent text-slate-900 border border-slate-900 shrink-0">
+                                        N° ${p.codiceNum}
+                                    </span>
+                                ` : ''}
+                            </div>
+                            <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
+                                <span class="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded border ${linea.badgeClass}">
+                                    ${linea.label}
+                                </span>
+                                <span class="text-[11px] text-slate-500 font-medium">
+                                    • ${packLabel} • ${formatPeso(p.peso)}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Pulsanti rapidi -1 / +1 kg -->
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            ${qtyInOrder > 0 ? `
+                                <button type="button" onclick="addBvItem('${p.id}', -1)" class="w-10 h-10 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 font-extrabold text-lg border border-rose-300 active:scale-95 transition">
+                                    −1
+                                </button>
+                                <span class="min-w-[44px] text-center font-display font-bold text-base text-amber-800 bg-amber-200/80 px-2 py-1.5 rounded-xl border border-amber-400">
+                                    ${qtyInOrder} kg
+                                </span>
+                            ` : ''}
+                            <button type="button" onclick="addBvItem('${p.id}', 1)" class="h-10 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-xs active:scale-95 transition flex items-center gap-1">
+                                <span>+1</span>
+                                <span class="text-[11px] font-normal opacity-90">kg</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderBvOrderSummaryHTML() {
+            const totalKg = bvState.items.reduce((sum, r) => sum + r.kg, 0);
+
+            if (bvState.items.length === 0) {
+                return `
+                    <div class="p-5 rounded-2xl bg-amber-50/70 border-2 border-dashed border-amber-300 text-center text-sm text-slate-600">
+                        Nessuna riga inserita. Usa la lista qui sopra e tocca <strong>+1 kg</strong> per aggiungere i formati della bolla.
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="space-y-2">
+                    ${bvState.items.map((row, idx) => {
+                        const linea = getBvLineaInfo(row.pasta);
+                        const packLabel = row.pasta.pack === 'plastica' ? 'Plastica' : 'Cartoncino';
+                        return `
+                            <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 p-3 rounded-2xl bg-white border-2 border-amber-200 shadow-2xs">
+                                <div class="min-w-0 flex-grow">
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        <span class="text-xs font-bold text-slate-700 shrink-0">${idx + 1}.</span>
+                                        ${row.pasta.codiceNum ? `
+                                            <span class="px-2 py-0.5 rounded-md text-xs font-mono font-semibold bg-transparent text-slate-900 border border-slate-900 shrink-0">
+                                                N° ${row.pasta.codiceNum}
+                                            </span>
+                                        ` : ''}
+                                        <span class="font-bold text-slate-900 text-sm">${row.pasta.nome}</span>
+                                        <span class="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded border ${linea.badgeClass}">
+                                            ${linea.label}
+                                        </span>
+                                        <span class="text-[11px] text-slate-500 font-medium">
+                                            • ${packLabel} • ${formatPeso(row.pasta.peso)}
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <button type="button" onclick="adjustBvRowKg(${idx}, -1)" class="w-9 h-9 rounded-xl bg-slate-200 hover:bg-slate-300 font-extrabold text-slate-800 active:scale-95 transition">−</button>
+                                    <span class="min-w-[54px] text-center font-display font-bold text-base text-amber-800 bg-amber-100 px-2 py-1 rounded-xl border border-amber-300">
+                                        ${row.kg} kg
+                                    </span>
+                                    <button type="button" onclick="adjustBvRowKg(${idx}, 1)" class="w-9 h-9 rounded-xl bg-amber-500 hover:bg-amber-600 font-extrabold text-white active:scale-95 transition">+</button>
+                                    <button type="button" onclick="removeBvRow(${idx})" title="Elimina riga" class="w-9 h-9 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold border border-rose-200 active:scale-95 transition">
+                                        🗑️
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+
+                <div class="mt-4 p-4 rounded-2xl bg-slate-900 text-white flex items-center justify-between">
+                    <div>
+                        <span class="text-xs uppercase tracking-wider text-amber-300 font-bold block">Totale kg calcolato</span>
+                        <span class="text-xs text-slate-300">${bvState.items.length} formati nella bolla</span>
+                    </div>
+                    <span class="font-display text-3xl font-extrabold text-amber-300">${totalKg} kg</span>
+                </div>
+            `;
+        }
+
+        function renderBollaVocaleSetup() {
+            const container = document.getElementById('app-container');
+            const totalKg = bvState.items.reduce((sum, r) => sum + r.kg, 0);
+
+            const lineFilters = [
+                { id: 'tutti', label: 'Tutti' },
+                { id: 'classici', label: 'I Classici' },
+                { id: 'specialita', label: "Specialita'" },
+                { id: 'bronzo', label: 'Al Bronzo' },
+                { id: 'integrali', label: 'Integrali' },
+                { id: 'senza_glutine', label: 'Senza Glutine' }
+            ];
+
+            container.innerHTML = `
+                <div class="max-w-3xl mx-auto animate-pop space-y-5">
+                    <!-- Intestazione Carica Bolla -->
+                    <div class="bg-gradient-to-r from-[#001F5B] to-blue-900 text-white rounded-3xl p-5 sm:p-6 shadow-md border-2 border-amber-400">
+                        <div class="flex items-center justify-between gap-3">
+                            <div>
+                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-900 text-[11px] font-extrabold uppercase tracking-wider mb-1">
+                                    Modalità Educatore / Job Coach
+                                </span>
+                                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white flex items-center gap-2">
+                                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-sky-100 text-[#001F5B] border border-sky-300">🗣️</span> Bolla Vocale — Carica Bolla
+                                </h2>
+                                <p class="text-xs sm:text-sm text-blue-100 mt-1">
+                                    Inserisci cliente, team e formati dalla bolla cartacea, poi consegna lo smartphone al tirocinante.
+                                </p>
+                            </div>
+                            <div class="bg-white/10 border border-white/20 rounded-2xl px-4 py-2.5 text-center shrink-0">
+                                <span class="text-[10px] uppercase text-amber-200 font-bold block">Totale</span>
+                                <span id="bv-total-kg-badge" class="font-display text-2xl font-extrabold text-amber-300">${totalKg} kg</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 1: Destinatario e Team -->
+                    <div class="bg-white rounded-3xl p-5 border-2 border-amber-200 shadow-xs space-y-4">
+                        <div>
+                            <label for="bv-cliente-input" class="block text-sm font-extrabold text-slate-800 mb-1.5">
+                                1. Destinatario (Nome e Cognome cliente)
+                            </label>
+                            <input id="bv-cliente-input"
+                                   type="text"
+                                   value="${bvState.cliente}"
+                                   oninput="setBvCliente(this.value)"
+                                   placeholder="Es. GIUSEPPE ROSSI"
+                                   class="w-full px-4 py-3 rounded-2xl border-2 border-slate-300 focus:border-amber-500 focus:outline-none text-base font-bold uppercase text-slate-900 bg-amber-50/40">
+                        </div>
+
+                        <div>
+                            <span class="block text-sm font-extrabold text-slate-800 mb-2">
+                                2. Seleziona Team
+                            </span>
+                            <div class="grid grid-cols-5 sm:grid-cols-10 gap-2">
+                                ${BV_TEAMS.map(letter => {
+                                    const active = bvState.team === letter;
+                                    return `
+                                        <button type="button"
+                                                onclick="selectBvTeam('${letter}')"
+                                                class="btn-game h-12 rounded-2xl font-display text-xl font-extrabold border-2 transition flex items-center justify-center ${active ? 'bg-amber-500 text-slate-900 border-amber-700 ring-4 ring-amber-300/60' : 'bg-slate-100 hover:bg-amber-50 text-slate-800 border-slate-300'}">
+                                            ${letter}
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Lista compatta ordinata alfabeticamente + filtro -->
+                    <div class="bg-white rounded-3xl p-5 border-2 border-amber-200 shadow-xs space-y-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <h3 class="font-bold text-slate-800 text-base">3. Aggiungi formati (ordine alfabetico A–Z)</h3>
+                                <p class="text-xs text-slate-500">Filtra per numero formato, nome o linea e tocca +1 kg</p>
+                            </div>
+                            <input type="text"
+                                   value="${bvState.searchQuery}"
+                                   oninput="setBvSearch(this.value)"
+                                   placeholder="Cerca formato o numero (es. 72, 87, penne)..."
+                                   class="px-4 py-2.5 rounded-xl border-2 border-slate-300 focus:border-amber-500 focus:outline-none text-sm font-medium w-full sm:w-72">
+                        </div>
+
+                        <!-- Filtri rapidi linea -->
+                        <div class="flex flex-wrap gap-1.5">
+                            ${lineFilters.map(f => `
+                                <button type="button"
+                                        onclick="setBvLineFilter('${f.id}')"
+                                        class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${bvState.lineFilter === f.id ? 'bg-amber-600 text-white shadow-xs' : 'bg-amber-50 text-amber-900 hover:bg-amber-100'}">
+                                    ${f.label}
+                                </button>
+                            `).join('')}
+                        </div>
+
+                        <!-- Lista compatta scrollabile -->
+                        <div id="bv-catalog-list" class="max-h-72 overflow-y-auto rounded-2xl border-2 border-slate-200 divide-y divide-slate-200">
+                            ${renderBvCatalogListHTML()}
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Riepilogo righe inserite e avvio -->
+                    <div class="bg-white rounded-3xl p-5 border-2 border-amber-200 shadow-xs space-y-4">
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="font-bold text-slate-800 text-base flex items-center gap-2">
+                                <span>📋</span> Righe della Bolla
+                            </h3>
+                            ${bvState.items.length > 0 ? `
+                                <button type="button" onclick="clearBvBolla()" class="text-xs font-bold text-rose-600 hover:text-rose-700 underline">
+                                    Svuota tutto
+                                </button>
+                            ` : ''}
+                        </div>
+
+                        <div id="bv-order-summary">
+                            ${renderBvOrderSummaryHTML()}
+                        </div>
+
+                        <button type="button"
+                                onclick="startBvPicking()"
+                                class="btn-game w-full py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-display text-xl font-bold shadow-md flex items-center justify-center gap-2">
+                            <span>▶️</span> Inizia Prelievo
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function startBvPicking() {
+            const inputEl = document.getElementById('bv-cliente-input');
+            if (inputEl) {
+                bvState.cliente = inputEl.value.trim().toUpperCase();
+            } else {
+                bvState.cliente = bvState.cliente.trim().toUpperCase();
+            }
+
+            if (!bvState.cliente) {
+                showModal("✍️", "Manca il cliente", "Inserisci il Nome e Cognome del cliente prima di avviare il prelievo.");
+                return;
+            }
+            if (!bvState.team) {
+                showModal("🏷️", "Manca il Team", "Seleziona uno dei Team (A, B, C, D, E, F, G, H, I, S) prima di avviare.");
+                return;
+            }
+            if (bvState.items.length === 0) {
+                showModal("📦", "Bolla vuota", "Aggiungi almeno una riga di pasta con i relativi kg prima di iniziare.");
+                return;
+            }
+
+            playSound('click');
+            bvState.step = 'picking';
+            bvState.currentIndex = 0;
+            renderBollaVocalePicking();
+        }
+
+        // SCHERMATA 2 — PRELIEVO GUIDATO (UNA RIGA ALLA VOLTA PER IL RAGAZZO)
+        function buildBvRowSpeech(row, rowNumber) {
+            const codePart = row.pasta.codiceNum ? `Formato ${row.pasta.codiceNum}, ` : '';
+            const linea = getBvLineaInfo(row.pasta);
+            const kgWord = row.kg === 1 ? 'chilo' : 'chili';
+            return `Riga ${rowNumber}. ${codePart}${row.pasta.nome}, ${linea.speech}, ${row.kg} ${kgWord}.`;
+        }
+
+        function speakCurrentBvRow() {
+            const row = bvState.items[bvState.currentIndex];
+            if (!row) return;
+            playSound('click');
+            speakItalian(buildBvRowSpeech(row, bvState.currentIndex + 1), 0.86);
+        }
+
+        function renderBollaVocalePicking() {
+            const container = document.getElementById('app-container');
+            const totalRows = bvState.items.length;
+            const idx = bvState.currentIndex;
+            const row = bvState.items[idx];
+            const totalKg = bvState.items.reduce((s, r) => s + r.kg, 0);
+            const takenKgBefore = bvState.items.slice(0, idx).reduce((s, r) => s + r.kg, 0);
+            const takenKgIncludingCurrent = bvState.items.slice(0, idx + 1).reduce((s, r) => s + r.kg, 0);
+
+            const { nameUpper, linea } = getBvFullDenomination(row.pasta);
+            const fallbackImg = getFallbackSVG(row.pasta);
+            const isLastRow = idx === totalRows - 1;
+            const codeLabel = row.pasta.codiceNum ? `Formato N° ${row.pasta.codiceNum}` : 'Formato senza numero';
+
+            container.innerHTML = `
+                <div class="max-w-2xl mx-auto animate-pop space-y-4">
+                    <!-- Badge fisso in alto con Cliente, Team, Avanzamento e Kg -->
+                    <div class="bg-[#001F5B] text-white rounded-3xl p-4 sm:p-5 border-2 border-amber-400 shadow-md">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/15">
+                            <div class="min-w-0">
+                                <span class="text-[11px] uppercase tracking-wider text-amber-300 font-bold block">Cliente</span>
+                                <p class="font-display text-xl sm:text-2xl font-extrabold tracking-wide text-white truncate">
+                                    ${bvState.cliente}
+                                </p>
+                            </div>
+                            <div class="bg-amber-400 text-slate-900 px-4 py-2 rounded-2xl text-center shrink-0 shadow-xs">
+                                <span class="text-[10px] uppercase font-extrabold block leading-none">Team</span>
+                                <span class="font-display text-2xl sm:text-3xl font-black leading-tight">${bvState.team}</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 flex items-center justify-between gap-2 text-xs sm:text-sm font-bold">
+                            <span class="px-3 py-1 rounded-xl bg-white/15 text-amber-200">
+                                Riga ${idx + 1} di ${totalRows}
+                            </span>
+                            <span class="px-3 py-1 rounded-xl bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
+                                Kg presi: ${takenKgBefore} / ${totalKg} kg
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Scheda singola ad alto contrasto (nessun elenco di altre righe) -->
+                    <div class="bg-white rounded-3xl p-5 sm:p-7 border-4 border-slate-800 shadow-lg text-center space-y-5">
+                        <!-- Denominazione completa + codice (se presente) + linea + immagine -->
+                        <div class="space-y-3">
+                            <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-950 uppercase tracking-wide leading-tight">
+                                ${nameUpper}${row.pasta.codice ? ` ${row.pasta.codice.trim()}` : ''}
+                            </h2>
+
+                            <div>
+                                <span class="inline-block px-4 py-1.5 rounded-xl text-sm font-extrabold uppercase tracking-wider border-2 ${linea.badgeClass}">
+                                    ${linea.label}
+                                </span>
+                            </div>
+
+                            <div class="max-w-xs mx-auto pt-1">
+                                <div class="overflow-hidden rounded-2xl border-2 border-amber-300 bg-amber-50 shadow-inner">
+                                    <img src="${row.pasta.img}"
+                                         alt="${row.pasta.nome}"
+                                         class="w-full pasta-card-img"
+                                         onerror="this.onerror=null; this.src='${fallbackImg}';">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quantità richiesta in riquadro dedicato con colore diverso -->
+                        <div class="bg-amber-400 text-slate-950 border-4 border-amber-600 rounded-3xl py-4 px-6 max-w-sm mx-auto shadow-sm">
+                            <span class="block text-xs font-extrabold uppercase tracking-widest text-amber-950">
+                                Quantità da prendere
+                            </span>
+                            <span class="font-display text-4xl sm:text-5xl font-black tracking-tight">
+                                ${row.kg} ${row.kg === 1 ? 'KG' : 'KG'}
+                            </span>
+                        </div>
+
+                        <!-- Pulsante grande Riascolta -->
+                        <div>
+                            <button type="button"
+                                    onclick="speakCurrentBvRow()"
+                                    class="btn-game w-full py-3.5 px-5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-display text-lg sm:text-xl font-bold flex items-center justify-center gap-2.5">
+                                <span>🔊</span> Riascolta
+                            </button>
+                        </div>
+
+                        <!-- Pulsante unico principale in basso -->
+                        <div class="pt-1">
+                            <button type="button"
+                                    onclick="completeCurrentBvRow()"
+                                    class="btn-game w-full py-5 px-6 rounded-3xl bg-emerald-600 hover:bg-emerald-700 text-white font-display text-xl sm:text-2xl font-extrabold shadow-md flex items-center justify-center gap-2.5">
+                                <span>✅</span> ${isLastRow ? 'Preso • Completa ordine' : 'Preso • Riga successiva'}
+                            </button>
+                        </div>
+
+                        <!-- Tasto secondario discreto Riga precedente -->
+                        <div class="pt-2 flex items-center justify-between gap-2 border-t border-slate-100">
+                            <button type="button"
+                                    onclick="prevBvRow()"
+                                    ${idx === 0 ? 'disabled' : ''}
+                                    class="px-4 py-2 rounded-xl text-xs font-bold transition ${idx === 0 ? 'text-slate-300 cursor-not-allowed' : 'text-slate-600 hover:bg-slate-100 bg-slate-50 border border-slate-200'}">
+                                ← Riga precedente
+                            </button>
+                            <span class="text-[11px] text-slate-400 font-medium">
+                                Totale riga: ${takenKgIncludingCurrent}/${totalKg} kg
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Lettura vocale automatica all'apparire della riga
+            setTimeout(() => {
+                if (bvState.step === 'picking' && bvState.currentIndex === idx) {
+                    speakItalian(buildBvRowSpeech(row, idx + 1), 0.86);
+                }
+            }, 180);
+        }
+
+        function completeCurrentBvRow() {
+            playSound('correct');
+            if (bvState.currentIndex < bvState.items.length - 1) {
+                bvState.currentIndex++;
+                renderBollaVocalePicking();
+            } else {
+                bvState.step = 'summary';
+                renderBollaVocaleSummary();
+            }
+        }
+
+        function prevBvRow() {
+            if (bvState.currentIndex <= 0) return;
+            playSound('click');
+            bvState.currentIndex--;
+            renderBollaVocalePicking();
+        }
+
+        // SCHERMATA 3 — RIEPILOGO FINALE
+        function buildBvSummarySpeech() {
+            const totalKg = bvState.items.reduce((s, r) => s + r.kg, 0);
+            const kgWord = totalKg === 1 ? 'chilo' : 'chili';
+            return `Ordine completato. Cliente ${bvState.cliente}, Team ${bvState.team}, totale ${totalKg} ${kgWord}. Prendi l'etichetta e applicala sui cartoni.`;
+        }
+
+        function speakBvSummary() {
+            playSound('click');
+            speakItalian(buildBvSummarySpeech(), 0.88);
+        }
+
+        function renderBollaVocaleSummary() {
+            playSound('finish');
+            const container = document.getElementById('app-container');
+            const totalKg = bvState.items.reduce((s, r) => s + r.kg, 0);
+
+            container.innerHTML = `
+                <div class="max-w-2xl mx-auto animate-pop space-y-5">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 border-4 border-emerald-500 shadow-lg text-center space-y-5">
+                        <div class="text-6xl">🎉</div>
+                        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900">
+                            Ordine Completato!
+                        </h2>
+
+                        <!-- Dati Cliente, Team e Totale Kg -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
+                            <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3.5 sm:col-span-2">
+                                <span class="text-[11px] uppercase font-bold text-amber-800 block">Cliente</span>
+                                <span class="font-display text-2xl font-extrabold text-slate-900">${bvState.cliente}</span>
+                            </div>
+                            <div class="bg-[#001F5B] text-white border-2 border-amber-400 rounded-2xl p-3.5">
+                                <span class="text-[11px] uppercase font-bold text-amber-300 block">Team</span>
+                                <span class="font-display text-3xl font-black text-amber-300">${bvState.team}</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4">
+                            <span class="text-xs uppercase font-bold text-emerald-800 block">Totale kg completato</span>
+                            <span class="font-display text-4xl font-black text-emerald-700">${totalKg} kg</span>
+                        </div>
+
+                        <!-- Promemoria etichetta sui cartoni -->
+                        <div class="bg-amber-100 border-2 border-amber-400 rounded-2xl p-4 text-amber-950">
+                            <p class="font-display text-lg sm:text-xl font-bold flex items-center justify-center gap-2">
+                                <span>🏷️</span> Prendi l'etichetta di <span class="underline">${bvState.cliente}</span> (Team ${bvState.team}) e applicala sui cartoni!
+                            </p>
+                        </div>
+
+                        <!-- Pulsante Riascolta cliente e team -->
+                        <button type="button"
+                                onclick="speakBvSummary()"
+                                class="btn-game w-full py-4 px-5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-display text-lg sm:text-xl font-bold flex items-center justify-center gap-2.5">
+                            <span>🔊</span> Riascolta cliente e team
+                        </button>
+
+                        <!-- Elenco righe spuntate per controllo finale -->
+                        <div class="text-left pt-2">
+                            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">
+                                Controllo righe prelevate (${bvState.items.length})
+                            </h3>
+                            <div class="rounded-2xl border-2 border-slate-200 divide-y divide-slate-200 overflow-hidden bg-slate-50/60">
+                                ${bvState.items.map((row, idx) => {
+                                    const linea = getBvLineaInfo(row.pasta);
+                                    const codeBadge = row.pasta.codiceNum ? `
+                                        <span class="px-2 py-0.5 rounded-md text-xs font-mono font-semibold bg-transparent text-slate-900 border border-slate-900 shrink-0">
+                                            N° ${row.pasta.codiceNum}
+                                        </span>
+                                    ` : '';
+                                    return `
+                                        <div class="flex items-center justify-between gap-2 px-4 py-2.5 text-sm bg-white">
+                                            <div class="flex items-center gap-2 min-w-0">
+                                                <span class="text-emerald-600 font-bold shrink-0">✅</span>
+                                                <span class="text-xs font-bold text-slate-700 shrink-0">${idx + 1}.</span>
+                                                ${codeBadge}
+                                                <span class="font-bold text-slate-800 truncate">${row.pasta.nome}</span>
+                                                <span class="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded border hidden sm:inline-block ${linea.badgeClass}">
+                                                    ${linea.label}
+                                                </span>
+                                            </div>
+                                            <span class="font-display font-extrabold text-base text-amber-700 shrink-0">${row.kg} kg</span>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Azioni finali -->
+                        <div class="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
+                            <button type="button"
+                                    onclick="startNewBvBolla()"
+                                    class="btn-game px-6 py-3.5 rounded-2xl bg-amber-600 hover:bg-amber-700 text-white font-bold">
+                                📋 Carica nuova bolla
+                            </button>
+                            <button type="button"
+                                    onclick="goHome()"
+                                    class="btn-game px-6 py-3.5 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold">
+                                🏠 Chiudi e torna al Menu
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Lettura vocale automatica all'apertura del riepilogo
+            setTimeout(() => {
+                if (bvState.step === 'summary') {
+                    speakItalian(buildBvSummarySpeech(), 0.88);
+                }
+            }, 220);
+        }
+
+        function startNewBvBolla() {
+            stopSpeech();
+            playSound('click');
+            bvState = {
+                step: 'setup',
+                cliente: '',
+                team: '',
+                searchQuery: '',
+                lineFilter: 'tutti',
+                items: [],
+                currentIndex: 0
+            };
+            renderBollaVocaleSetup();
+        }
+
         // -------------------- MODALE PERSONALIZZATO --------------------
         function showModal(icon, title, body) {
             document.getElementById('modal-icon').textContent = icon;
@@ -1555,4 +2347,3 @@
     </script>
 </body>
 </html>
-
