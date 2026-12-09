@@ -1997,7 +1997,7 @@
                     <div class="bg-white rounded-3xl p-5 border-2 border-amber-200 shadow-xs space-y-4">
                         <div class="flex items-center justify-between gap-2">
                             <h3 class="font-bold text-slate-800 text-base flex items-center gap-2">
-                                <span>📋</span> Righe della Bolla
+                                <span>📋</span> Formati selezionati:
                             </h3>
                             ${bvState.items.length > 0 ? `
                                 <button type="button" onclick="clearBvBolla()" class="text-xs font-bold text-rose-600 hover:text-rose-700 underline">
@@ -2201,7 +2201,7 @@
         function buildBvSummarySpeech() {
             const totalKg = bvState.items.reduce((s, r) => s + r.kg, 0);
             const kgWord = totalKg === 1 ? 'chilo' : 'chili';
-            return `Ordine completato. Cliente ${bvState.cliente}, Team ${bvState.team}, totale ${totalKg} ${kgWord}. Prendi l'etichetta e applicala sui cartoni.`;
+            return `Ordine completato. Prendi l'etichetta per ${bvState.cliente}, Team ${bvState.team}.`;
         }
 
         function speakBvSummary() {
