@@ -78,12 +78,11 @@
     </style>
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="img/180.png">
-    <meta name="theme-color" content="#001F5B">
     <script>
-        if ("serviceWorker" in navigator) {
+        if ("serviceWorker" in navigator && (window.location.protocol === "http:" || window.location.protocol === "https:")) {
           window.addEventListener("load", () => {
             navigator.serviceWorker.register("./sw.js").catch((err) => {
-              console.error("Errore registrazione Service Worker:", err);
+              console.warn("Service Worker non disponibile in questo ambiente:", err);
             });
           });
         }
@@ -118,13 +117,13 @@
                     "Piersilvio", "Luca", "Luciano", "Maurizio", "Gianluca",
                     "Pippo", "Pierpiero", "Gennaro", "Ciro", "Vito", "Donato",
                     "Oronzo", "Manuel", "Jimmy", "Pasquale", "Enzo", "Felice",
-                    "Carcarlo", "Mario Pio", "Guido Maria", "Gianbruno", "Marlon",
+                    "Carcarlo", "Guido Maria", "Gianbruno", "Marlon",
                     "Kevin", "Chanel", "Jessica", "Nathan", "Michael", "Achille",
                     "Margherita", "Cleopatra", "Ginevra", "Anastasia", "Guendalina",
                     "Ortensia", "Filomena", "Brunilde", "Domitilla", "Caterina",
                     "Olimpia", "Isabella", "Beatrice", "Penelope", "Fiorenza", 
-                    "Ortensia", "Eufemia", "Cunegonda", "Gelsomina", "Genoveffa", 
-                    "Addolorata", "Teodolinda", "Ermenegilda", "Consolata", "Allegra", 
+                    "Eufemia", "Cunegonda", "Gelsomina", "Genoveffa", 
+                    "Addolorata", "Teodolinda", "Ermenegilda", "Consolata", "Allegra"
                 ],
                 cognomi: [
                     "Cipollino", "Biscotto", "Sbadiglio", "Forchetta", "Pravettoni",
@@ -137,7 +136,7 @@
                     "Fantoni", "Cavallo", "La Pezza", "Baudaffi", "Pettinari", "Brega", 
                     "Corleone", "Mazzanti Vien dal Mare", "Balabam", "Barambani", "Semenzara", 
                     "Maria Ricciardelli", "Di Traverso", "Sbilenco", "Della Muffa", "Di Sbieco", 
-                    "Esposito", "Brambilla", "Fumagalli", "Cacace", "Scognamiglio", "Zappalà",
+                    "Esposito", "Brambilla", "Fumagalli", "Cacace", "Scognamiglio", "Zappalà"
                 ]
             },
             
@@ -215,7 +214,7 @@
          ===================================================================== -->
     <script id="pasta-data-script">
         const PASTA_DATABASE = [
-            // ================= CATEGORIA: CLASSICI (Parte 1/2: 22 formati) =================
+            // ================= CATEGORIA: CLASSICI =================
             { id: "bucatini", nome: "Bucatini", codice: "n.9", peso: 1000, categoria: "classici", pack: "plastica", tipo: "Pasta lunga", ricetta: "Amatriciana, pasta con le sarde", img: "img/bucatini.png", desc: "Spaghetti spessi con un foro centrale che trattiene il sugo anche all'interno." },
             { id: "capellini", nome: "Capellini", codice: "n.1", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta lunga", ricetta: "Brodo ristretto, consommé, sughi leggerissimi", img: "img/capellini.png", desc: "Filamenti sottilissimi e delicati, ideali per brodi leggeri e cotture rapide." },
             { id: "casarecce", nome: "Casarecce", codice: "n.87", peso: 1000, categoria: "classici", pack: "plastica", tipo: "Pasta corta", ricetta: "Pesto alla siciliana, pasta alla Norma", img: "img/casarecce.png", desc: "Pasta corta arrotolata su se stessa con punte leggermente ricurve." },
@@ -228,7 +227,7 @@
             { id: "ditaloni_lisci", nome: "Ditaloni lisci", codice: "n.46", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Pasta e patate, zuppe rustiche di legumi", img: "img/ditaloni_lisci.png", desc: "Ditali di formato più grande con superficie liscia, consistenti al morso." },
             { id: "ditaloni_rigati", nome: "Ditaloni rigati", codice: "n.49", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Pasta e lenticchie, sughi di verdure e pancetta", img: "img/ditaloni_rigati.png", desc: "Tubi corti e larghi con rigatura esterna per trattenere al meglio i condimenti." },
             { id: "farfalle_imu", nome: "Farfalle IMU", codice: "n.265", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Salmone e panna, zucchine e zafferano, insalate fredde", img: "img/farfalle.png", desc: "Rettangoli di pasta pizzicati al centro, allegri e ottimi anche per insalate di pasta." },
-            { id: "farfalline", nome: "Farfalline", codice: "n.59", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pastina", ricetta: "Perfette per minestre o in brodo, si prestano alla creazione di divertenti varianti", img: "img/farfalline.png", desc: "Grazie al bordo dentellato e alle piccole ali concave, sono gradite anche ai bambini che le associano fantasticamente al modo animale." },
+            { id: "farfalline", nome: "Farfalline", codice: "n.59", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pastina", ricetta: "Perfette per minestre o in brodo, si prestano alla creazione di divertenti varianti", img: "img/farfalline.png", desc: "Grazie al bordo dentellato e alle piccole ali concave, sono gradite anche ai bambini che le associano fantasticamente al mondo animale." },
             { id: "fusilli_imu", nome: "Fusilli IMU", codice: "n.98", peso: 1000, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Pesto alla genovese, ragù classico, insalate di pasta", img: "img/fusilli.png", desc: "Classiche eliche a tre ali che catturano ogni tipo di sugo o pesto." },
             { id: "gnocchetti_sardi", nome: "Gnocchetti sardi", codice: "n.60", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Ragù alla campidanese (salsiccia e zafferano)", img: "img/gnocchetti_sardi.png", desc: "Piccole conchiglie rigate e allungate tipiche della tradizione sarda." },
             { id: "gnocchi", nome: "Gnocchi", codice: "n.85", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Sugo di pomodoro e basilico, crema di formaggi", img: "img/gnocchi.png", desc: "Pasta corta panciuta e rigata con cavità interna che accoglie il condimento." },
@@ -261,7 +260,7 @@
             { id: "tortiglioni_imu", nome: "Tortiglioni IMU", codice: "n.83", peso: 1000, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Ragù alla bolognese, salsiccia e funghi, pasta al forno", img: "img/tortiglioni.png", desc: "Grandi tubi con rigatura elicoidale profonda che avvolge il condimento." },
             { id: "ziti_tagliati_imu", nome: "Ziti tagliati IMU", codice: "n.74", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Ragù napoletano alla genovese, timballi al forno", img: "img/ziti_tagliati.png", desc: "Tubi lisci di medio-grande diametro tagliati corti, tradizionali per sughi al forno." },
 
-            // ================= CATEGORIA: SPECIALITA (In ordine alfabetico) =================
+            // ================= CATEGORIA: SPECIALITA =================
             { id: "cellentani", nome: "Cellentani", codice: "", peso: 500, categoria: "specialita", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Melanzane e salsiccia, pesto e pomodorini", img: "img/cellentani.png", desc: "Tubi rigati avvolti a spirale (cavatappi), divertenti e versatili." },
             { id: "fusilli_bucati_corti", nome: "Fusilli bucati corti", codice: "n.292", peso: 500, categoria: "specialita", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Ragù napoletano, ricotta e pomodoro", img: "img/fusilli_bucati_corti.png", desc: "Spirali corte e forate al centro, ispirate alla tradizione campana." },
             { id: "orecchiette", nome: "Orecchiette", codice: "", peso: 500, categoria: "specialita", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Cime di rapa, pomodorini e ricotta marzotica", img: "img/orecchiette.png", desc: "Dischetti concavi ruvidi all'esterno, simbolo della tradizione pugliese." },
@@ -269,7 +268,7 @@
             { id: "tagliatelle", nome: "Tagliatelle", codice: "", peso: 500, categoria: "specialita", pack: "cartoncino", tipo: "Nidi", ricetta: "Ragù alla bolognese, funghi porcini, tartufo", img: "img/tagliatelle.png", desc: "Nastri lunghi e piatti della tradizione emiliana, ideali col ragù alla bolognese." },
             { id: "trofie", nome: "Trofie", codice: "", peso: 500, categoria: "specialita", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Pesto alla genovese con patate e fagiolini", img: "img/trofie.png", desc: "Bastoncini affusolati e attorcigliati tipici della Liguria, nati per il pesto." },
 
-            // ================= CATEGORIA: AL BRONZO (Tutti 500g, senza numero, ordine alfabetico) =================
+            // ================= CATEGORIA: AL BRONZO =================
             { id: "fusilli_bro", nome: "Fusilli al bronzo", codice: "", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta corta", ricetta: "Pesto alla genovese, sughi di verdure e speck", img: "img/fusilli-BRO.png", desc: "Trafilati al bronzo per una superficie ruvida e porosa che lega perfettamente il sugo." },
             { id: "fusilloni_bro", nome: "Fusilloni al bronzo", codice: "", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta corta", ricetta: "Ragù di salsiccia, crema di zucchine e gamberi", img: "img/fusilloni-BRO.png", desc: "Grandi spirali ruvide trafilate al bronzo, di grande presenza nel piatto." },
             { id: "linguine_bro", nome: "Linguine al bronzo", codice: "", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta lunga", ricetta: "Vongole e bottarga, sugo allo scoglio", img: "img/linguine-BRO.png", desc: "Linguine ruvide e porose grazie alla trafilatura al bronzo." },
@@ -281,7 +280,7 @@
             { id: "spaghettoni_bro", nome: "Spaghettoni al bronzo", codice: "", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta lunga", ricetta: "Cacio e pepe, aglio olio e peperoncino, carbonara", img: "img/spaghettoni-BRO.png", desc: "Spaghettoni spessi e porosi trafilati al bronzo, eccellenti al dente." },
             { id: "tortiglioni_bro", nome: "Tortiglioni al bronzo", codice: "", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta corta", ricetta: "Ragù di carne, sugo alla boscaiola", img: "img/tortiglioni-BRO.png", desc: "Tortiglioni dall'elevata ruvidità, catturano ogni condimento." },
 
-            // ================= CATEGORIA: INTEGRALI (Tutti 500g, senza numero, ordine alfabetico) =================
+            // ================= CATEGORIA: INTEGRALI =================
             { id: "farfalle_int", nome: "Farfalle integrali", codice: "", peso: 500, categoria: "integrali", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Zucchine e gamberetti, pesto e pomodorini", img: "img/farfalle-INT.png", desc: "Farfalle ricche di fibre da semola integrale di grano duro." },
             { id: "fusilli_int", nome: "Fusilli integrali", codice: "", peso: 500, categoria: "integrali", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Verdure grigliate, pesto alla genovese", img: "img/fusilli-INT.png", desc: "Fusilli integrali dal gusto rustico e ricco di fibre." },
             { id: "linguine_int", nome: "Linguine integrali", codice: "", peso: 500, categoria: "integrali", pack: "cartoncino", tipo: "Pasta lunga", ricetta: "Sugo di pesce spada e melanzane, pomodorini", img: "img/linguine-INT.png", desc: "Linguine da semola integrale, perfette con verdure e sughi leggeri." },
@@ -290,7 +289,7 @@
             { id: "spaghetti_int", nome: "Spaghetti integrali", codice: "", peso: 500, categoria: "integrali", pack: "cartoncino", tipo: "Pasta lunga", ricetta: "Aglio olio e peperoncino, verdure saltate", img: "img/spaghetti-INT.png", desc: "Spaghetti da semola integrale di grano duro, fonte naturale di fibre." },
             { id: "tortiglioni_int", nome: "Tortiglioni integrali", codice: "", peso: 500, categoria: "integrali", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Ragù di carne o lenticchie, funghi e ricotta", img: "img/tortiglioni-INT.png", desc: "Tortiglioni integrali corposi e saporiti." },
 
-            // ================= CATEGORIA: SENZA GLUTINE (Tutti 400g, senza numero, ordine alfabetico) =================
+            // ================= CATEGORIA: SENZA GLUTINE =================
             { id: "fusilli_sg", nome: "Fusilli senza glutine", codice: "", peso: 400, categoria: "senza_glutine", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Pesto, pomodorini e mozzarella, insalate di pasta", img: "img/fusilli-SG.png", desc: "Fusilli preparati con mais e riso, senza glutine." },
             { id: "penne_rigate_sg", nome: "Penne rigate senza glutine", codice: "", peso: 400, categoria: "senza_glutine", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Arrabbiata, ragù alla bolognese, pomodoro e basilico", img: "img/penne_rigate-SG.png", desc: "Penne rigate senza glutine dal gusto equilibrato e ottima tenuta." },
             { id: "spaghetti_sg", nome: "Spaghetti senza glutine", codice: "", peso: 400, categoria: "senza_glutine", pack: "cartoncino", tipo: "Pasta lunga", ricetta: "Carbonara, vongole, pomodoro e basilico", img: "img/spaghetti-SG.png", desc: "Spaghetti senza glutine di mais e riso." },
@@ -383,7 +382,7 @@
     </div>
 
     <!-- =====================================================================
-         LOGICA APPLICATIVA, AUDIO SYNTH, QUIZ, SIMULATORE BOLLA E BOLLA VOCALE
+         LOGICA APPLICATIVA, AUDIO SYNTH, QUIZ, SIMULATORE BOLLA E BOLLA GUIDATA
          ===================================================================== -->
     <script>
         // -------------------- APPLICAZIONE TEMA DA CONFIG --------------------
@@ -397,6 +396,10 @@
             root.style.setProperty('--bg-app', t.bgApp);
             root.style.setProperty('--card-bg', t.cardBg);
             root.style.setProperty('--text-main', t.textMain);
+            const logoImg = document.getElementById('app-logo-img');
+            if (logoImg && APP_CONFIG.logoPath) {
+                logoImg.src = APP_CONFIG.logoPath;
+            }
         }
         applyTheme();
 
@@ -410,6 +413,7 @@
 
         async function initAudio() {
             if (audioInitialized) return;
+            if (typeof Tone === 'undefined') return;
             try {
                 await Tone.start();
                 synthSfx = new Tone.PolySynth(Tone.Synth, {
@@ -448,7 +452,7 @@
         function playSound(type) {
             if (!sfxEnabled) return;
             initAudio().then(() => {
-                if (!synthSfx) return;
+                if (!synthSfx || typeof Tone === 'undefined') return;
                 const now = Tone.now();
                 if (type === 'click') {
                     synthSfx.triggerAttackRelease("C5", "32n", now);
@@ -490,6 +494,16 @@
         }
 
         // -------------------- UTILITY IMMAGINI & TAG PACK --------------------
+        function escapeHTML(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
         function getCatalogCategoryStyle(cat) {
             const styles = {
                 classici: 'bg-[#1C3676] text-white border border-[#93B4E8]',
@@ -509,8 +523,8 @@
                 <rect width="300" height="200" fill="#fef3c7"/>
                 <rect x="8" y="8" width="284" height="184" rx="12" fill="none" stroke="${catColor}" stroke-width="3" stroke-dasharray="6,4"/>
                 <text x="150" y="92" font-family="sans-serif" font-size="36" text-anchor="middle">🍝</text>
-                <text x="150" y="130" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1f2937" text-anchor="middle">${item.nome}</text>
-                <text x="150" y="152" font-family="sans-serif" font-size="11" fill="#6b7280" text-anchor="middle">${item.img} (300x200)</text>
+                <text x="150" y="130" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1f2937" text-anchor="middle">${escapeHTML(item.nome)}</text>
+                <text x="150" y="152" font-family="sans-serif" font-size="11" fill="#6b7280" text-anchor="middle">${escapeHTML(item.img)} (300x200)</text>
             </svg>`;
             return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
         }
@@ -534,7 +548,7 @@
             return `
                 <div class="relative overflow-hidden rounded-xl border border-amber-200 bg-amber-50 shadow-inner">
                     ${tagHTML}
-                    <img src="${item.img}" alt="${item.nome}" class="${customClass}" onerror="this.onerror=null; this.src='${fallbackSrc}';">
+                    <img src="${item.img}" alt="${escapeHTML(item.nome)}" class="${customClass}" onerror="this.onerror=null; this.src='${fallbackSrc}';">
                 </div>
             `;
         }
@@ -581,6 +595,8 @@
             playSound('click');
             document.getElementById('btn-home-nav').classList.add('hidden');
             const container = document.getElementById('app-container');
+            const hasSavedBolla = bvState && (bvState.items.length > 0 || bvState.cliente.trim() !== '' || bvState.team !== '');
+
             container.innerHTML = `
                 <div class="animate-pop space-y-6">
                     <!-- Banner Benvenuto -->
@@ -681,26 +697,34 @@
                         </button>
                     </div>
 
-                    <!-- Strumento Operativo sul Campo: Bolla Vocale -->
-                    <div class="pt-1">
-                        <button onclick="openBollaVocale()" class="btn-game w-full bg-gradient-to-r from-[#001F5B] to-blue-900 hover:from-blue-950 hover:to-blue-800 text-white border-2 border-amber-400 rounded-2xl p-5 text-left flex items-center justify-between gap-4 shadow-md group">
+                    <!-- Strumento Operativo sul Campo: Supporto Operativo al Prelievo -->
+                    <div class="pt-2">
+                        <h3 class="text-lg font-bold text-slate-800 mb-3 flex items-center gap-2">
+                            <span>📋</span> Supporto Operativo al Prelievo
+                        </h3>
+                        <button onclick="openBollaGuidata()" class="btn-game w-full bg-gradient-to-r from-emerald-800 via-teal-800 to-emerald-900 hover:from-emerald-700 hover:to-teal-800 text-white border-2 border-amber-400 rounded-2xl p-5 text-left flex items-center justify-between gap-4 shadow-md group">
                             <div class="flex items-center gap-4">
-                                <div class="w-14 h-14 rounded-2xl bg-sky-100 text-[#001F5B] border-2 border-sky-300 flex items-center justify-center text-3xl shrink-0 group-hover:scale-110 transition-transform shadow-sm">
-                                    🗣️
+                                <div class="w-14 h-14 rounded-2xl bg-amber-100 text-emerald-900 border-2 border-amber-300 flex items-center justify-center text-3xl shrink-0 group-hover:scale-110 transition-transform shadow-sm">
+                                    🧭
                                 </div>
                                 <div>
                                     <div class="flex flex-wrap items-center gap-2">
-                                        <h4 class="font-display text-xl font-bold text-amber-300">Bolla Vocale</h4>
-                                        <span class="px-2.5 py-0.5 bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 rounded-md text-[11px] font-bold uppercase">
-                                            Prelievo guidato
+                                        <h4 class="font-display text-xl font-bold text-amber-300">Bolla Guidata</h4>
+                                        <span class="px-2.5 py-0.5 bg-amber-400/20 text-amber-200 border border-amber-300/40 rounded-md text-[11px] font-bold uppercase">
+                                            Strumento di lavoro
                                         </span>
+                                        ${hasSavedBolla ? `
+                                            <span class="px-2.5 py-0.5 bg-emerald-400 text-slate-950 rounded-md text-[11px] font-extrabold uppercase animate-pulse">
+                                                ● Bolla in memoria
+                                            </span>
+                                        ` : ''}
                                     </div>
-                                    <p class="text-xs sm:text-sm text-blue-100 mt-1">
-                                        Legge una riga alla volta e ti guida nel prelievo
+                                    <p class="text-xs sm:text-sm text-emerald-50 mt-1">
+                                        Ti guida passo passo nella preparazione dell'ordine reale con aiuti personalizzabili
                                     </p>
                                 </div>
                             </div>
-                            <span class="text-amber-300 font-bold text-lg shrink-0 group-hover:translate-x-1 transition-transform">→</span>
+                            <span class="text-amber-300 font-bold text-xl shrink-0 group-hover:translate-x-1 transition-transform">→</span>
                         </button>
                     </div>
                 </div>
@@ -726,22 +750,20 @@
 
         function setCatalogSearch(val) {
             catalogSearch = val.toLowerCase().trim();
-            renderCatalog();
+            const gridEl = document.getElementById('catalog-grid');
+            const countEl = document.getElementById('catalog-count');
+            if (gridEl && countEl) {
+                const filtered = getFilteredCatalog();
+                countEl.textContent = `Ordinati per tipologia e in ordine alfabetico (${filtered.length} formati visualizzati)`;
+                gridEl.innerHTML = renderCatalogCardsHTML(filtered);
+            } else {
+                renderCatalog();
+            }
         }
 
-        function renderCatalog() {
-            const container = document.getElementById('app-container');
-            const categories = [
-                { id: 'tutti', label: 'Tutti' },
-                { id: 'classici', label: 'I Classici' },
-                { id: 'specialita', label: "Specialita'" },
-                { id: 'bronzo', label: 'Al Bronzo' },
-                { id: 'integrali', label: 'Integrali' },
-                { id: 'senza_glutine', label: 'Senza Glutine' }
-            ];
-
+        function getFilteredCatalog() {
             const catOrder = { classici: 1, specialita: 2, bronzo: 3, integrali: 4, senza_glutine: 5 };
-            const filtered = PASTA_DATABASE
+            return PASTA_DATABASE
                 .filter(item => {
                     const matchCat = catalogFilter === 'tutti' || item.categoria === catalogFilter;
                     const matchText = !catalogSearch ||
@@ -756,6 +778,61 @@
                     }
                     return a.nome.localeCompare(b.nome, 'it');
                 });
+        }
+
+        function renderCatalogCardsHTML(filtered) {
+            if (filtered.length === 0) {
+                return `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-slate-500 border border-amber-200">Nessun formato trovato con questi criteri di ricerca.</div>`;
+            }
+            return filtered.map(item => `
+                <div class="bg-white rounded-2xl border border-amber-200 overflow-hidden shadow-xs hover:shadow-md transition flex flex-col">
+                    <div class="p-3 pb-0">
+                        ${renderPastaImageHTML(item, true)}
+                    </div>
+                    <div class="p-4 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md ${getCatalogCategoryStyle(item.categoria)}">
+                                    ${formatCategoriaLabel(item.categoria)}
+                                </span>
+                                ${item.tipo ? `
+                                    <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">
+                                        ${item.tipo}
+                                    </span>
+                                ` : ''}
+                            </div>
+                            <h3 class="font-display text-lg font-bold text-slate-800 mt-1">
+                                ${item.nome} ${item.codice ? `<span class="text-amber-600">(${item.codice})</span>` : ''}
+                            </h3>
+                            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${item.desc}</p>
+                            ${item.ricetta ? `
+                                <p class="text-xs text-slate-700 mt-2 leading-relaxed">
+                                    <strong class="text-emerald-700">Ideale con:</strong> ${item.ricetta}
+                                </p>
+                            ` : ''}
+                        </div>
+                        <div class="mt-3 pt-2.5 border-t border-slate-100">
+                            <div class="w-full text-center text-xs px-3 py-1.5 rounded-md border ${item.pack === 'plastica' ? 'bg-sky-100 text-sky-900 border-sky-200' : 'bg-amber-100 text-amber-900 border-amber-200'}">
+                                Confezione ${item.pack ? `in <strong>${item.pack}</strong> ` : ''}da <strong>${formatPeso(item.peso)}</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderCatalog() {
+            const container = document.getElementById('app-container');
+            const categories = [
+                { id: 'tutti', label: 'Tutti' },
+                { id: 'classici', label: 'I Classici' },
+                { id: 'specialita', label: "Specialita'" },
+                { id: 'bronzo', label: 'Al Bronzo' },
+                { id: 'integrali', label: 'Integrali' },
+                { id: 'senza_glutine', label: 'Senza Glutine' }
+            ];
+
+            const filtered = getFilteredCatalog();
 
             container.innerHTML = `
                 <div class="animate-pop space-y-5">
@@ -765,9 +842,9 @@
                                 <h2 class="text-2xl font-bold text-slate-800 flex items-center gap-2">
                                     <span>📖</span> Catalogo Formati di Pasta
                                 </h2>
-                                <p class="text-xs text-slate-500">Ordinati per tipologia e in ordine alfabetico (${filtered.length} formati visualizzati)</p>
+                                <p id="catalog-count" class="text-xs text-slate-500">Ordinati per tipologia e in ordine alfabetico (${filtered.length} formati visualizzati)</p>
                             </div>
-                            <input type="text" value="${catalogSearch}" oninput="setCatalogSearch(this.value)" placeholder="Cerca nome o numero (es. n.73)..." class="px-4 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-amber-500 w-full sm:w-64">
+                            <input type="text" value="${escapeHTML(catalogSearch)}" oninput="setCatalogSearch(this.value)" placeholder="Cerca nome o numero (es. n.73)..." class="px-4 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-amber-500 w-full sm:w-64">
                         </div>
 
                         <!-- Filtri Categoria -->
@@ -781,44 +858,9 @@
                     </div>
 
                     <!-- Griglia Schede Pasta -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                        ${filtered.map(item => `
-                            <div class="bg-white rounded-2xl border border-amber-200 overflow-hidden shadow-xs hover:shadow-md transition flex flex-col">
-                                <div class="p-3 pb-0">
-                                    ${renderPastaImageHTML(item, true)}
-                                </div>
-                                <div class="p-4 flex-grow flex flex-col justify-between">
-                                    <div>
-                                        <div class="flex items-center justify-between gap-2 mb-1">
-                                            <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md ${getCatalogCategoryStyle(item.categoria)}">
-                                                ${formatCategoriaLabel(item.categoria)}
-                                            </span>
-                                            ${item.tipo ? `
-                                                <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">
-                                                    ${item.tipo}
-                                                </span>
-                                            ` : ''}
-                                        </div>
-                                        <h3 class="font-display text-lg font-bold text-slate-800 mt-1">
-                                            ${item.nome} ${item.codice ? `<span class="text-amber-600">(${item.codice})</span>` : ''}
-                                        </h3>
-                                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${item.desc}</p>
-                                        ${item.ricetta ? `
-                                            <p class="text-xs text-slate-700 mt-2 leading-relaxed">
-                                                <strong class="text-emerald-700">Ideale con:</strong> ${item.ricetta}
-                                            </p>
-                                        ` : ''}
-                                    </div>
-                                    <div class="mt-3 pt-2.5 border-t border-slate-100">
-                                        <div class="w-full text-center text-xs px-3 py-1.5 rounded-md border ${item.pack === 'plastica' ? 'bg-sky-100 text-sky-900 border-sky-200' : 'bg-amber-100 text-amber-900 border-amber-200'}">
-                                            Confezione ${item.pack ? `in <strong>${item.pack}</strong> ` : ''}da <strong>${formatPeso(item.peso)}</strong>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        `).join('')}
+                    <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        ${renderCatalogCardsHTML(filtered)}
                     </div>
-
                 </div>
             `;
         }
@@ -875,22 +917,21 @@
                 return { type, target, options };
             }
 
-            if (type === 'indovina_nome' || type === 'trova_forma') {
-                const target = PASTA_DATABASE[Math.floor(Math.random() * PASTA_DATABASE.length)];
-                let pool = PASTA_DATABASE.filter(p => p.id !== target.id);
-                let distractors = [];
-                if (target.id === 'spaghetti') {
-                    const twin = PASTA_DATABASE.find(p => p.id === 'spaghetti_imu');
-                    if (twin) distractors.push(twin);
-                } else if (target.id === 'spaghetti_imu') {
-                    const twin = PASTA_DATABASE.find(p => p.id === 'spaghetti');
-                    if (twin) distractors.push(twin);
-                }
-                const remaining = shuffleArray(pool.filter(p => !distractors.some(d => d.id === p.id))).slice(0, 3 - distractors.length);
-                distractors = [...distractors, ...remaining];
-                const options = shuffleArray([target, ...distractors]);
-                return { type, target, options };
+            // indovina_nome / trova_forma
+            const target = PASTA_DATABASE[Math.floor(Math.random() * PASTA_DATABASE.length)];
+            let pool = PASTA_DATABASE.filter(p => p.id !== target.id);
+            let distractors = [];
+            if (target.id === 'spaghetti') {
+                const twin = PASTA_DATABASE.find(p => p.id === 'spaghetti_imu');
+                if (twin) distractors.push(twin);
+            } else if (target.id === 'spaghetti_imu') {
+                const twin = PASTA_DATABASE.find(p => p.id === 'spaghetti');
+                if (twin) distractors.push(twin);
             }
+            const remaining = shuffleArray(pool.filter(p => !distractors.some(d => d.id === p.id))).slice(0, 3 - distractors.length);
+            distractors = [...distractors, ...remaining];
+            const options = shuffleArray([target, ...distractors]);
+            return { type, target, options };
         }
 
         function renderQuizQuestion() {
@@ -1556,11 +1597,11 @@
             `;
         }
 
-        // -------------------- NUOVA MODALITÀ: BOLLA VOCALE (OPERATIVA) --------------------
+        // -------------------- NUOVA MODALITÀ: BOLLA GUIDATA (OPERATIVA) --------------------
         const BV_TEAMS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'S'];
+        const BV_STORAGE_KEY = 'pasta_master_bolla_guidata_v1';
 
-        // Catalogo dedicato per la Bolla Vocale: ordinato alfabeticamente per nome formato (A -> Z)
-        function buildBollaVocaleCatalog() {
+        function buildBollaGuidataCatalog() {
             return PASTA_DATABASE.map(item => ({
                 ...item,
                 codiceNum: item.codice ? item.codice.replace(/[^0-9]/g, '') : ''
@@ -1571,45 +1612,135 @@
             });
         }
 
-        const BV_CATALOG = buildBollaVocaleCatalog();
+        const BV_CATALOG = buildBollaGuidataCatalog();
 
-        let bvState = {
-            step: 'setup', // 'setup' | 'picking' | 'summary'
-            cliente: '',
-            team: '',
-            searchQuery: '',
-            lineFilter: 'tutti',
-            items: [], // Array di { uid, pasta, kg }
-            currentIndex: 0
-        };
+        // Impostazioni di default degli aiuti per il tirocinante:
+        // 'auto' = ON | 'button' = A SCELTA | 'off' = OFF
+        function getDefaultBvAids() {
+            return {
+                voice: 'auto',      // 'auto' | 'button' | 'off'
+                image: 'auto',      // 'auto' | 'button' | 'off'
+                packaging: 'auto',  // 'auto' | 'button' | 'off'
+                pastaType: 'auto'   // 'auto' | 'button' | 'off'
+            };
+        }
+
+        function createEmptyBvState() {
+            return {
+                step: 'setup', // 'setup' | 'picking' | 'summary'
+                cliente: '',
+                team: '',
+                searchQuery: '',
+                lineFilter: 'tutti',
+                items: [], // Array di { uid, pasta, kg }
+                currentIndex: 0,
+                aids: getDefaultBvAids(),
+                revealedForCurrentRow: {
+                    image: false,
+                    packaging: false,
+                    pastaType: false
+                }
+            };
+        }
+
+        // Carica eventuale bolla memorizzata da localStorage
+        function loadBvStateFromStorage() {
+            try {
+                const raw = localStorage.getItem(BV_STORAGE_KEY);
+                if (!raw) return createEmptyBvState();
+                const parsed = JSON.parse(raw);
+                const reconstructedItems = (parsed.items || []).map(savedRow => {
+                    const foundPasta = BV_CATALOG.find(p => p.id === savedRow.pastaId);
+                    if (!foundPasta) return null;
+                    return {
+                        uid: savedRow.uid || `${foundPasta.id}_${Date.now()}`,
+                        pasta: foundPasta,
+                        kg: Number(savedRow.kg) || 1
+                    };
+                }).filter(Boolean);
+
+                return {
+                    step: parsed.step || 'setup',
+                    cliente: parsed.cliente || '',
+                    team: parsed.team || '',
+                    searchQuery: '',
+                    lineFilter: 'tutti',
+                    items: reconstructedItems,
+                    currentIndex: Math.min(Number(parsed.currentIndex) || 0, Math.max(0, reconstructedItems.length - 1)),
+                    aids: { ...getDefaultBvAids(), ...(parsed.aids || {}) },
+                    revealedForCurrentRow: {
+                        image: false,
+                        packaging: false,
+                        pastaType: false
+                    }
+                };
+            } catch (e) {
+                console.warn("Impossibile ripristinare la bolla salvata:", e);
+                return createEmptyBvState();
+            }
+        }
+
+        function saveBvStateToStorage() {
+            try {
+                const serializable = {
+                    step: bvState.step,
+                    cliente: bvState.cliente,
+                    team: bvState.team,
+                    currentIndex: bvState.currentIndex,
+                    aids: bvState.aids,
+                    items: bvState.items.map(r => ({
+                        uid: r.uid,
+                        pastaId: r.pasta.id,
+                        kg: r.kg
+                    }))
+                };
+                localStorage.setItem(BV_STORAGE_KEY, JSON.stringify(serializable));
+            } catch (e) {
+                console.warn("Impossibile salvare la bolla:", e);
+            }
+        }
+
+        function clearBvStorageAndReset() {
+            try {
+                localStorage.removeItem(BV_STORAGE_KEY);
+            } catch (e) {
+                console.warn("Errore cancellazione storage:", e);
+            }
+            bvState = createEmptyBvState();
+        }
+
+        let bvState = loadBvStateFromStorage();
 
         function getBvLineaInfo(pasta) {
             if (pasta.categoria === 'bronzo') {
-              return {
-                label: 'AL BRONZO',
-                badgeClass: 'bg-[#B22B30] text-white border-[#F5C2C4]',
-                speech: 'categoria Al Bronzo'
-              };
+                return {
+                    label: 'AL BRONZO',
+                    badgeClass: 'bg-[#B22B30] text-white border-[#F5C2C4]',
+                    speech: 'categoria Al Bronzo'
+                };
             }
             if (pasta.categoria === 'senza_glutine') {
-              return {
-                label: 'SENZA GLUTINE',
-                badgeClass: 'bg-[#0177B5] text-white border-[#B3E0F7]',
-                speech: 'categoria Senza Glutine'
-              };
-            } if (pasta.categoria === 'integrali') {
-              return {
-                label: 'INTEGRALI',
-                badgeClass: 'bg-[#CF6C2B] text-white border-[#F6D2B8]',
-                speech: 'categoria Integrali'
-              };
-            } if (pasta.categoria === 'specialita') {
-              return {
-                label: "SPECIALITA'",
-                badgeClass: 'bg-blue-950 text-white border-blue-400',
-                speech: 'categoria Specialità'
-              };
-            } return {
+                return {
+                    label: 'SENZA GLUTINE',
+                    badgeClass: 'bg-[#0177B5] text-white border-[#B3E0F7]',
+                    speech: 'categoria Senza Glutine'
+                };
+            }
+            if (pasta.categoria === 'integrali') {
+                return {
+                    label: 'INTEGRALI',
+                    badgeClass: 'bg-[#CF6C2B] text-white border-[#F6D2B8]',
+                    speech: 'categoria Integrali'
+                };
+            }
+            if (pasta.categoria === 'specialita') {
+                return {
+                    label: "SPECIALITA'",
+                    badgeClass: 'bg-blue-950 text-white border-blue-400',
+                    speech: 'categoria Specialità'
+                };
+            }
+            return {
                 label: 'I CLASSICI',
                 badgeClass: 'bg-[#1C3676] text-white border-[#93B4E8]',
                 speech: 'categoria I Classici'
@@ -1660,33 +1791,52 @@
             }
         }
 
-        function openBollaVocale() {
+        function openBollaGuidata() {
             stopSpeech();
             playSound('click');
             document.getElementById('btn-home-nav').classList.remove('hidden');
-            bvState.step = 'setup';
-            renderBollaVocale();
-        }
 
-        function renderBollaVocale() {
-            if (bvState.step === 'setup') {
-                renderBollaVocaleSetup();
-            } else if (bvState.step === 'picking') {
-                renderBollaVocalePicking();
-            } else if (bvState.step === 'summary') {
-                renderBollaVocaleSummary();
+            if (bvState.items.length > 0 && (bvState.step === 'picking' || bvState.step === 'summary')) {
+                renderBollaGuidata();
+            } else {
+                bvState.step = 'setup';
+                renderBollaGuidataSetup();
             }
         }
 
-        // SCHERMATA 1 — CARICA BOLLA (EDUCATORE)
+        function renderBollaGuidata() {
+            if (bvState.step === 'setup') {
+                renderBollaGuidataSetup();
+            } else if (bvState.step === 'picking') {
+                renderBollaGuidataPicking();
+            } else if (bvState.step === 'summary') {
+                renderBollaGuidataSummary();
+            }
+        }
+
+        // SCHERMATA 1 — CARICA BOLLA E CONFIGURAZIONE AIUTI (JOB COACH)
         function setBvCliente(val) {
             bvState.cliente = val.toUpperCase();
+            saveBvStateToStorage();
         }
 
         function selectBvTeam(teamLetter) {
             playSound('click');
             bvState.team = teamLetter;
-            renderBollaVocaleSetup();
+            saveBvStateToStorage();
+            renderBollaGuidataSetup();
+        }
+
+        function setBvAidSetting(aidKey, mode) {
+            playSound('click');
+            bvState.aids[aidKey] = mode;
+            saveBvStateToStorage();
+            const aidsWrap = document.getElementById('bv-aids-list');
+            if (aidsWrap) {
+                aidsWrap.innerHTML = renderBvAidsPanelRowsHTML();
+            } else {
+                renderBollaGuidataSetup();
+            }
         }
 
         function setBvSearch(val) {
@@ -1700,7 +1850,7 @@
         function setBvLineFilter(filterId) {
             playSound('click');
             bvState.lineFilter = filterId;
-            renderBollaVocaleSetup();
+            renderBollaGuidataSetup();
         }
 
         function getFilteredBvCatalog() {
@@ -1739,6 +1889,7 @@
             }
 
             playSound('box');
+            saveBvStateToStorage();
             refreshBvSetupDynamicSections();
         }
 
@@ -1752,30 +1903,38 @@
                 row.kg = nextKg;
             }
             playSound('box');
+            saveBvStateToStorage();
             refreshBvSetupDynamicSections();
         }
 
         function removeBvRow(index) {
             playSound('click');
             bvState.items.splice(index, 1);
+            saveBvStateToStorage();
             refreshBvSetupDynamicSections();
         }
 
         function clearBvBolla() {
             playSound('click');
-            bvState.items = [];
-            refreshBvSetupDynamicSections();
+            clearBvStorageAndReset();
+            renderBollaGuidataSetup();
         }
 
         function refreshBvSetupDynamicSections() {
             const listEl = document.getElementById('bv-catalog-list');
             const summaryEl = document.getElementById('bv-order-summary');
             const totalBadgeEl = document.getElementById('bv-total-kg-badge');
+            const clearBtnContainer = document.getElementById('bv-clear-btn-wrap');
             if (listEl) listEl.innerHTML = renderBvCatalogListHTML();
             if (summaryEl) summaryEl.innerHTML = renderBvOrderSummaryHTML();
             if (totalBadgeEl) {
                 const totKg = bvState.items.reduce((s, r) => s + r.kg, 0);
                 totalBadgeEl.textContent = `${totKg} kg`;
+            }
+            if (clearBtnContainer) {
+                clearBtnContainer.innerHTML = bvState.items.length > 0
+                    ? `<button type="button" onclick="clearBvBolla()" class="text-xs font-bold text-rose-600 hover:text-rose-700 underline">Svuota tutto</button>`
+                    : '';
             }
         }
 
@@ -1893,7 +2052,50 @@
             `;
         }
 
-        function renderBollaVocaleSetup() {
+        function renderAidSelectorRow(aidKey, icon, title) {
+            const currentVal = bvState.aids[aidKey];
+            const options = [
+                { value: 'auto', label: 'ON' },
+                { value: 'button', label: 'A SCELTA' },
+                { value: 'off', label: 'OFF' }
+            ];
+
+            return `
+                <div class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+                    <span class="font-bold text-slate-800 text-xs sm:text-sm flex items-center gap-1.5 truncate">
+                        <span>${icon}</span>
+                        <span class="truncate">${title}</span>
+                    </span>
+                    <div class="inline-flex rounded-lg overflow-hidden border border-slate-300 shrink-0">
+                        ${options.map(opt => {
+                            const isSelected = currentVal === opt.value;
+                            let activeStyle = 'bg-emerald-600 text-white';
+                            if (opt.value === 'button') activeStyle = 'bg-sky-600 text-white';
+                            if (opt.value === 'off') activeStyle = 'bg-slate-700 text-white';
+
+                            return `
+                                <button type="button"
+                                        onclick="setBvAidSetting('${aidKey}', '${opt.value}')"
+                                        class="px-2 sm:px-2.5 py-1 text-[10px] sm:text-[11px] font-extrabold tracking-tight border-r last:border-r-0 border-slate-300 transition ${isSelected ? activeStyle : 'bg-white text-slate-600 hover:bg-amber-50'}">
+                                    ${opt.label}
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderBvAidsPanelRowsHTML() {
+            return `
+                ${renderAidSelectorRow('voice', '🔊', 'Lettura Vocale')}
+                ${renderAidSelectorRow('image', '🖼️', 'Immagine')}
+                ${renderAidSelectorRow('packaging', '📦', 'Confezione/Peso')}
+                ${renderAidSelectorRow('pastaType', '🍝', 'Tipologia')}
+            `;
+        }
+
+        function renderBollaGuidataSetup() {
             const container = document.getElementById('app-container');
             const totalKg = bvState.items.reduce((sum, r) => sum + r.kg, 0);
 
@@ -1907,25 +2109,35 @@
             ];
 
             container.innerHTML = `
-                <div class="max-w-3xl mx-auto animate-pop space-y-5">
+                <div class="max-w-3xl mx-auto animate-pop space-y-4">
                     <!-- Intestazione Carica Bolla -->
-                    <div class="bg-gradient-to-r from-[#001F5B] to-blue-900 text-white rounded-3xl p-5 sm:p-6 shadow-md border-2 border-amber-400">
+                    <div class="bg-gradient-to-r from-emerald-800 via-teal-800 to-emerald-900 text-white rounded-3xl p-5 sm:p-6 shadow-md border-2 border-amber-400">
                         <div class="flex items-center justify-between gap-3">
                             <div>
                                 <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-900 text-[11px] font-extrabold uppercase tracking-wider mb-1">
-                                    Modalità Educatore / Job Coach
+                                    Supporto Operativo al Prelievo • Job Coach
                                 </span>
                                 <h2 class="font-display text-2xl sm:text-3xl font-bold text-white flex items-center gap-2">
-                                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-sky-100 text-[#001F5B] border border-sky-300">🗣️</span> Bolla Vocale — Carica Bolla
+                                    <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-amber-100 text-emerald-900 border border-amber-300">🧭</span> Bolla Guidata — Carica Bolla
                                 </h2>
-                                <p class="text-xs sm:text-sm text-blue-100 mt-1">
-                                    Inserisci cliente, team e formati dalla bolla cartacea, poi consegna lo smartphone al tirocinante.
+                                <p class="text-xs sm:text-sm text-emerald-50 mt-1">
+                                    Configura gli aiuti per il tirocinante, inserisci cliente, team e formati, poi avvia il prelievo guidato.
                                 </p>
                             </div>
                             <div class="bg-white/10 border border-white/20 rounded-2xl px-4 py-2.5 text-center shrink-0">
                                 <span class="text-[10px] uppercase text-amber-200 font-bold block">Totale</span>
                                 <span id="bv-total-kg-badge" class="font-display text-2xl font-extrabold text-amber-300">${totalKg} kg</span>
                             </div>
+                        </div>
+                    </div>
+
+                    <!-- Pannello Compatto Scelta Aiuti Job Coach -->
+                    <div class="bg-white rounded-2xl p-3.5 sm:p-4 border-2 border-emerald-200 shadow-xs space-y-2.5">
+                        <h3 class="font-bold text-slate-800 text-sm flex items-center gap-1.5">
+                            <span>🎛️</span> Personalizzazione Aiuti per il Tirocinante
+                        </h3>
+                        <div id="bv-aids-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            ${renderBvAidsPanelRowsHTML()}
                         </div>
                     </div>
 
@@ -1937,7 +2149,7 @@
                             </label>
                             <input id="bv-cliente-input"
                                    type="text"
-                                   value="${bvState.cliente}"
+                                   value="${escapeHTML(bvState.cliente)}"
                                    oninput="setBvCliente(this.value)"
                                    placeholder="Es. GIUSEPPE ROSSI"
                                    class="w-full px-4 py-3 rounded-2xl border-2 border-slate-300 focus:border-amber-500 focus:outline-none text-base font-bold uppercase text-slate-900 bg-amber-50/40">
@@ -1970,7 +2182,7 @@
                                 <p class="text-xs text-slate-500">Filtra per numero formato, nome o linea e tocca +1 kg</p>
                             </div>
                             <input type="text"
-                                   value="${bvState.searchQuery}"
+                                   value="${escapeHTML(bvState.searchQuery)}"
                                    oninput="setBvSearch(this.value)"
                                    placeholder="Cerca formato o numero (es. 72, 87, penne)..."
                                    class="px-4 py-2.5 rounded-xl border-2 border-slate-300 focus:border-amber-500 focus:outline-none text-sm font-medium w-full sm:w-72">
@@ -1999,11 +2211,13 @@
                             <h3 class="font-bold text-slate-800 text-base flex items-center gap-2">
                                 <span>📋</span> Formati selezionati:
                             </h3>
-                            ${bvState.items.length > 0 ? `
-                                <button type="button" onclick="clearBvBolla()" class="text-xs font-bold text-rose-600 hover:text-rose-700 underline">
-                                    Svuota tutto
-                                </button>
-                            ` : ''}
+                            <div id="bv-clear-btn-wrap">
+                                ${bvState.items.length > 0 ? `
+                                    <button type="button" onclick="clearBvBolla()" class="text-xs font-bold text-rose-600 hover:text-rose-700 underline">
+                                        Svuota tutto
+                                    </button>
+                                ` : ''}
+                            </div>
                         </div>
 
                         <div id="bv-order-summary">
@@ -2044,29 +2258,54 @@
             playSound('click');
             bvState.step = 'picking';
             bvState.currentIndex = 0;
-            renderBollaVocalePicking();
+            bvState.revealedForCurrentRow = {
+                image: false,
+                packaging: false,
+                pastaType: false
+            };
+            saveBvStateToStorage();
+            renderBollaGuidataPicking();
         }
 
         // SCHERMATA 2 — PRELIEVO GUIDATO (UNA RIGA ALLA VOLTA PER IL RAGAZZO)
-        function buildBvRowSpeech(row, rowNumber) {
-            const codePart = row.pasta.codiceNum ? `Formato ${row.pasta.codiceNum}, ` : '';
-            const linea = getBvLineaInfo(row.pasta);
-            const kgWord = row.kg === 1 ? 'chilo' : 'chili';
-            return `Riga ${rowNumber}. ${codePart}${row.pasta.nome}, ${linea.speech}, ${row.kg} ${kgWord}.`;
+        function buildBvRowSpeech(row) {
+            const codePart = row.pasta.codiceNum ? `, numero ${row.pasta.codiceNum},` : ',';
+            const kgPart = row.kg === 1 ? 'un chilo' : `${row.kg} chili`;
+            return `${row.pasta.nome}${codePart} ${kgPart}.`;
         }
 
         function speakCurrentBvRow() {
             const row = bvState.items[bvState.currentIndex];
             if (!row) return;
             playSound('click');
-            speakItalian(buildBvRowSpeech(row, bvState.currentIndex + 1), 0.86);
+            speakItalian(buildBvRowSpeech(row), 0.86);
         }
 
-        function renderBollaVocalePicking() {
+        function revealBvAid(aidKey) {
+            playSound('click');
+            bvState.revealedForCurrentRow[aidKey] = true;
+            renderBollaGuidataPicking(false);
+        }
+
+        function editCurrentBvBolla() {
+            stopSpeech();
+            playSound('click');
+            bvState.step = 'setup';
+            saveBvStateToStorage();
+            renderBollaGuidataSetup();
+        }
+
+        function renderBollaGuidataPicking(triggerAutoSpeech = true) {
             const container = document.getElementById('app-container');
             const totalRows = bvState.items.length;
             const idx = bvState.currentIndex;
             const row = bvState.items[idx];
+            if (!row) {
+                bvState.step = 'setup';
+                renderBollaGuidataSetup();
+                return;
+            }
+
             const totalKg = bvState.items.reduce((s, r) => s + r.kg, 0);
             const takenKgBefore = bvState.items.slice(0, idx).reduce((s, r) => s + r.kg, 0);
             const takenKgIncludingCurrent = bvState.items.slice(0, idx + 1).reduce((s, r) => s + r.kg, 0);
@@ -2074,22 +2313,50 @@
             const { nameUpper, linea } = getBvFullDenomination(row.pasta);
             const fallbackImg = getFallbackSVG(row.pasta);
             const isLastRow = idx === totalRows - 1;
-            const codeLabel = row.pasta.codiceNum ? `Formato N° ${row.pasta.codiceNum}` : 'Formato senza numero';
+
+            const aids = bvState.aids || getDefaultBvAids();
+            const revealed = bvState.revealedForCurrentRow || { image: false, packaging: false, pastaType: false };
+
+            // 1. Logica visibilità Immagine
+            const showImageNow = aids.image === 'auto' || (aids.image === 'button' && revealed.image);
+            const showImageButton = aids.image === 'button' && !revealed.image;
+
+            // 2. Logica visibilità Confezione
+            const showPackagingNow = aids.packaging === 'auto' || (aids.packaging === 'button' && revealed.packaging);
+            const showPackagingButton = aids.packaging === 'button' && !revealed.packaging;
+            const packStyle = row.pasta.pack === 'plastica'
+                ? 'bg-sky-100 text-sky-900 border-sky-300'
+                : 'bg-amber-100 text-amber-900 border-amber-300';
+
+            // 3. Logica visibilità Tipologia Pasta
+            const showPastaTypeNow = aids.pastaType === 'auto' || (aids.pastaType === 'button' && revealed.pastaType);
+            const showPastaTypeButton = aids.pastaType === 'button' && !revealed.pastaType;
+
+            // 4. Logica Lettura Vocale
+            const showVoiceButton = aids.voice === 'auto' || aids.voice === 'button';
 
             container.innerHTML = `
                 <div class="max-w-2xl mx-auto animate-pop space-y-4">
                     <!-- Badge fisso in alto con Cliente, Team, Avanzamento e Kg -->
-                    <div class="bg-[#001F5B] text-white rounded-3xl p-4 sm:p-5 border-2 border-amber-400 shadow-md">
+                    <div class="bg-emerald-900 text-white rounded-3xl p-4 sm:p-5 border-2 border-amber-400 shadow-md">
                         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/15">
                             <div class="min-w-0">
                                 <span class="text-[11px] uppercase tracking-wider text-amber-300 font-bold block">Cliente</span>
                                 <p class="font-display text-xl sm:text-2xl font-extrabold tracking-wide text-white truncate">
-                                    ${bvState.cliente}
+                                    ${escapeHTML(bvState.cliente)}
                                 </p>
                             </div>
-                            <div class="bg-amber-400 text-slate-900 px-4 py-2 rounded-2xl text-center shrink-0 shadow-xs">
-                                <span class="text-[10px] uppercase font-extrabold block leading-none">Team</span>
-                                <span class="font-display text-2xl sm:text-3xl font-black leading-tight">${bvState.team}</span>
+                            <div class="flex items-center gap-2">
+                                <button type="button"
+                                        onclick="editCurrentBvBolla()"
+                                        title="Torna alla configurazione della bolla"
+                                        class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold border border-white/25 transition">
+                                    ⚙️ Modifica
+                                </button>
+                                <div class="bg-amber-400 text-slate-900 px-4 py-2 rounded-2xl text-center shrink-0 shadow-xs">
+                                    <span class="text-[10px] uppercase font-extrabold block leading-none">Team</span>
+                                    <span class="font-display text-2xl sm:text-3xl font-black leading-tight">${escapeHTML(bvState.team)}</span>
+                                </div>
                             </div>
                         </div>
 
@@ -2097,61 +2364,114 @@
                             <span class="px-3 py-1 rounded-xl bg-white/15 text-amber-200">
                                 Riga ${idx + 1} di ${totalRows}
                             </span>
-                            <span class="px-3 py-1 rounded-xl bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
+                            <span class="px-3 py-1 rounded-xl bg-emerald-500/30 text-emerald-100 border border-emerald-400/40">
                                 Kg presi: ${takenKgBefore} / ${totalKg} kg
                             </span>
                         </div>
                     </div>
 
-                    <!-- Scheda singola ad alto contrasto (nessun elenco di altre righe) -->
+                    <!-- Scheda singola ad alto contrasto -->
                     <div class="bg-white rounded-3xl p-5 sm:p-7 border-4 border-slate-800 shadow-lg text-center space-y-5">
-                        <!-- Denominazione completa + codice (se presente) + linea + immagine -->
+                        <!-- 1. In alto: Categoria (fissa) + Tipo (se attivo) -->
                         <div class="space-y-3">
+                            <div class="flex flex-wrap items-center justify-center gap-2">
+                                <span class="inline-block px-4 py-1.5 rounded-xl text-sm font-extrabold uppercase tracking-wider border-2 ${linea.badgeClass}">
+                                    ${linea.label}
+                                </span>
+
+                                ${showPastaTypeNow && row.pasta.tipo ? `
+                                    <span class="inline-block px-3.5 py-1.5 rounded-xl text-sm font-extrabold uppercase tracking-wider bg-amber-100 text-amber-800 border-2 border-amber-300 animate-pop">
+                                        ${row.pasta.tipo}
+                                    </span>
+                                ` : ''}
+                            </div>
+
+                            <!-- 2. Sotto: Nome e Codice -->
                             <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-950 uppercase tracking-wide leading-tight">
                                 ${nameUpper}${row.pasta.codice ? ` ${row.pasta.codice.trim()}` : ''}
                             </h2>
 
-                            <div>
-                                <span class="inline-block px-4 py-1.5 rounded-xl text-sm font-extrabold uppercase tracking-wider border-2 ${linea.badgeClass}">
-                                    ${linea.label}
-                                </span>
-                            </div>
-
-                            <div class="max-w-xs mx-auto pt-1">
-                                <div class="overflow-hidden rounded-2xl border-2 border-amber-300 bg-amber-50 shadow-inner">
-                                    <img src="${row.pasta.img}"
-                                         alt="${row.pasta.nome}"
-                                         class="w-full pasta-card-img"
-                                         onerror="this.onerror=null; this.src='${fallbackImg}';">
+                            <!-- 3. Sotto eventualmente: Immagine della pasta -->
+                            ${showImageNow ? `
+                                <div class="max-w-xs mx-auto pt-1 animate-pop">
+                                    <div class="overflow-hidden rounded-2xl border-2 border-amber-300 bg-amber-50 shadow-inner">
+                                        <img src="${row.pasta.img}"
+                                             alt="${escapeHTML(row.pasta.nome)}"
+                                             class="w-full pasta-card-img"
+                                             onerror="this.onerror=null; this.src='${fallbackImg}';">
+                                    </div>
                                 </div>
-                            </div>
+                            ` : ''}
+
+                            <!-- 4. Sotto ancora eventualmente: Confezione e Peso -->
+                            ${showPackagingNow ? `
+                                <div class="max-w-sm mx-auto pt-1 animate-pop">
+                                    <div class="w-full text-center text-sm px-4 py-2 rounded-xl border-2 ${packStyle}">
+                                        Confezione in <strong class="uppercase">${row.pasta.pack}</strong> da <strong>${formatPeso(row.pasta.peso)}</strong>
+                                    </div>
+                                </div>
+                            ` : ''}
                         </div>
 
-                        <!-- Quantità richiesta in riquadro dedicato con colore diverso -->
+                        <!-- 5. Sotto: Quantità richiesta (Chili) -->
                         <div class="bg-amber-400 text-slate-950 border-4 border-amber-600 rounded-3xl py-4 px-6 max-w-sm mx-auto shadow-sm">
                             <span class="block text-xs font-extrabold uppercase tracking-widest text-amber-950">
                                 Quantità da prendere
                             </span>
                             <span class="font-display text-4xl sm:text-5xl font-black tracking-tight">
-                                ${row.kg} ${row.kg === 1 ? 'KG' : 'KG'}
+                                ${row.kg} KG
                             </span>
                         </div>
 
-                        <!-- Pulsante grande Riascolta -->
-                        <div>
-                            <button type="button"
-                                    onclick="speakCurrentBvRow()"
-                                    class="btn-game w-full py-3.5 px-5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-display text-lg sm:text-xl font-bold flex items-center justify-center gap-2.5">
-                                <span>🔊</span> Riascolta
-                            </button>
-                        </div>
+                        <!-- 6. Sotto ancora: Pulsanti Aiuti su richiesta -->
+                        ${(showImageButton || showPastaTypeButton || showPackagingButton) ? `
+                            <div class="bg-slate-100 border-2 border-slate-200 rounded-2xl p-3.5 space-y-2.5">
+                                <span class="block text-xs font-extrabold uppercase tracking-wider text-slate-600">
+                                    💡 Attiva aiuti
+                                </span>
+                                <div class="flex flex-wrap items-center justify-center gap-2">
+                                    ${showImageButton ? `
+                                        <button type="button"
+                                                onclick="revealBvAid('image')"
+                                                class="btn-game px-4 py-2.5 rounded-xl bg-indigo-100 hover:bg-indigo-200 text-indigo-900 border-2 border-indigo-300 text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
+                                            <span>🖼️</span> IMMAGINE
+                                        </button>
+                                    ` : ''}
+                                    ${showPastaTypeButton ? `
+                                        <button type="button"
+                                                onclick="revealBvAid('pastaType')"
+                                                class="btn-game px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border-2 border-amber-300 text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
+                                            <span>🍝</span> TIPOLOGIA
+                                        </button>
+                                    ` : ''}
+                                    ${showPackagingButton ? `
+                                        <button type="button"
+                                                onclick="revealBvAid('packaging')"
+                                                class="btn-game px-4 py-2.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 border-2 border-sky-300 text-xs sm:text-sm font-extrabold flex items-center gap-1.5">
+                                            <span>📦</span> CONFEZIONE/PESO
+                                        </button>
+                                    ` : ''}
+                                </div>
+                            </div>
+                        ` : ''}
 
-                        <!-- Pulsante unico principale in basso -->
+                        <!-- 7. Ancora sotto: Pulsante Leggi / Riascolta -->
+                        ${showVoiceButton ? `
+                            <div>
+                                <button type="button"
+                                        onclick="speakCurrentBvRow()"
+                                        class="btn-game w-full py-3.5 px-5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-display text-lg sm:text-xl font-bold flex items-center justify-center gap-2.5">
+                                    <span>🔊</span> ${aids.voice === 'button' ? 'Leggi la riga' : 'Riascolta'}
+                                </button>
+                            </div>
+                        ` : ''}
+
+                        <!-- 8. Sotto ancora: Pulsante unico principale per passare al formato successivo -->
                         <div class="pt-1">
                             <button type="button"
                                     onclick="completeCurrentBvRow()"
                                     class="btn-game w-full py-5 px-6 rounded-3xl bg-emerald-600 hover:bg-emerald-700 text-white font-display text-xl sm:text-2xl font-extrabold shadow-md flex items-center justify-center gap-2.5">
-                                <span>✅</span> ${isLastRow ? 'Preso • Completa ordine' : 'Preso • Riga successiva'}
+                                <span>✅</span> ${isLastRow ? 'Preso • Completa ordine' : 'Preso • Formato successivo'}
                             </button>
                         </div>
 
@@ -2171,22 +2491,31 @@
                 </div>
             `;
 
-            // Lettura vocale automatica all'apparire della riga
-            setTimeout(() => {
-                if (bvState.step === 'picking' && bvState.currentIndex === idx) {
-                    speakItalian(buildBvRowSpeech(row, idx + 1), 0.86);
-                }
-            }, 180);
+            // Lettura vocale automatica solo se impostata su 'auto'
+            if (triggerAutoSpeech && aids.voice === 'auto') {
+                setTimeout(() => {
+                    if (bvState.step === 'picking' && bvState.currentIndex === idx) {
+                        speakItalian(buildBvRowSpeech(row), 0.86);
+                    }
+                }, 180);
+            }
         }
 
         function completeCurrentBvRow() {
             playSound('correct');
             if (bvState.currentIndex < bvState.items.length - 1) {
                 bvState.currentIndex++;
-                renderBollaVocalePicking();
+                bvState.revealedForCurrentRow = {
+                    image: false,
+                    packaging: false,
+                    pastaType: false
+                };
+                saveBvStateToStorage();
+                renderBollaGuidataPicking(true);
             } else {
                 bvState.step = 'summary';
-                renderBollaVocaleSummary();
+                saveBvStateToStorage();
+                renderBollaGuidataSummary();
             }
         }
 
@@ -2194,13 +2523,17 @@
             if (bvState.currentIndex <= 0) return;
             playSound('click');
             bvState.currentIndex--;
-            renderBollaVocalePicking();
+            bvState.revealedForCurrentRow = {
+                image: false,
+                packaging: false,
+                pastaType: false
+            };
+            saveBvStateToStorage();
+            renderBollaGuidataPicking(true);
         }
 
         // SCHERMATA 3 — RIEPILOGO FINALE
         function buildBvSummarySpeech() {
-            const totalKg = bvState.items.reduce((s, r) => s + r.kg, 0);
-            const kgWord = totalKg === 1 ? 'chilo' : 'chili';
             return `Ordine completato. Prendi l'etichetta per ${bvState.cliente}, Team ${bvState.team}.`;
         }
 
@@ -2209,10 +2542,12 @@
             speakItalian(buildBvSummarySpeech(), 0.88);
         }
 
-        function renderBollaVocaleSummary() {
+        function renderBollaGuidataSummary() {
             playSound('finish');
             const container = document.getElementById('app-container');
             const totalKg = bvState.items.reduce((s, r) => s + r.kg, 0);
+            const aids = bvState.aids || getDefaultBvAids();
+            const showVoiceButton = aids.voice === 'auto' || aids.voice === 'button';
 
             container.innerHTML = `
                 <div class="max-w-2xl mx-auto animate-pop space-y-5">
@@ -2226,11 +2561,11 @@
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
                             <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3.5 sm:col-span-2">
                                 <span class="text-[11px] uppercase font-bold text-amber-800 block">Cliente</span>
-                                <span class="font-display text-2xl font-extrabold text-slate-900">${bvState.cliente}</span>
+                                <span class="font-display text-2xl font-extrabold text-slate-900">${escapeHTML(bvState.cliente)}</span>
                             </div>
-                            <div class="bg-[#001F5B] text-white border-2 border-amber-400 rounded-2xl p-3.5">
+                            <div class="bg-emerald-900 text-white border-2 border-amber-400 rounded-2xl p-3.5">
                                 <span class="text-[11px] uppercase font-bold text-amber-300 block">Team</span>
-                                <span class="font-display text-3xl font-black text-amber-300">${bvState.team}</span>
+                                <span class="font-display text-3xl font-black text-amber-300">${escapeHTML(bvState.team)}</span>
                             </div>
                         </div>
 
@@ -2242,16 +2577,18 @@
                         <!-- Promemoria etichetta sui cartoni -->
                         <div class="bg-amber-100 border-2 border-amber-400 rounded-2xl p-4 text-amber-950">
                             <p class="font-display text-lg sm:text-xl font-bold flex items-center justify-center gap-2">
-                                <span>🏷️</span> Prendi l'etichetta di <span class="underline">${bvState.cliente}</span> (Team ${bvState.team}) e applicala sui cartoni!
+                                <span>🏷️</span> Prendi l'etichetta di <span class="underline">${escapeHTML(bvState.cliente)}</span> (Team ${escapeHTML(bvState.team)}) e applicala sui cartoni!
                             </p>
                         </div>
 
-                        <!-- Pulsante Riascolta cliente e team -->
-                        <button type="button"
-                                onclick="speakBvSummary()"
-                                class="btn-game w-full py-4 px-5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-display text-lg sm:text-xl font-bold flex items-center justify-center gap-2.5">
-                            <span>🔊</span> Riascolta cliente e team
-                        </button>
+                        <!-- Pulsante Riascolta cliente e team (se voce non disattivata) -->
+                        ${showVoiceButton ? `
+                            <button type="button"
+                                    onclick="speakBvSummary()"
+                                    class="btn-game w-full py-4 px-5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-display text-lg sm:text-xl font-bold flex items-center justify-center gap-2.5">
+                                <span>🔊</span> ${aids.voice === 'button' ? 'Ascolta cliente e team' : 'Riascolta cliente e team'}
+                            </button>
+                        ` : ''}
 
                         <!-- Elenco righe spuntate per controllo finale -->
                         <div class="text-left pt-2">
@@ -2292,7 +2629,7 @@
                                 📋 Carica nuova bolla
                             </button>
                             <button type="button"
-                                    onclick="goHome()"
+                                    onclick="closeAndExitBvBolla()"
                                     class="btn-game px-6 py-3.5 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold">
                                 🏠 Chiudi e torna al Menu
                             </button>
@@ -2301,27 +2638,28 @@
                 </div>
             `;
 
-            // Lettura vocale automatica all'apertura del riepilogo
-            setTimeout(() => {
-                if (bvState.step === 'summary') {
-                    speakItalian(buildBvSummarySpeech(), 0.88);
-                }
-            }, 220);
+            // Lettura vocale automatica all'apertura del riepilogo solo se 'auto'
+            if (aids.voice === 'auto') {
+                setTimeout(() => {
+                    if (bvState.step === 'summary') {
+                        speakItalian(buildBvSummarySpeech(), 0.88);
+                    }
+                }, 220);
+            }
         }
 
         function startNewBvBolla() {
             stopSpeech();
             playSound('click');
-            bvState = {
-                step: 'setup',
-                cliente: '',
-                team: '',
-                searchQuery: '',
-                lineFilter: 'tutti',
-                items: [],
-                currentIndex: 0
-            };
-            renderBollaVocaleSetup();
+            clearBvStorageAndReset();
+            renderBollaGuidataSetup();
+        }
+
+        function closeAndExitBvBolla() {
+            stopSpeech();
+            playSound('click');
+            clearBvStorageAndReset();
+            goHome();
         }
 
         // -------------------- MODALE PERSONALIZZATO --------------------
