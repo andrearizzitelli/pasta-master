@@ -216,84 +216,84 @@
         const PASTA_DATABASE = [
             // ================= CATEGORIA: CLASSICI =================
             { id: "bucatini", nome: "Bucatini", codice: "n.9", peso: 1000, categoria: "classici", pack: "plastica", tipo: "Pasta lunga", ricetta: "Amatriciana, pasta con le sarde", img: "img/bucatini.png", desc: "Spaghetti spessi con un foro centrale che trattiene il sugo anche all'interno." },
-            { id: "capellini", nome: "Capellini", codice: "n.1", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta lunga", ricetta: "Brodo ristretto, consommé, sughi leggerissimi", img: "img/capellini.png", desc: "Filamenti sottilissimi e delicati, ideali per brodi leggeri e cotture rapide." },
+            { id: "capellini", nome: "Capellini IMU ITA", codice: "n.1", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta lunga", ricetta: "Brodo ristretto, consommé, sughi leggerissimi", img: "img/capellini.png", desc: "Filamenti sottilissimi e delicati, ideali per brodi leggeri e cotture rapide." },
             { id: "casarecce", nome: "Casarecce", codice: "n.87", peso: 1000, categoria: "classici", pack: "plastica", tipo: "Pasta corta", ricetta: "Pesto alla siciliana, pasta alla Norma", img: "img/casarecce.png", desc: "Pasta corta arrotolata su se stessa con punte leggermente ricurve." },
             { id: "castellane", nome: "Castellane", codice: "n.280", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Ragù di carne, sughi ai funghi e salsiccia", img: "img/castellane.png", desc: "Conchiglie allungate e rigate che avvolgono con eleganza condimenti ricchi." },
-            { id: "conchiglie_rigate", nome: "Conchiglie rigate", codice: "n.93", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Ragù alla bolognese, sughi di pomodoro e verdure", img: "img/conchiglie_rigate.png", desc: "Forma a conchiglia con striature esterne, perfetta per raccogliere ragù e sughi." },
-            { id: "conchigliette", nome: "Conchigliette", codice: "n.39", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pastina", ricetta: "Minestre di verdure, vellutate, brodo di carne", img: "img/conchigliette.png", desc: "Piccole conchiglie ideali per minestre, passati di verdure e brodi." },
+            { id: "conchiglie_rigate", nome: "Conchiglie Rigate IMU ITA", codice: "n.93", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Ragù alla bolognese, sughi di pomodoro e verdure", img: "img/conchiglie_rigate.png", desc: "Forma a conchiglia con striature esterne, perfetta per raccogliere ragù e sughi." },
+            { id: "conchigliette", nome: "Conchigliette Lisce", codice: "n.39", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pastina", ricetta: "Minestre di verdure, vellutate, brodo di carne", img: "img/conchigliette.png", desc: "Piccole conchiglie ideali per minestre, passati di verdure e brodi." },
             { id: "corallini", nome: "Corallini", codice: "n.31", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pastina", ricetta: "Brodo vegetale o di pollo, minestrine leggere", img: "img/corallini.png", desc: "Piccolissimi cilindri forati, un grande classico della pastina da brodo." },
-            { id: "ditali_lisci", nome: "Ditali lisci", codice: "n.45", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Pasta e fagioli, zuppe di legumi", img: "img/ditali_lisci.png", desc: "Cilindretti corti dalla superficie liscia, ottimi per zuppe e pasta e fagioli." },
-            { id: "ditalini_rigati", nome: "Ditalini rigati", codice: "n.47", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pastina", ricetta: "Pasta e ceci, minestrone di verdure", img: "img/ditalini_rigati.png", desc: "Piccoli tubetti rigati, perfetti per minestre asciutte e piatti di legumi." },
-            { id: "ditaloni_lisci", nome: "Ditaloni lisci", codice: "n.46", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Pasta e patate, zuppe rustiche di legumi", img: "img/ditaloni_lisci.png", desc: "Ditali di formato più grande con superficie liscia, consistenti al morso." },
-            { id: "ditaloni_rigati", nome: "Ditaloni rigati", codice: "n.49", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Pasta e lenticchie, sughi di verdure e pancetta", img: "img/ditaloni_rigati.png", desc: "Tubi corti e larghi con rigatura esterna per trattenere al meglio i condimenti." },
-            { id: "farfalle_imu", nome: "Farfalle IMU", codice: "n.265", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Salmone e panna, zucchine e zafferano, insalate fredde", img: "img/farfalle.png", desc: "Rettangoli di pasta pizzicati al centro, allegri e ottimi anche per insalate di pasta." },
-            { id: "farfalline", nome: "Farfalline", codice: "n.59", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pastina", ricetta: "Perfette per minestre o in brodo, si prestano alla creazione di divertenti varianti", img: "img/farfalline.png", desc: "Grazie al bordo dentellato e alle piccole ali concave, sono gradite anche ai bambini che le associano fantasticamente al mondo animale." },
-            { id: "fusilli_imu", nome: "Fusilli IMU", codice: "n.98", peso: 1000, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Pesto alla genovese, ragù classico, insalate di pasta", img: "img/fusilli.png", desc: "Classiche eliche a tre ali che catturano ogni tipo di sugo o pesto." },
-            { id: "gnocchetti_sardi", nome: "Gnocchetti sardi", codice: "n.60", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Ragù alla campidanese (salsiccia e zafferano)", img: "img/gnocchetti_sardi.png", desc: "Piccole conchiglie rigate e allungate tipiche della tradizione sarda." },
-            { id: "gnocchi", nome: "Gnocchi", codice: "n.85", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Sugo di pomodoro e basilico, crema di formaggi", img: "img/gnocchi.png", desc: "Pasta corta panciuta e rigata con cavità interna che accoglie il condimento." },
+            { id: "ditali_lisci", nome: "Ditali Lisci IMU ITA", codice: "n.45", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Pasta e fagioli, zuppe di legumi", img: "img/ditali_lisci.png", desc: "Cilindretti corti dalla superficie liscia, ottimi per zuppe e pasta e fagioli." },
+            { id: "ditalini_rigati", nome: "Ditalini Rigati", codice: "n.47", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pastina", ricetta: "Pasta e ceci, minestrone di verdure", img: "img/ditalini_rigati.png", desc: "Piccoli tubetti rigati, perfetti per minestre asciutte e piatti di legumi." },
+            { id: "ditaloni_lisci", nome: "Ditaloni Lisci IMU ITA", codice: "n.46", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Pasta e patate, zuppe rustiche di legumi", img: "img/ditaloni_lisci.png", desc: "Ditali di formato più grande con superficie liscia, consistenti al morso." },
+            { id: "ditaloni_rigati", nome: "Ditaloni Rigati IMU ITA", codice: "n.49", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Pasta e lenticchie, sughi di verdure e pancetta", img: "img/ditaloni_rigati.png", desc: "Tubi corti e larghi con rigatura esterna per trattenere al meglio i condimenti." },
+            { id: "farfalle_imu", nome: "Farfalle IMU ITA", codice: "n.265", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Salmone e panna, zucchine e zafferano, insalate fredde", img: "img/farfalle.png", desc: "Rettangoli di pasta pizzicati al centro, allegri e ottimi anche per insalate di pasta." },
+            { id: "farfalline", nome: "Farfalline IMU ITA", codice: "n.59", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pastina", ricetta: "Perfette per minestre o in brodo, si prestano alla creazione di divertenti varianti", img: "img/farfalline.png", desc: "Grazie al bordo dentellato e alle piccole ali concave, sono gradite anche ai bambini che le associano fantasticamente al mondo animale." },
+            { id: "fusilli_imu", nome: "Fusilli IMU ITA", codice: "n.98", peso: 1000, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Pesto alla genovese, ragù classico, insalate di pasta", img: "img/fusilli.png", desc: "Classiche eliche a tre ali che catturano ogni tipo di sugo o pesto." },
+            { id: "gnocchetti_sardi", nome: "Gnocchetti Sardi", codice: "n.60", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Ragù alla campidanese (salsiccia e zafferano)", img: "img/gnocchetti_sardi.png", desc: "Piccole conchiglie rigate e allungate tipiche della tradizione sarda." },
+            { id: "gnocchi", nome: "Gnocchi IMU ITA", codice: "n.85", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Sugo di pomodoro e basilico, crema di formaggi", img: "img/gnocchi.png", desc: "Pasta corta panciuta e rigata con cavità interna che accoglie il condimento." },
             { id: "gramigna", nome: "Gramigna", codice: "n.52", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Ragù bianco di salsiccia (alla bolognese)", img: "img/gramigna.png", desc: "Piccoli tubicini arricciati, famosi nella cucina emiliana con ragù di salsiccia." },
             { id: "linguine", nome: "Linguine", codice: "n.13", peso: 1000, categoria: "classici", pack: "plastica", tipo: "Pasta lunga", ricetta: "Vongole veraci, scoglio, pesto alla genovese", img: "img/linguine.png", desc: "Pasta lunga a sezione piatta e leggermente convessa, regina dei sughi di pesce." },
-            { id: "lumachine", nome: "Lumachine", codice: "n.42", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pastina", ricetta: "Brodi di verdure, crema di piselli, minestre", img: "img/lumachine.png", desc: "Piccole chiocciole curve con un'apertura che intrappola sughi e legumi." },
-            { id: "mezze_maniche_rigate", nome: "Mezze maniche", codice: "n.84", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Carbonara, gricia, ragù corposi", img: "img/mezze_maniche_rigate.png", desc: "Tubi corti, larghi e rigati, versione dimezzata dei rigatoni." },
-            { id: "mezze_penne_rigate_imu", nome: "Mezze penne rigate IMU", codice: "n.70", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Sugo all'arrabbiata, salsiccia e funghi", img: "img/mezze_penne_rigate.png", desc: "Taglio diagonale e superficie rigata in formato corto e compatto." },
+            { id: "lumachine", nome: "Lumachine IMU ITA", codice: "n.42", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pastina", ricetta: "Brodi di verdure, crema di piselli, minestre", img: "img/lumachine.png", desc: "Piccole chiocciole curve con un'apertura che intrappola sughi e legumi." },
+            { id: "mezze_maniche_rigate", nome: "Mezze Maniche Rigate IMU ITA", codice: "n.84", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Carbonara, gricia, ragù corposi", img: "img/mezze_maniche_rigate.png", desc: "Tubi corti, larghi e rigati, versione dimezzata dei rigatoni." },
+            { id: "mezze_penne_rigate_imu", nome: "Mezze Penne Rigate IMU ITA", codice: "n.70", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Sugo all'arrabbiata, salsiccia e funghi", img: "img/mezze_penne_rigate.png", desc: "Taglio diagonale e superficie rigata in formato corto e compatto." },
             { id: "midolline", nome: "Midolline", codice: "n.24", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pastina", ricetta: "Passati di verdure, brodo ristretto", img: "img/midolline.png", desc: "Pastina a forma di piccoli semi allungati, ideale per minestrine delicate." },
-            { id: "mini_farfalle", nome: "Mini farfalle", codice: "", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pastina", ricetta: "Brodo vegetale, pastina al formaggino o burro", img: "img/mini_farfalle.png", desc: "Versione mignon delle classiche farfalle, ideale per brodi e piatti per bambini." },
-            { id: "pasta_mista", nome: "Pasta mista", codice: "n.54", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Pasta e patate alla napoletana, minestre di legumi", img: "img/pasta_mista.png", desc: "Assortimento di diversi formati corti, perfetto per minestre e pasta e patate." },
-            { id: "penne_lisce", nome: "Penne lisce", codice: "n.71", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Penne alla vodka, quattro formaggi, sugo cremoso", img: "img/penne_lisce.png", desc: "Taglio diagonale con superficie esterna liscia, esalta i sughi cremosi." },
-            { id: "penne_rigate_imu", nome: "Penne rigate IMU", codice: "n.73", peso: 1000, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Arrabbiata, ragù alla bolognese, pomodoro e basilico", img: "img/penne_rigate.png", desc: "Taglio diagonale e rigatura esterna, uno dei formati più amati in assoluto." },
-            { id: "pennette_rigate_imu", nome: "Pennette rigate IMU", codice: "n.72", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Sugo di verdure, pomodoro fresco, pesto leggero", img: "img/pennette_rigate.png", desc: "Penne rigate dal diametro più sottile, delicate e veloci da cuocere." },
-            { id: "pipe_rigate_imu", nome: "Pipe rigate IMU", codice: "n.91", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Ragù di salsiccia, crema di zucca, sugo con piselli", img: "img/pipe_rigate.png", desc: "Forma ricurva a chiocciola rigata con ampia imboccatura per raccogliere il sugo." },
-            { id: "pipette_rigate", nome: "Pipette rigate", codice: "n.86", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Minestre asciutte, fonduta di formaggi, zucchine", img: "img/pipette_rigate.png", desc: "Versione più piccola delle pipe rigate, ottima con sughi di verdure e formaggi." },
+            { id: "mini_farfalle", nome: "Mini Farfalle", codice: "n.64", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pastina", ricetta: "Brodo vegetale, pastina al formaggino o burro", img: "img/mini_farfalle.png", desc: "Versione mignon delle classiche farfalle, ideale per brodi e piatti per bambini." },
+            { id: "pasta_mista", nome: "Pasta Mista IMU ITA", codice: "n.54", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Pasta e patate alla napoletana, minestre di legumi", img: "img/pasta_mista.png", desc: "Assortimento di diversi formati corti, perfetto per minestre e pasta e patate." },
+            { id: "penne_lisce", nome: "Penne Lisce IMU ITA", codice: "n.71", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Penne alla vodka, quattro formaggi, sugo cremoso", img: "img/penne_lisce.png", desc: "Taglio diagonale con superficie esterna liscia, esalta i sughi cremosi." },
+            { id: "penne_rigate_imu", nome: "Penne Rigate IMU ITA", codice: "n.73", peso: 1000, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Arrabbiata, ragù alla bolognese, pomodoro e basilico", img: "img/penne_rigate.png", desc: "Taglio diagonale e rigatura esterna, uno dei formati più amati in assoluto." },
+            { id: "pennette_rigate_imu", nome: "Pennette Rigate IMU ITA", codice: "n.72", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Sugo di verdure, pomodoro fresco, pesto leggero", img: "img/pennette_rigate.png", desc: "Penne rigate dal diametro più sottile, delicate e veloci da cuocere." },
+            { id: "pipe_rigate_imu", nome: "Pipe Rigate IMU ITA", codice: "n.91", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Ragù di salsiccia, crema di zucca, sugo con piselli", img: "img/pipe_rigate.png", desc: "Forma ricurva a chiocciola rigata con ampia imboccatura per raccogliere il sugo." },
+            { id: "pipette_rigate", nome: "Pipette Rigate IMU ITA", codice: "n.86", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Minestre asciutte, fonduta di formaggi, zucchine", img: "img/pipette_rigate.png", desc: "Versione più piccola delle pipe rigate, ottima con sughi di verdure e formaggi." },
             { id: "puntine", nome: "Puntine", codice: "n.23", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pastina", ricetta: "Brodo di cappone o manzo, consommé", img: "img/puntine.png", desc: "Minuscoli chicchi appuntiti di pasta, ideali per brodi ristretti." },
             { id: "rigatoni", nome: "Rigatoni", codice: "n.89", peso: 1000, categoria: "classici", pack: "plastica", tipo: "Pasta corta", ricetta: "Pajata, carbonara, ragù napoletano, pasta al forno", img: "img/rigatoni.png", desc: "Grandi cilindri rigati dal taglio dritto, perfetti per ragù corposi e pasta al forno." },
             { id: "risoni", nome: "Risoni", codice: "n.26", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pastina", ricetta: "Minestre di verdure, pasta risottata, insalate fredde", img: "img/risoni.png", desc: "Pastina a forma di chicco di riso, ideale per minestre o risottature." },
-            { id: "sedani_rigati_imu", nome: "Sedani rigati IMU", codice: "n.94", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Ragù di carne, funghi porcini, sugo alla boscaiola", img: "img/sedani_rigati.png", desc: "Tubi leggermente curvi e rigati con taglio dritto." },
-            { id: "sedanini_rigati", nome: "Sedanini rigati", codice: "n.53", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Pasta e piselli, sughi delicati di verdure", img: "img/sedanini_rigati.png", desc: "Versione più piccola e sottile dei sedani rigati." },
+            { id: "sedani_rigati_imu", nome: "Sedani Rigati IMU ITA", codice: "n.94", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Ragù di carne, funghi porcini, sugo alla boscaiola", img: "img/sedani_rigati.png", desc: "Tubi leggermente curvi e rigati con taglio dritto." },
+            { id: "sedanini_rigati", nome: "Sedanini Rigati IMU ITA", codice: "n.53", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Pasta e piselli, sughi delicati di verdure", img: "img/sedanini_rigati.png", desc: "Versione più piccola e sottile dei sedani rigati." },
             { id: "spaghetti", nome: "Spaghetti", codice: "n.5", peso: 1000, categoria: "classici", pack: "plastica", tipo: "Pasta lunga", ricetta: "Pomodoro e basilico, aglio olio e peperoncino, carbonara", img: "img/spaghetti.png", desc: "Il formato simbolo della pasta italiana." },
-            { id: "spaghetti_imu", nome: "Spaghetti IMU", codice: "n.5", peso: 1000, categoria: "classici", pack: "cartoncino", tipo: "Pasta lunga", ricetta: "Pomodoro e basilico, aglio olio e peperoncino, carbonara", img: "img/spaghetti.png", desc: "Il formato simbolo della pasta italiana." },
-            { id: "spaghetti_grossi", nome: "Spaghetti grossi", codice: "n.7", peso: 1000, categoria: "classici", pack: "plastica", tipo: "Pasta lunga", ricetta: "Cacio e pepe, carbonara, sughi di pesce corposi", img: "img/spaghetti_grossi.png", desc: "Spaghetti dallo spessore maggiore per una tenuta di cottura ancora più tenace." },
-            { id: "spaghetti_tagliati", nome: "Spaghetti tagliati", codice: "n.38", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pastina", ricetta: "Zuppa di lenticchie, pasta e fagioli, minestrone", img: "img/spaghetti_tagliati.png", desc: "Piccoli segmenti di spaghetto pensati per zuppe, minestre e legumi." },
+            { id: "spaghetti_imu", nome: "Spaghetti IMU ITA", codice: "n.5", peso: 1000, categoria: "classici", pack: "cartoncino", tipo: "Pasta lunga", ricetta: "Pomodoro e basilico, aglio olio e peperoncino, carbonara", img: "img/spaghetti.png", desc: "Il formato simbolo della pasta italiana." },
+            { id: "spaghetti_grossi", nome: "Spaghetti Grossi", codice: "n.7", peso: 1000, categoria: "classici", pack: "plastica", tipo: "Pasta lunga", ricetta: "Cacio e pepe, carbonara, sughi di pesce corposi", img: "img/spaghetti_grossi.png", desc: "Spaghetti dallo spessore maggiore per una tenuta di cottura ancora più tenace." },
+            { id: "spaghetti_tagliati", nome: "Spaghetti Tagliati IMU ITA", codice: "n.38", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pastina", ricetta: "Zuppa di lenticchie, pasta e fagioli, minestrone", img: "img/spaghetti_tagliati.png", desc: "Piccoli segmenti di spaghetto pensati per zuppe, minestre e legumi." },
             { id: "spaghettini", nome: "Spaghettini", codice: "n.3", peso: 1000, categoria: "classici", pack: "plastica", tipo: "Pasta lunga", ricetta: "Pomodorini freschi e basilico, sughi veloci di pesce", img: "img/spaghettini.png", desc: "Spaghetti più sottili del n.5, ideali per condimenti leggeri a base di olio o pomodoro fresco." },
-            { id: "spaghettoni_imu", nome: "Spaghettoni IMU", codice: "n.8", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta lunga", ricetta: "Carbonara, cacio e pepe, amatriciana", img: "img/spaghettoni.png", desc: "Spaghetti molto corposi e consistenti, perfetti per carbonara e cacio e pepe." },
+            { id: "spaghettoni_imu", nome: "Spaghettoni IMU ITA", codice: "n.8", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta lunga", ricetta: "Carbonara, cacio e pepe, amatriciana", img: "img/spaghettoni.png", desc: "Spaghetti molto corposi e consistenti, perfetti per carbonara e cacio e pepe." },
             { id: "stelline", nome: "Stelline", codice: "n.27", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pastina", ricetta: "Tutti i tipi di minestre, dalle più semplici preparate con le verdure passate, a quelle più elaborate arricchite da ingredienti raffinati", img: "img/stelline.png", desc: "Minuscoli astri forati al centro che stuzzicano da sempre la curiosità e l'appetito dei più piccini." },
             { id: "tempestine", nome: "Tempestine", codice: "n.21", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pastina", ricetta: "Brodo ristretto, minestrine per bambini", img: "img/tempestine.png", desc: "Micro-sfere di pasta da brodo, tra i formati più minuti." },
-            { id: "tortiglioni_imu", nome: "Tortiglioni IMU", codice: "n.83", peso: 1000, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Ragù alla bolognese, salsiccia e funghi, pasta al forno", img: "img/tortiglioni.png", desc: "Grandi tubi con rigatura elicoidale profonda che avvolge il condimento." },
-            { id: "ziti_tagliati_imu", nome: "Ziti tagliati IMU", codice: "n.74", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Ragù napoletano alla genovese, timballi al forno", img: "img/ziti_tagliati.png", desc: "Tubi lisci di medio-grande diametro tagliati corti, tradizionali per sughi al forno." },
+            { id: "tortiglioni_imu", nome: "Tortiglioni IMU ITA", codice: "n.83", peso: 1000, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Ragù alla bolognese, salsiccia e funghi, pasta al forno", img: "img/tortiglioni.png", desc: "Grandi tubi con rigatura elicoidale profonda che avvolge il condimento." },
+            { id: "ziti_tagliati_imu", nome: "Ziti Tagliati IMU ITA", codice: "n.74", peso: 500, categoria: "classici", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Ragù napoletano alla genovese, timballi al forno", img: "img/ziti_tagliati.png", desc: "Tubi lisci di medio-grande diametro tagliati corti, tradizionali per sughi al forno." },
 
             // ================= CATEGORIA: SPECIALITA =================
-            { id: "cellentani", nome: "Cellentani", codice: "", peso: 500, categoria: "specialita", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Melanzane e salsiccia, pesto e pomodorini", img: "img/cellentani.png", desc: "Tubi rigati avvolti a spirale (cavatappi), divertenti e versatili." },
-            { id: "fusilli_bucati_corti", nome: "Fusilli bucati corti", codice: "n.292", peso: 500, categoria: "specialita", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Ragù napoletano, ricotta e pomodoro", img: "img/fusilli_bucati_corti.png", desc: "Spirali corte e forate al centro, ispirate alla tradizione campana." },
-            { id: "orecchiette", nome: "Orecchiette", codice: "", peso: 500, categoria: "specialita", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Cime di rapa, pomodorini e ricotta marzotica", img: "img/orecchiette.png", desc: "Dischetti concavi ruvidi all'esterno, simbolo della tradizione pugliese." },
-            { id: "reginette", nome: "Reginette", codice: "", peso: 500, categoria: "specialita", pack: "cartoncino", tipo: "Pasta lunga", ricetta: "Ragù di selvaggina o carne, sugo ai funghi", img: "img/reginette.png", desc: "Fettucce lunghe con bordi arricciati a onda che trattengono sughi ricchi." },
-            { id: "tagliatelle", nome: "Tagliatelle", codice: "", peso: 500, categoria: "specialita", pack: "cartoncino", tipo: "Nidi", ricetta: "Ragù alla bolognese, funghi porcini, tartufo", img: "img/tagliatelle.png", desc: "Nastri lunghi e piatti della tradizione emiliana, ideali col ragù alla bolognese." },
-            { id: "trofie", nome: "Trofie", codice: "", peso: 500, categoria: "specialita", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Pesto alla genovese con patate e fagiolini", img: "img/trofie.png", desc: "Bastoncini affusolati e attorcigliati tipici della Liguria, nati per il pesto." },
+            { id: "cellentani", nome: "Cellentani IMU ITA", codice: "n.97", peso: 500, categoria: "specialita", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Melanzane e salsiccia, pesto e pomodorini", img: "img/cellentani.png", desc: "Tubi rigati avvolti a spirale (cavatappi), divertenti e versatili." },
+            { id: "fusilli_bucati_corti", nome: "Fusilli Bucati Corti", codice: "n.292", peso: 500, categoria: "specialita", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Ragù napoletano, ricotta e pomodoro", img: "img/fusilli_bucati_corti.png", desc: "Spirali corte e forate al centro, ispirate alla tradizione campana." },
+            { id: "orecchiette", nome: "Orecchiette", codice: "n.56", peso: 500, categoria: "specialita", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Cime di rapa, pomodorini e ricotta marzotica", img: "img/orecchiette.png", desc: "Dischetti concavi ruvidi all'esterno, simbolo della tradizione pugliese." },
+            { id: "reginette", nome: "Reginette", codice: "n.217", peso: 500, categoria: "specialita", pack: "cartoncino", tipo: "Pasta lunga", ricetta: "Ragù di selvaggina o carne, sugo ai funghi", img: "img/reginette.png", desc: "Fettucce lunghe con bordi arricciati a onda che trattengono sughi ricchi." },
+            { id: "tagliatelle", nome: "Tagliatelle", codice: "n.216", peso: 500, categoria: "specialita", pack: "cartoncino", tipo: "Nidi", ricetta: "Ragù alla bolognese, funghi porcini, tartufo", img: "img/tagliatelle.png", desc: "Nastri lunghi e piatti della tradizione emiliana, ideali col ragù alla bolognese." },
+            { id: "trofie", nome: "Trofie", codice: "n.445", peso: 500, categoria: "specialita", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Pesto alla genovese con patate e fagiolini", img: "img/trofie.png", desc: "Bastoncini affusolati e attorcigliati tipici della Liguria, nati per il pesto." },
 
             // ================= CATEGORIA: AL BRONZO =================
-            { id: "fusilli_bro", nome: "Fusilli al bronzo", codice: "", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta corta", ricetta: "Pesto alla genovese, sughi di verdure e speck", img: "img/fusilli-BRO.png", desc: "Trafilati al bronzo per una superficie ruvida e porosa che lega perfettamente il sugo." },
-            { id: "fusilloni_bro", nome: "Fusilloni al bronzo", codice: "", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta corta", ricetta: "Ragù di salsiccia, crema di zucchine e gamberi", img: "img/fusilloni-BRO.png", desc: "Grandi spirali ruvide trafilate al bronzo, di grande presenza nel piatto." },
-            { id: "linguine_bro", nome: "Linguine al bronzo", codice: "", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta lunga", ricetta: "Vongole e bottarga, sugo allo scoglio", img: "img/linguine-BRO.png", desc: "Linguine ruvide e porose grazie alla trafilatura al bronzo." },
-            { id: "mezzi_rigatoni_bro", nome: "Mezzi rigatoni al bronzo", codice: "", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta corta", ricetta: "Amatriciana, carbonara, ragù di manzo", img: "img/mezzi_rigatoni-BRO.png", desc: "Diametro generoso, scanalature molto marcate sulla superficie e consistenza estremamente corposa." },
-            { id: "mezze_penne_rigate_bro", nome: "Mezze penne rigate al bronzo", codice: "", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta corta", ricetta: "Sugo all'arrabbiata, crema di peperoni", img: "img/mezze_penne_rigate-BRO.png", desc: "Mezze penne rigate trafilate al bronzo per trattenere condimenti cremosi." },
-            { id: "penne_rigate_bro", nome: "Penne rigate al bronzo", codice: "", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta corta", ricetta: "Ragù ricco, sugo di pomodoro e pancetta", img: "img/penne_rigate-BRO.png", desc: "Penne rigate dalla rugosità artigianale data dalla trafila in bronzo." },
-            { id: "spaghetti_bro", nome: "Spaghetti al bronzo", codice: "", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta lunga", ricetta: "Spaghetti al pomodoro, cacio e pepe, vongole", img: "img/spaghetti-BRO.png", desc: "Spaghetti ruvidi e opachi, trattengono il sugo come pasta fatta in casa." },
-            { id: "spaghetti_quadrati_bro", nome: "Spaghetti quadrati al bronzo", codice: "", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta lunga", ricetta: "Carbonara, gricia, sughi corposi di carne", img: "img/spaghetti_quadrati-BRO.png", desc: "Spaghetti a sezione quadrata trafilati al bronzo, decisi e corposi." },
-            { id: "spaghettoni_bro", nome: "Spaghettoni al bronzo", codice: "", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta lunga", ricetta: "Cacio e pepe, aglio olio e peperoncino, carbonara", img: "img/spaghettoni-BRO.png", desc: "Spaghettoni spessi e porosi trafilati al bronzo, eccellenti al dente." },
-            { id: "tortiglioni_bro", nome: "Tortiglioni al bronzo", codice: "", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta corta", ricetta: "Ragù di carne, sugo alla boscaiola", img: "img/tortiglioni-BRO.png", desc: "Tortiglioni dall'elevata ruvidità, catturano ogni condimento." },
+            { id: "fusilli_bro", nome: "Fusilli Al Bronzo", codice: "n.98", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta corta", ricetta: "Pesto alla genovese, sughi di verdure e speck", img: "img/fusilli-BRO.png", desc: "Trafilati al bronzo per una superficie ruvida e porosa che lega perfettamente il sugo." },
+            { id: "fusilloni_bro", nome: "Fusilloni Al Bronzo", codice: "n.98", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta corta", ricetta: "Ragù di salsiccia, crema di zucchine e gamberi", img: "img/fusilloni-BRO.png", desc: "Grandi spirali ruvide trafilate al bronzo, di grande presenza nel piatto." },
+            { id: "linguine_bro", nome: "Linguine Al Bronzo", codice: "n.13", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta lunga", ricetta: "Vongole e bottarga, sugo allo scoglio", img: "img/linguine-BRO.png", desc: "Linguine ruvide e porose grazie alla trafilatura al bronzo." },
+            { id: "mezzi_rigatoni_bro", nome: "Mezzi Rigatoni Al Bronzo", codice: "n.84", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta corta", ricetta: "Amatriciana, carbonara, ragù di manzo", img: "img/mezzi_rigatoni-BRO.png", desc: "Diametro generoso, scanalature molto marcate sulla superficie e consistenza estremamente corposa." },
+            { id: "mezze_penne_rigate_bro", nome: "Mezze Penne Rigate Al Bronzo", codice: "n.70", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta corta", ricetta: "Sugo all'arrabbiata, crema di peperoni", img: "img/mezze_penne_rigate-BRO.png", desc: "Mezze penne rigate trafilate al bronzo per trattenere condimenti cremosi." },
+            { id: "penne_rigate_bro", nome: "Penne Rigate Al Bronzo", codice: "n.73", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta corta", ricetta: "Ragù ricco, sugo di pomodoro e pancetta", img: "img/penne_rigate-BRO.png", desc: "Penne rigate dalla rugosità artigianale data dalla trafila in bronzo." },
+            { id: "spaghetti_bro", nome: "Spaghetti Al Bronzo", codice: "n.5", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta lunga", ricetta: "Spaghetti al pomodoro, cacio e pepe, vongole", img: "img/spaghetti-BRO.png", desc: "Spaghetti ruvidi e opachi, trattengono il sugo come pasta fatta in casa." },
+            { id: "spaghetti_quadrati_bro", nome: "Spaghetti Quadrati Al Bronzo", codice: "n.453", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta lunga", ricetta: "Carbonara, gricia, sughi corposi di carne", img: "img/spaghetti_quadrati-BRO.png", desc: "Spaghetti a sezione quadrata trafilati al bronzo, decisi e corposi." },
+            { id: "spaghettoni_bro", nome: "Spaghettoni Al Bronzo", codice: "n.8", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta lunga", ricetta: "Cacio e pepe, aglio olio e peperoncino, carbonara", img: "img/spaghettoni-BRO.png", desc: "Spaghettoni spessi e porosi trafilati al bronzo, eccellenti al dente." },
+            { id: "tortiglioni_bro", nome: "Tortiglioni Al Bronzo", codice: "n.83", peso: 500, categoria: "bronzo", pack: "plastica", tipo: "Pasta corta", ricetta: "Ragù di carne, sugo alla boscaiola", img: "img/tortiglioni-BRO.png", desc: "Tortiglioni dall'elevata ruvidità, catturano ogni condimento." },
 
             // ================= CATEGORIA: INTEGRALI =================
-            { id: "farfalle_int", nome: "Farfalle integrali", codice: "", peso: 500, categoria: "integrali", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Zucchine e gamberetti, pesto e pomodorini", img: "img/farfalle-INT.png", desc: "Farfalle ricche di fibre da semola integrale di grano duro." },
-            { id: "fusilli_int", nome: "Fusilli integrali", codice: "", peso: 500, categoria: "integrali", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Verdure grigliate, pesto alla genovese", img: "img/fusilli-INT.png", desc: "Fusilli integrali dal gusto rustico e ricco di fibre." },
-            { id: "linguine_int", nome: "Linguine integrali", codice: "", peso: 500, categoria: "integrali", pack: "cartoncino", tipo: "Pasta lunga", ricetta: "Sugo di pesce spada e melanzane, pomodorini", img: "img/linguine-INT.png", desc: "Linguine da semola integrale, perfette con verdure e sughi leggeri." },
-            { id: "mezze_penne_rigate_int", nome: "Mezze penne rigate integrali", codice: "", peso: 500, categoria: "integrali", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Sugo con broccoli e acciughe, pomodoro fresco", img: "img/mezze_penne_rigate-INT.png", desc: "Mezze penne rigate integrali, ottima tenuta di cottura e alto contenuto di fibre." },
-            { id: "penne_rigate_int", nome: "Penne rigate integrali", codice: "", peso: 500, categoria: "integrali", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Arrabbiata, ragù di verdure, pomodoro e basilico", img: "img/penne_rigate-INT.png", desc: "Penne rigate integrali dal sapore pieno e genuino." },
-            { id: "spaghetti_int", nome: "Spaghetti integrali", codice: "", peso: 500, categoria: "integrali", pack: "cartoncino", tipo: "Pasta lunga", ricetta: "Aglio olio e peperoncino, verdure saltate", img: "img/spaghetti-INT.png", desc: "Spaghetti da semola integrale di grano duro, fonte naturale di fibre." },
-            { id: "tortiglioni_int", nome: "Tortiglioni integrali", codice: "", peso: 500, categoria: "integrali", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Ragù di carne o lenticchie, funghi e ricotta", img: "img/tortiglioni-INT.png", desc: "Tortiglioni integrali corposi e saporiti." },
+            { id: "farfalle_int", nome: "Farfalle Integrali", codice: "n.565", peso: 500, categoria: "integrali", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Zucchine e gamberetti, pesto e pomodorini", img: "img/farfalle-INT.png", desc: "Farfalle ricche di fibre da semola integrale di grano duro." },
+            { id: "fusilli_int", nome: "Fusilli Integrali", codice: "n.598", peso: 500, categoria: "integrali", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Verdure grigliate, pesto alla genovese", img: "img/fusilli-INT.png", desc: "Fusilli integrali dal gusto rustico e ricco di fibre." },
+            { id: "linguine_int", nome: "Linguine Integrali", codice: "n.513", peso: 500, categoria: "integrali", pack: "cartoncino", tipo: "Pasta lunga", ricetta: "Sugo di pesce spada e melanzane, pomodorini", img: "img/linguine-INT.png", desc: "Linguine da semola integrale, perfette con verdure e sughi leggeri." },
+            { id: "mezze_penne_rigate_int", nome: "Mezze Penne Integrali", codice: "n.570", peso: 500, categoria: "integrali", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Sugo con broccoli e acciughe, pomodoro fresco", img: "img/mezze_penne_rigate-INT.png", desc: "Mezze penne rigate integrali, ottima tenuta di cottura e alto contenuto di fibre." },
+            { id: "penne_rigate_int", nome: "Penne Rigate Integrali", codice: "n.572", peso: 500, categoria: "integrali", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Arrabbiata, ragù di verdure, pomodoro e basilico", img: "img/penne_rigate-INT.png", desc: "Penne rigate integrali dal sapore pieno e genuino." },
+            { id: "spaghetti_int", nome: "Spaghetti Integrali", codice: "n.505", peso: 500, categoria: "integrali", pack: "cartoncino", tipo: "Pasta lunga", ricetta: "Aglio olio e peperoncino, verdure saltate", img: "img/spaghetti-INT.png", desc: "Spaghetti da semola integrale di grano duro, fonte naturale di fibre." },
+            { id: "tortiglioni_int", nome: "Tortiglioni Integrali", codice: "n.583", peso: 500, categoria: "integrali", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Ragù di carne o lenticchie, funghi e ricotta", img: "img/tortiglioni-INT.png", desc: "Tortiglioni integrali corposi e saporiti." },
 
             // ================= CATEGORIA: SENZA GLUTINE =================
-            { id: "fusilli_sg", nome: "Fusilli senza glutine", codice: "", peso: 400, categoria: "senza_glutine", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Pesto, pomodorini e mozzarella, insalate di pasta", img: "img/fusilli-SG.png", desc: "Fusilli preparati con mais e riso, senza glutine." },
-            { id: "penne_rigate_sg", nome: "Penne rigate senza glutine", codice: "", peso: 400, categoria: "senza_glutine", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Arrabbiata, ragù alla bolognese, pomodoro e basilico", img: "img/penne_rigate-SG.png", desc: "Penne rigate senza glutine dal gusto equilibrato e ottima tenuta." },
-            { id: "spaghetti_sg", nome: "Spaghetti senza glutine", codice: "", peso: 400, categoria: "senza_glutine", pack: "cartoncino", tipo: "Pasta lunga", ricetta: "Carbonara, vongole, pomodoro e basilico", img: "img/spaghetti-SG.png", desc: "Spaghetti senza glutine di mais e riso." },
-            { id: "tortiglioni_sg", nome: "Tortiglioni senza glutine", codice: "", peso: 400, categoria: "senza_glutine", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Ragù di carne, salsiccia e funghi, sugo alla Norma", img: "img/tortiglioni-SG.png", desc: "Tortiglioni senza glutine ideali con ogni condimento." }
+            { id: "fusilli_sg", nome: "Fusilli Gluten Free", codice: "n.98", peso: 400, categoria: "senza_glutine", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Pesto, pomodorini e mozzarella, insalate di pasta", img: "img/fusilli-SG.png", desc: "Fusilli preparati con mais e riso, senza glutine." },
+            { id: "penne_rigate_sg", nome: "Penne Rigate Gluten Free", codice: "n.73", peso: 400, categoria: "senza_glutine", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Arrabbiata, ragù alla bolognese, pomodoro e basilico", img: "img/penne_rigate-SG.png", desc: "Penne rigate senza glutine dal gusto equilibrato e ottima tenuta." },
+            { id: "spaghetti_sg", nome: "Spaghetti Gluten Free", codice: "n.5", peso: 400, categoria: "senza_glutine", pack: "cartoncino", tipo: "Pasta lunga", ricetta: "Carbonara, vongole, pomodoro e basilico", img: "img/spaghetti-SG.png", desc: "Spaghetti senza glutine di mais e riso." },
+            { id: "tortiglioni_sg", nome: "Tortiglioni Gluten Free", codice: "n.83", peso: 400, categoria: "senza_glutine", pack: "cartoncino", tipo: "Pasta corta", ricetta: "Ragù di carne, salsiccia e funghi, sugo alla Norma", img: "img/tortiglioni-SG.png", desc: "Tortiglioni senza glutine ideali con ogni condimento." }
         ];
     </script>
 
@@ -531,7 +531,8 @@
 
         function renderPastaImageHTML(item, forceShowTag = true, customClass = "w-full rounded-xl pasta-card-img") {
             let tagHTML = '';
-            if (forceShowTag && item.codice === 'n.5') {
+            // Mostra il tag plastica/cartoncino solo su Spaghetti e Spaghetti IMU ITA (categoria classici, codice n.5)
+            if (forceShowTag && item.codice === 'n.5' && item.categoria === 'classici') {
                 const isCarta = item.pack === 'cartoncino';
                 const badgeStyle = isCarta
                     ? 'bg-amber-800 text-amber-50 border-amber-300'
@@ -587,6 +588,145 @@
                 [copy[i], copy[j]] = [copy[j], copy[i]];
             }
             return copy;
+        }
+
+        // -------------------- LOGICA AFFINITÀ / SOMIGLIANZA FORMATI (SOLO 6 MODALITÀ TRAINING) --------------------
+        function getPastaFamilyKey(item) {
+            const cleanName = item.nome
+                .toLowerCase()
+                .replace(/\b(imu|ita|al bronzo|integrali|gluten free|rigate|rigati|lisce|lisci|tagliati|quadrati|grossi|bucati|corti|sardi|mini|mezze|mezzi)\b/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+
+            if (cleanName.includes('farfall')) return 'farfalle';
+            if (cleanName.includes('penn')) return 'penne';
+            if (cleanName.includes('pip')) return 'pipe';
+            if (cleanName.includes('sedan')) return 'sedani';
+            if (cleanName.includes('spaghett')) return 'spaghetti';
+            if (cleanName.includes('fusill')) return 'fusilli';
+            if (cleanName.includes('dital')) return 'ditali';
+            if (cleanName.includes('conchigl') || cleanName.includes('castellan') || cleanName.includes('gnocchett')) return 'conchiglie';
+            if (cleanName.includes('rigaton') || cleanName.includes('manich')) return 'rigatoni';
+            if (cleanName.includes('tortiglion')) return 'tortiglioni';
+            if (cleanName.includes('linguin')) return 'linguine';
+            if (cleanName.includes('gnocch')) return 'gnocchi';
+            if (cleanName.includes('bucatin')) return 'bucatini';
+            if (cleanName.includes('capellin')) return 'capellini';
+            if (cleanName.includes('tagliatell') || cleanName.includes('reginett')) return 'nastri';
+            if (cleanName.includes('lumach')) return 'lumachine';
+            if (cleanName.includes('rison') || cleanName.includes('midollin') || cleanName.includes('puntin') || cleanName.includes('tempestin') || cleanName.includes('corallin') || cleanName.includes('stellin')) return 'pastina_minuta';
+            return cleanName;
+        }
+
+        function getPastaBaseShape(item) {
+            return item.nome
+                .toLowerCase()
+                .replace(/\b(imu|ita|al bronzo|integrali|gluten free)\b/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function getPastaSimilarityScore(a, b) {
+            if (!a || !b || a.id === b.id) return 0;
+            let score = 0;
+
+            const famA = getPastaFamilyKey(a);
+            const famB = getPastaFamilyKey(b);
+            const baseA = getPastaBaseShape(a);
+            const baseB = getPastaBaseShape(b);
+
+            // 1. Stesso identico formato base su linee diverse (es. Penne Rigate Classiche / Bronzo / Integrali / Gluten Free) o gemelli (Spaghetti / Spaghetti IMU)
+            if (baseA === baseB) {
+                score += 100;
+            }
+            // 2. Stessa radice / famiglia del nome (es. farfalle/farfalline/mini farfalle, penne/mezze penne/pennette, ditali/ditalini/ditaloni, ecc.)
+            else if (famA === famB) {
+                score += 75;
+            }
+
+            // 3. Stesso codice numerico condiviso
+            if (a.codice && b.codice && a.codice === b.codice) {
+                score += 40;
+            }
+
+            // 4. Varianti di lavorazione / dimensioni sullo stesso tipo di pasta (rigati/lisci/tagliati/mini/mezzi)
+            const hasVariantA = /\b(rigate|rigati|lisce|lisci|tagliati|mini|mezze|mezzi|grossi|quadrati)\b/i.test(a.nome);
+            const hasVariantB = /\b(rigate|rigati|lisce|lisci|tagliati|mini|mezze|mezzi|grossi|quadrati)\b/i.test(b.nome);
+            if (famA === famB && hasVariantA && hasVariantB) {
+                score += 15;
+            }
+
+            // 5. Affinità visiva per tipologia (Pasta lunga / Pasta corta / Pastina)
+            if (score > 0 && a.tipo === b.tipo) {
+                score += 10;
+            }
+
+            return score;
+        }
+
+        function pickTrainingDistractors(target, pool, count, options = {}) {
+            const {
+                priorityProbability = 0.72,
+                maxCousins = 2,
+                requireDifferentPeso = false,
+                excludeSameCode = false
+            } = options;
+
+            let validPool = pool.filter(p => p.id !== target.id);
+            if (requireDifferentPeso) {
+                validPool = validPool.filter(p => p.peso !== target.peso);
+            }
+            if (excludeSameCode && target.codice) {
+                validPool = validPool.filter(p => p.codice !== target.codice);
+            }
+
+            const selected = [];
+            const usePriority = Math.random() < priorityProbability;
+
+            if (usePriority) {
+                const scoredCousins = validPool
+                    .map(item => ({ item, score: getPastaSimilarityScore(target, item) }))
+                    .filter(entry => entry.score >= 40)
+                    .sort((x, y) => y.score - x.score);
+
+                if (scoredCousins.length > 0) {
+                    const desiredCousins = Math.min(
+                        count,
+                        scoredCousins.length,
+                        maxCousins > 1 ? (Math.random() < 0.65 ? 2 : 1) : 1
+                    );
+
+                    // Raggruppa per fascia di punteggio per evitare determinismo assoluto pur privilegiando i più affini
+                    const topTier = scoredCousins.filter(e => e.score >= 75).map(e => e.item);
+                    const midTier = scoredCousins.filter(e => e.score < 75).map(e => e.item);
+                    const prioritizedCandidates = [...shuffleArray(topTier), ...shuffleArray(midTier)];
+
+                    for (const cand of prioritizedCandidates) {
+                        if (selected.length >= desiredCousins) break;
+                        if (!selected.some(s => s.id === cand.id)) {
+                            selected.push(cand);
+                        }
+                    }
+                }
+            }
+
+            // Completa i posti restanti con altri formati validi casuali
+            const remainingPool = shuffleArray(validPool.filter(p => !selected.some(s => s.id === p.id)));
+            while (selected.length < count && remainingPool.length > 0) {
+                selected.push(remainingPool.pop());
+            }
+
+            return selected;
+        }
+
+        function getClassiciNamesForCode(codice) {
+            const matching = PASTA_DATABASE
+                .filter(p => p.categoria === 'classici' && p.codice === codice)
+                .map(p => p.nome);
+            const uniqueNames = [...new Set(matching)];
+            if (uniqueNames.length <= 1) return uniqueNames[0] || '';
+            if (uniqueNames.length === 2) return `${uniqueNames[0]} e ${uniqueNames[1]}`;
+            return `${uniqueNames.slice(0, -1).join(', ')} e ${uniqueNames[uniqueNames.length - 1]}`;
         }
 
         // -------------------- NAVIGAZIONE & HOME --------------------
@@ -899,37 +1039,53 @@
 
         function generateSingleQuestion(type) {
             if (type === 'associa_codice') {
-                const withCode = PASTA_DATABASE.filter(p => p.codice && p.codice.trim() !== "");
-                const target = withCode[Math.floor(Math.random() * withCode.length)];
-                const others = shuffleArray(withCode.filter(p => p.nome !== target.nome)).slice(0, 3);
-                const options = shuffleArray([target, ...others]);
+                // Solo formati classici con codice valido
+                const classiciWithCode = PASTA_DATABASE.filter(
+                    p => p.categoria === 'classici' && p.codice && p.codice.trim() !== ""
+                );
+                const target = classiciWithCode[Math.floor(Math.random() * classiciWithCode.length)];
+
+                // Evita di mettere due pulsanti con lo stesso codice del target così ogni pulsante mostra un solo formato e solo uno dei 4 pulsanti ha il codice target
+                const distractors = pickTrainingDistractors(target, classiciWithCode, 3, {
+                    priorityProbability: 0.72,
+                    maxCousins: 2,
+                    excludeSameCode: true
+                });
+
+                const options = shuffleArray([target, ...distractors]);
                 return { type, target, options };
             }
 
             if (type === 'ricorda_peso') {
                 const target = PASTA_DATABASE[Math.floor(Math.random() * PASTA_DATABASE.length)];
-                const options = [
-                    { label: "400 g (Senza Glutine)", value: 400 },
+                // Preferisce cugini/simili con grammatura diversa dal target (es. 1000 g vs 500 g vs 400 g)
+                const similarDifferentWeight = pickTrainingDistractors(target, PASTA_DATABASE, 2, {
+                    priorityProbability: 0.75,
+                    maxCousins: 2,
+                    requireDifferentPeso: true
+                });
+
+                const optionItems = [target, ...similarDifferentWeight];
+                const allWeights = [
+                    { label: "400 g", value: 400 },
                     { label: "500 g (Mezzo chilo)", value: 500 },
-                    { label: "1 kg (1000 g)", value: 1000 },
+                    { label: "1000 g (1 kg)", value: 1000 },
                     { label: "250 g", value: 250 }
                 ];
+
+                // Mantiene sempre le opzioni di peso principali assicurando che i pesi dei formati cugini selezionati siano inclusi
+                const prioritizedWeights = new Set([target.peso, ...optionItems.map(i => i.peso)]);
+                const options = allWeights.filter(w => prioritizedWeights.has(w.value) || allWeights.length <= 4);
+
                 return { type, target, options };
             }
 
             // indovina_nome / trova_forma
             const target = PASTA_DATABASE[Math.floor(Math.random() * PASTA_DATABASE.length)];
-            let pool = PASTA_DATABASE.filter(p => p.id !== target.id);
-            let distractors = [];
-            if (target.id === 'spaghetti') {
-                const twin = PASTA_DATABASE.find(p => p.id === 'spaghetti_imu');
-                if (twin) distractors.push(twin);
-            } else if (target.id === 'spaghetti_imu') {
-                const twin = PASTA_DATABASE.find(p => p.id === 'spaghetti');
-                if (twin) distractors.push(twin);
-            }
-            const remaining = shuffleArray(pool.filter(p => !distractors.some(d => d.id === p.id))).slice(0, 3 - distractors.length);
-            distractors = [...distractors, ...remaining];
+            const distractors = pickTrainingDistractors(target, PASTA_DATABASE, 3, {
+                priorityProbability: 0.72,
+                maxCousins: 2
+            });
             const options = shuffleArray([target, ...distractors]);
             return { type, target, options };
         }
@@ -956,7 +1112,7 @@
                     <div class="max-w-xs mx-auto my-3">
                         ${renderPastaImageHTML(q.target, true)}
                     </div>
-                    <p class="text-xs text-slate-500">Fai attenzione all'eventuale tag <strong class="text-sky-700">PLASTICA</strong> o <strong class="text-amber-800">CARTA</strong> in alto a sinistra!</p>
+                    <p class="text-xs text-slate-500">Fai attenzione all'eventuale tag <strong class="text-sky-700">PLASTICA</strong> o <strong class="text-amber-800">CARTONCINO</strong> in alto a sinistra!</p>
                 `;
 
                 optionsHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5">
@@ -1016,7 +1172,7 @@
 
             else if (q.type === 'associa_codice') {
                 promptHTML = `
-                    <p class="text-sm font-semibold text-indigo-700 uppercase tracking-wide mb-2">A quale formato corrisponde questo codice?</p>
+                    <p class="text-sm font-semibold text-indigo-700 uppercase tracking-wide mb-2">A quale formato classico corrisponde questo codice?</p>
                     <div class="w-36 h-36 mx-auto rounded-3xl bg-gradient-to-br from-indigo-600 to-blue-700 text-white flex flex-col items-center justify-center shadow-lg my-3 border-4 border-indigo-200">
                         <span class="text-xs uppercase tracking-widest opacity-80">Codice</span>
                         <span class="font-display text-3xl sm:text-4xl font-bold mt-1">${q.target.codice}</span>
@@ -1025,7 +1181,7 @@
 
                 optionsHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5">
                     ${q.options.map((opt, idx) => {
-                        const isCorrect = opt.nome === q.target.nome;
+                        const isCorrect = opt.codice === q.target.codice;
                         let btnClass = "bg-white hover:bg-indigo-50 border-slate-200 text-slate-800";
                         if (quizState.answered) {
                             if (isCorrect) btnClass = "bg-emerald-500 border-emerald-700 text-white font-bold";
@@ -1075,9 +1231,20 @@
             let feedbackBanner = '';
             if (quizState.answered) {
                 const isRight = checkQuestionCorrect(q, quizState.selectedOptionIndex);
-                const correctText = q.type === 'ricorda_peso'
-                    ? formatPeso(q.target.peso)
-                    : `${q.target.nome} ${q.target.codice ? '(' + q.target.codice + ')' : ''}`;
+                let correctText = '';
+                let sharedCodeNote = '';
+
+                if (q.type === 'ricorda_peso') {
+                    correctText = formatPeso(q.target.peso);
+                } else if (q.type === 'associa_codice') {
+                    const allClassiciWithSameCode = getClassiciNamesForCode(q.target.codice);
+                    correctText = `${allClassiciWithSameCode} (${q.target.codice})`;
+                    if (allClassiciWithSameCode.includes(' e ')) {
+                        sharedCodeNote = `Il codice <strong>${q.target.codice}</strong> corrisponde a: <strong>${allClassiciWithSameCode}</strong>.`;
+                    }
+                } else {
+                    correctText = `${q.target.nome} ${q.target.codice ? '(' + q.target.codice + ')' : ''}`;
+                }
 
                 feedbackBanner = `
                     <div class="mt-5 p-4 rounded-2xl border-2 animate-pop flex flex-col sm:flex-row items-center justify-between gap-4 ${isRight ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-rose-50 border-rose-300 text-rose-900'}">
@@ -1086,6 +1253,7 @@
                             <div>
                                 <p class="font-bold text-base">${isRight ? 'Risposta Esatta! Ottimo lavoro!' : 'Risposta Sbagliata!'}</p>
                                 ${!isRight ? `<p class="text-sm mt-0.5">La risposta corretta era: <strong>${correctText}</strong></p>` : ''}
+                                ${isRight && sharedCodeNote ? `<p class="text-sm mt-0.5">${sharedCodeNote}</p>` : ''}
                             </div>
                         </div>
                         <button onclick="nextQuizQuestion()" class="btn-game px-6 py-3 rounded-xl bg-slate-900 text-white font-bold text-sm shrink-0 w-full sm:w-auto">
@@ -1122,7 +1290,7 @@
             const chosen = q.options[idx];
             if (!chosen) return false;
             if (q.type === 'ricorda_peso') return chosen.value === q.target.peso;
-            if (q.type === 'associa_codice') return chosen.nome === q.target.nome;
+            if (q.type === 'associa_codice') return chosen.codice === q.target.codice;
             return chosen.id === q.target.id;
         }
 
@@ -1269,16 +1437,11 @@
             });
 
             orderLines.forEach(line => {
-                let distractors = [];
-                if (line.item.id === 'spaghetti') {
-                    const twin = PASTA_DATABASE.find(p => p.id === 'spaghetti_imu');
-                    if (twin) distractors.push(twin);
-                } else if (line.item.id === 'spaghetti_imu') {
-                    const twin = PASTA_DATABASE.find(p => p.id === 'spaghetti');
-                    if (twin) distractors.push(twin);
-                }
-                const others = shuffleArray(PASTA_DATABASE.filter(p => p.id !== line.item.id && !distractors.some(d => d.id === p.id))).slice(0, 5 - distractors.length);
-                line.candidateImages = shuffleArray([line.item, ...distractors, ...others]);
+                const distractors = pickTrainingDistractors(line.item, PASTA_DATABASE, 5, {
+                    priorityProbability: 0.72,
+                    maxCousins: 2
+                });
+                line.candidateImages = shuffleArray([line.item, ...distractors]);
             });
 
             const clienteNome = generateRandomCliente();
