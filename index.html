@@ -419,18 +419,24 @@
             </div>
 
             <div class="flex flex-col gap-2">
+              <div class="grid grid-cols-2 gap-2">
                 <button type="button" onclick="triggerBvNativeFileInput()" class="btn-game w-full py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm flex items-center justify-center gap-2">
-                    <span>📷</span> Apri Fotocamera / Galleria
+                  <span>📷</span> Fotocamera
                 </button>
-                <button type="button" onclick="closeBvFrameGuideModal()" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs">
-                    Annulla
+                <button type="button" onclick="triggerBvGalleryFileInput()" class="btn-game w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2">
+                  <span>🖼️</span> Galleria
                 </button>
-            </div>
-        </div>
+              </div>
+              <button type="button" onclick="closeBvFrameGuideModal()" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs">
+                Annulla
+              </button>
+              </div>
+          </div>
     </div>
 
     <input id="bv-photo-file-input" type="file" accept="image/*" capture="environment" onchange="handleBvPhotoUpload(this)" class="hidden">
-
+    <input id="bv-photo-gallery-input" type="file" accept="image/*" onchange="handleBvPhotoUpload(this)" class="hidden">
+    
     <!-- =====================================================================
          LOGICA APPLICATIVA, AUDIO SYNTH, QUIZ, SIMULATORE BOLLA E BOLLA GUIDATA
          ===================================================================== -->
@@ -1806,7 +1812,15 @@
             const input = document.getElementById('bv-photo-file-input');
             if (input) input.click();
         }
-
+        
+        function triggerBvGalleryFileInput() {
+          closeBvFrameGuideModal();
+          const input = document.getElementById('bv-photo-gallery-input');
+          if (input) {
+          input.value = '';
+          input.click();
+        }
+}
         let tesseractLoadPromise = null;
 
         function ensureTesseractLoaded() {
@@ -1909,7 +1923,7 @@
                 .replace(/[^0-9]/g, '');
         }
 
-        function cleanBarillaDestinatarioCandidate(rawCandidate) {
+        function cleanDestinatarioCandidate(rawCandidate) {
             if (!rawCandidate) return '';
             let s = String(rawCandidate)
                 .replace(/[‘’“”`´]/g, "'")
@@ -1980,7 +1994,7 @@
                     .sort((a, b) => a.bbox.x0 - b.bbox.x0)
                     .map(w => w.text)
                     .join(' ');
-                const cleaned = cleanBarillaDestinatarioCandidate(lineText);
+                const cleaned = cleanDestinatarioCandidate(lineText);
                 if (isValidPersonName(cleaned)) {
                     return cleaned;
                 }
@@ -2095,7 +2109,7 @@
                         if (/\b(FORMATO|DENOMINAZIONE)\b/i.test(candidateLine)) break;
                         if (/\bT\s*E\s*[A-ZÀÈÉÌÒÙ0-9]\s*[MN]\b/i.test(candidateLine)) continue;
 
-                        const cleaned = cleanBarillaDestinatarioCandidate(candidateLine);
+                        const cleaned = cleanDestinatarioCandidate(candidateLine);
                         if (isValidPersonName(cleaned)) {
                             extractedCliente = cleaned;
                             clienteUncertain = false;
@@ -2109,7 +2123,7 @@
                 const receiptIdx = lines.findIndex(l => /\b(PER\s+RICEVUTA|DATA\s+E\s+FIRMA)\b/i.test(l));
                 if (receiptIdx >= 0) {
                     for (let offset = 1; offset <= 3 && (receiptIdx + offset) < lines.length; offset++) {
-                        const cleaned = cleanBarillaDestinatarioCandidate(lines[receiptIdx + offset]);
+                        const cleaned = cleanDestinatarioCandidate(lines[receiptIdx + offset]);
                         if (isValidPersonName(cleaned)) {
                             extractedCliente = cleaned;
                             clienteUncertain = true;
@@ -3027,10 +3041,10 @@
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
                             <h3 class="font-bold text-slate-800 text-sm sm:text-base flex items-center gap-1.5">
-                                <span>📸</span> Importa Bolla da Foto (OCR Locale)
+                                <span>📸</span> Importa Bolla da Foto
                             </h3>
                             <p class="text-xs text-slate-500">
-                                Scatta una foto alla bolla Barilla dentro la cornice A4 o caricala dalla galleria per precompilare i campi.
+                                Scatta una foto alla bolla o caricala dalla galleria per precompilare i campi.
                             </p>
                         </div>
 
@@ -3146,13 +3160,13 @@
                         <div class="flex items-center justify-between gap-3">
                             <div>
                                 <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-900 text-[11px] font-extrabold uppercase tracking-wider mb-1">
-                                    Supporto Operativo al Prelievo • Job Coach
+                                    Supporto Operativo al Prelievo
                                 </span>
                                 <h2 class="font-display text-2xl sm:text-3xl font-bold text-white flex items-center gap-2">
                                     <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-amber-100 text-emerald-900 border border-amber-300">🧭</span> Bolla Guidata — Carica Bolla
                                 </h2>
                                 <p class="text-xs sm:text-sm text-emerald-50 mt-1">
-                                    Configura gli aiuti per il tirocinante, importa la bolla da foto o inserisci cliente, team e formati, poi avvia il prelievo guidato.
+                                    Configura gli aiuti, importa la bolla da foto o inserisci manualmente cliente, team e formati, poi avvia il prelievo guidato.
                                 </p>
                             </div>
                             <div class="bg-white/10 border border-white/20 rounded-2xl px-4 py-2.5 text-center shrink-0">
@@ -3166,7 +3180,7 @@
 
                     <div class="bg-white rounded-2xl p-3.5 sm:p-4 border-2 border-emerald-200 shadow-xs space-y-2.5">
                         <h3 class="font-bold text-slate-800 text-sm flex items-center gap-1.5">
-                            <span>🎛️</span> Personalizzazione Aiuti per il Tirocinante
+                            <span>🎛️</span> Personalizzazione Aiuti
                         </h3>
                         <div id="bv-aids-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             ${renderBvAidsPanelRowsHTML()}
@@ -3177,7 +3191,7 @@
                         <div>
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                                 <label for="bv-cliente-input" class="block text-sm font-extrabold text-slate-800">
-                                    1. Destinatario (Nome e Cognome cliente)
+                                    1. Destinatario (cognome e nome cliente)
                                 </label>
                                 ${clienteWarn ? `
                                     <span class="px-2 py-0.5 rounded-md bg-amber-200 text-amber-950 border border-amber-400 text-[11px] font-extrabold">
@@ -3189,7 +3203,7 @@
                                    type="text"
                                    value="${escapeHTML(bvState.cliente)}"
                                    oninput="setBvCliente(this.value)"
-                                   placeholder="Es. GIUSEPPE ROSSI"
+                                   placeholder="Es. ROSSI GIUSEPPE"
                                    class="w-full px-4 py-3 rounded-2xl border-2 ${clienteWarn ? 'border-amber-500 ring-2 ring-amber-300/60 bg-amber-50' : 'border-slate-300 bg-amber-50/40'} focus:border-amber-500 focus:outline-none text-base font-bold uppercase text-slate-900">
                         </div>
 
