@@ -3388,17 +3388,16 @@
                                     ${escapeHTML(bvState.cliente)}
                                 </p>
                             </div>
-                            <div class="flex items-center gap-2">
-                                <button type="button" onclick="editCurrentBvBolla()" title="Torna alla configurazione della bolla" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold border border-white/25 transition">
-                                    ⚙️ Modifica
-                                </button>
+                            <div class="flex items-center gap-2 shrink-0">
                                 <div class="bg-amber-400 text-slate-900 px-4 py-2 rounded-2xl text-center shrink-0 shadow-xs">
                                     <span class="text-[10px] uppercase font-extrabold block leading-none">Team</span>
                                     <span class="font-display text-2xl sm:text-3xl font-black leading-tight">${escapeHTML(bvState.team)}</span>
                                 </div>
+                                <button type="button" onclick="editCurrentBvBolla()" title="Torna alla configurazione della bolla" class="shrink-0 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold border border-white/25 transition">
+                                    ⚙️ Modifica
+                                </button>
                             </div>
                         </div>
-
                         <div class="pt-3 flex items-center justify-between gap-2 text-xs sm:text-sm font-bold">
                             <span class="px-3 py-1 rounded-xl bg-white/15 text-amber-200">
                                 Riga ${idx + 1} di ${totalRows}
