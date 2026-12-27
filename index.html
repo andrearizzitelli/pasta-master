@@ -433,7 +433,23 @@
               </div>
           </div>
     </div>
-
+    
+    <div id="bv-confirm-edit-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-5 border-4 border-slate-800 shadow-xl space-y-4 text-center">
+            <p class="font-display text-lg font-extrabold text-slate-900">
+                Vuoi tornare alla configurazione della bolla?
+            </p>
+            <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="closeBvConfirmEditModal()" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">
+                    Annulla
+                </button>
+                <button type="button" onclick="confirmBvEditNow()" class="py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-sm">
+                    Conferma
+                </button>
+            </div>
+        </div>
+    </div>
+    
     <input id="bv-photo-file-input" type="file" accept="image/*" capture="environment" onchange="handleBvPhotoUpload(this)" class="hidden">
     <input id="bv-photo-gallery-input" type="file" accept="image/*" onchange="handleBvPhotoUpload(this)" class="hidden">
     
@@ -3343,9 +3359,18 @@
         }
         
         function confirmEditCurrentBvBolla() {
-          if (confirm('Vuoi tornare alla configurazione della bolla?')) {
+            const modal = document.getElementById('bv-confirm-edit-modal');
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeBvConfirmEditModal() {
+            const modal = document.getElementById('bv-confirm-edit-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function confirmBvEditNow() {
+            closeBvConfirmEditModal();
             editCurrentBvBolla();
-          }
         }
 
         function renderBollaGuidataPicking(triggerAutoSpeech = true) {
