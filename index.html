@@ -774,6 +774,7 @@
 
         function goHome() {
             stopSpeech();
+            releaseBvWakeLock();
             playSound('click');
             document.getElementById('btn-home-nav').classList.add('hidden');
             const container = document.getElementById('app-container');
@@ -1775,6 +1776,39 @@
         // -------------------- MODALITÀ: BOLLA GUIDATA (OPERATIVA + OCR) --------------------
         const BV_TEAMS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'S'];
         const BV_STORAGE_KEY = 'pasta_master_bolla_guidata_v1';
+
+        let bvWakeLock = null;
+
+        async function requestBvWakeLock() {
+            if (!('wakeLock' in navigator)) return;
+            try {
+                if (!bvWakeLock) {
+                    bvWakeLock = await navigator.wakeLock.request('screen');
+                    bvWakeLock.addEventListener('release', () => {
+                        bvWakeLock = null;
+                    });
+                }
+            } catch (err) {
+                // Rifiutato da risparmio energetico, browser o tab non visibile: non blocca l'app
+            }
+        }
+
+        async function releaseBvWakeLock() {
+            if (!bvWakeLock) return;
+            try {
+                await bvWakeLock.release();
+            } catch (err) {
+                // Già rilasciato
+            } finally {
+                bvWakeLock = null;
+            }
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible' && bvState && bvState.step === 'picking') {
+                requestBvWakeLock();
+            }
+        });
 
         function buildBollaGuidataCatalog() {
             return PASTA_DATABASE.map(item => ({
@@ -3328,6 +3362,7 @@
             bvState.currentIndex = 0;
             bvState.revealedForCurrentRow = { image: false, packaging: false, pastaType: false };
             saveBvStateToStorage();
+            requestBvWakeLock();
             renderBollaGuidataPicking();
         }
 
@@ -3352,6 +3387,7 @@
 
         function editCurrentBvBolla() {
             stopSpeech();
+            releaseBvWakeLock();
             playSound('click');
             bvState.step = 'setup';
             saveBvStateToStorage();
@@ -3374,6 +3410,7 @@
         }
 
         function renderBollaGuidataPicking(triggerAutoSpeech = true) {
+            requestBvWakeLock();
             const container = document.getElementById('app-container');
             const totalRows = bvState.items.length;
             const idx = bvState.currentIndex;
@@ -3545,6 +3582,7 @@
                 saveBvStateToStorage();
                 renderBollaGuidataPicking(true);
             } else {
+                releaseBvWakeLock();
                 bvState.step = 'summary';
                 saveBvStateToStorage();
                 renderBollaGuidataSummary();
@@ -3663,6 +3701,7 @@
 
         function startNewBvBolla() {
             stopSpeech();
+            releaseBvWakeLock();
             playSound('click');
             clearBvStorageAndReset();
             renderBollaGuidataSetup();
@@ -3670,6 +3709,7 @@
 
         function closeAndExitBvBolla() {
             stopSpeech();
+            releaseBvWakeLock();
             playSound('click');
             clearBvStorageAndReset();
             goHome();
