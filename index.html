@@ -794,7 +794,7 @@
             container.innerHTML = `
                 <div class="animate-pop space-y-6">
                     <div class="bg-gradient-to-r from-amber-600 to-orange-500 rounded-3xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
-                        <div class="relative z-10 max-w-2xl pr-10 sm:pr-0">
+                        <div class="relative z-10 max-w-2xl">
                             <span class="inline-block px-3 py-1 bg-white/20 backdrop-blur-xs rounded-full text-xs font-bold uppercase tracking-wider mb-2">
                                 Training formati &amp; Preparazione Ordini
                             </span>
@@ -803,8 +803,8 @@
                                 Scegli una modalità di allenamento per imparare a riconoscere tutti i formati di pasta, i loro codici, i pesi e preparare gli scatoloni dei clienti senza errori.
                             </p>
                         </div>
-                        <div class="flex pointer-events-none select-none absolute -right-3 -bottom-4 sm:right-8 sm:top-1/2 sm:bottom-auto sm:-translate-y-1/2 text-7xl sm:text-8xl opacity-15 sm:opacity-25" aria-hidden="true">
-                            🍝
+                        <div class="flex pointer-events-none select-none absolute right-2 bottom-2 sm:right-5 sm:bottom-3 text-7xl sm:text-8xl opacity-20" aria-hidden="true">
+        🍝
                         </div>
                     </div>
 
@@ -823,61 +823,82 @@
                             <span>🎮</span> Modalità di Allenamento
                         </h3>
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                            <button onclick="startQuiz('indovina_nome')" class="btn-game bg-white hover:bg-amber-50/70 border-2 border-amber-200 rounded-2xl p-5 text-left flex flex-col justify-between group">
-                                <div>
-                                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition-transform">🏷️</div>
-                                    <h4 class="font-display text-lg font-bold text-slate-800">1. Indovina il nome</h4>
-                                    <p class="text-xs text-slate-500 mt-1">Osserva l'immagine della pasta e scegli il nome giusto tra 4 proposte.</p>
+                            <button onclick="startQuiz('indovina_nome')" class="btn-game bg-white hover:bg-amber-50/70 border-2 border-amber-200 rounded-2xl p-4 sm:p-5 text-left flex items-center gap-4 group">
+                                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-3xl shrink-0 group-hover:scale-105 transition-transform overflow-hidden">
+                                    🏷️
                                 </div>
-                                <span class="mt-4 text-xs font-bold text-amber-600 flex items-center gap-1">Inizia ora →</span>
-                            </button>
-
-                            <button onclick="startQuiz('trova_forma')" class="btn-game bg-white hover:bg-amber-50/70 border-2 border-amber-200 rounded-2xl p-5 text-left flex flex-col justify-between group">
-                                <div>
-                                    <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition-transform">🖼️</div>
-                                    <h4 class="font-display text-lg font-bold text-slate-800">2. Trova la forma</h4>
-                                    <p class="text-xs text-slate-500 mt-1">Leggi il nome e il codice numerico e clicca sull'immagine corrispondente tra 4 opzioni.</p>
-                                </div>
-                                <span class="mt-4 text-xs font-bold text-sky-600 flex items-center gap-1">Inizia ora →</span>
-                            </button>
-
-                            <button onclick="startQuiz('associa_codice')" class="btn-game bg-white hover:bg-amber-50/70 border-2 border-amber-200 rounded-2xl p-5 text-left flex flex-col justify-between group">
-                                <div>
-                                    <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition-transform">🔢</div>
-                                    <h4 class="font-display text-lg font-bold text-slate-800">3. Associa il codice</h4>
-                                    <p class="text-xs text-slate-500 mt-1">Ti mostriamo il codice numero e devi individuare il nome corretto della pasta.</p>
-                                </div>
-                                <span class="mt-4 text-xs font-bold text-indigo-600 flex items-center gap-1">Inizia ora →</span>
-                            </button>
-
-                            <button onclick="startQuiz('ricorda_peso')" class="btn-game bg-white hover:bg-amber-50/70 border-2 border-amber-200 rounded-2xl p-5 text-left flex flex-col justify-between group">
-                                <div>
-                                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition-transform">⚖️</div>
-                                    <h4 class="font-display text-lg font-bold text-slate-800">4. Ricorda il peso</h4>
-                                    <p class="text-xs text-slate-500 mt-1">Individua se il formato proposto è da 1 kg, 500 g oppure 400 g.</p>
-                                </div>
-                                <span class="mt-4 text-xs font-bold text-emerald-600 flex items-center gap-1">Inizia ora →</span>
-                            </button>
-
-                            <button onclick="startQuiz('mista')" class="btn-game bg-white hover:bg-amber-50/70 border-2 border-purple-200 rounded-2xl p-5 text-left flex flex-col justify-between group">
-                                <div>
-                                    <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition-transform">🎲</div>
-                                    <h4 class="font-display text-lg font-bold text-slate-800">5. Modalità mista</h4>
-                                    <p class="text-xs text-slate-500 mt-1">Domande a sorpresa che mescolano nomi, immagini, codici e pesi.</p>
-                                </div>
-                                <span class="mt-4 text-xs font-bold text-purple-600 flex items-center gap-1">Sfida completa →</span>
-                            </button>
-
-                            <button onclick="startBollaSimulation()" class="btn-game bg-gradient-to-br from-slate-800 to-slate-900 text-white border-2 border-amber-400 rounded-2xl p-5 text-left flex flex-col justify-between group shadow-md">
-                                <div>
-                                    <div class="flex items-center justify-between mb-3">
-                                        <div class="w-12 h-12 rounded-2xl bg-amber-400 text-slate-900 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">📦</div>
-                                        <span class="px-2.5 py-1 bg-amber-400/20 text-amber-300 border border-amber-400/40 rounded-lg text-[11px] font-bold uppercase">Simulazione lavoro</span>
+                                <div class="flex-1 min-w-0 flex flex-col justify-between">
+                                    <div>
+                                        <h4 class="font-display text-lg font-bold text-slate-800 leading-snug">1. Indovina il nome</h4>
+                                        <p class="text-xs text-slate-500 mt-1">Osserva l'immagine della pasta e scegli il nome giusto tra 4 proposte.</p>
                                     </div>
-                                    <h4 class="font-display text-lg font-bold text-amber-300">6. Completa la bolla</h4>
-                                    <p class="text-xs text-slate-300 mt-1">Mettiti alla prova col simulatore di quota pasta: scegli le confezioni e calcola quanti pacchi inserire negli scatoloni!</p>
+                                    <span class="mt-3 text-xs font-bold text-amber-600 flex items-center gap-1">Inizia ora →</span>
                                 </div>
-                                <span class="mt-4 text-xs font-bold text-amber-300 flex items-center gap-1">Prepara scatolone →</span>
+                            </button>
+
+                            <button onclick="startQuiz('trova_forma')" class="btn-game bg-white hover:bg-amber-50/70 border-2 border-amber-200 rounded-2xl p-4 sm:p-5 text-left flex items-center gap-4 group">
+                                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-3xl shrink-0 group-hover:scale-105 transition-transform overflow-hidden">
+                                    🖼️
+                                </div>
+                                <div class="flex-1 min-w-0 flex flex-col justify-between">
+                                    <div>
+                                        <h4 class="font-display text-lg font-bold text-slate-800 leading-snug">2. Trova la forma</h4>
+                                        <p class="text-xs text-slate-500 mt-1">Leggi il nome e il codice numerico e clicca sull'immagine corrispondente tra 4 opzioni.</p>
+                                    </div>
+                                    <span class="mt-3 text-xs font-bold text-sky-600 flex items-center gap-1">Inizia ora →</span>
+                                </div>
+                            </button>
+
+                            <button onclick="startQuiz('associa_codice')" class="btn-game bg-white hover:bg-amber-50/70 border-2 border-amber-200 rounded-2xl p-4 sm:p-5 text-left flex items-center gap-4 group">
+                                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-3xl shrink-0 group-hover:scale-105 transition-transform overflow-hidden">
+                                    🔢
+                                </div>
+                                <div class="flex-1 min-w-0 flex flex-col justify-between">
+                                    <div>
+                                        <h4 class="font-display text-lg font-bold text-slate-800 leading-snug">3. Associa il codice</h4>
+                                        <p class="text-xs text-slate-500 mt-1">Ti mostriamo il codice numero e devi individuare il nome corretto della pasta.</p>
+                                    </div>
+                                    <span class="mt-3 text-xs font-bold text-indigo-600 flex items-center gap-1">Inizia ora →</span>
+                                </div>
+                            </button>
+
+                            <button onclick="startQuiz('ricorda_peso')" class="btn-game bg-white hover:bg-amber-50/70 border-2 border-amber-200 rounded-2xl p-4 sm:p-5 text-left flex items-center gap-4 group">
+                                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-3xl shrink-0 group-hover:scale-105 transition-transform overflow-hidden">
+                                    ⚖️
+                                </div>
+                                <div class="flex-1 min-w-0 flex flex-col justify-between">
+                                    <div>
+                                        <h4 class="font-display text-lg font-bold text-slate-800 leading-snug">4. Ricorda il peso</h4>
+                                        <p class="text-xs text-slate-500 mt-1">Individua se il formato proposto è da 1 kg, 500 g oppure 400 g.</p>
+                                    </div>
+                                    <span class="mt-3 text-xs font-bold text-emerald-600 flex items-center gap-1">Inizia ora →</span>
+                                </div>
+                            </button>
+
+                            <button onclick="startQuiz('mista')" class="btn-game bg-white hover:bg-amber-50/70 border-2 border-purple-200 rounded-2xl p-4 sm:p-5 text-left flex items-center gap-4 group">
+                                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center text-3xl shrink-0 group-hover:scale-105 transition-transform overflow-hidden">
+                                    🎲
+                                </div>
+                                <div class="flex-1 min-w-0 flex flex-col justify-between">
+                                    <div>
+                                        <h4 class="font-display text-lg font-bold text-slate-800 leading-snug">5. Modalità mista</h4>
+                                        <p class="text-xs text-slate-500 mt-1">Domande a sorpresa che mescolano nomi, immagini, codici e pesi.</p>
+                                    </div>
+                                    <span class="mt-3 text-xs font-bold text-purple-600 flex items-center gap-1">Sfida completa →</span>
+                                </div>
+                            </button>
+
+                            <button onclick="startBollaSimulation()" class="btn-game bg-gradient-to-br from-slate-800 to-slate-900 text-white border-2 border-amber-400 rounded-2xl p-4 sm:p-5 text-left flex items-center gap-4 group shadow-md">
+                                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-amber-400 text-slate-900 flex items-center justify-center text-3xl shrink-0 group-hover:scale-105 transition-transform overflow-hidden">
+                                    📦
+                                </div>
+                                <div class="flex-1 min-w-0 flex flex-col justify-between">
+                                    <div>
+                                        <h4 class="font-display text-lg font-bold text-amber-300 leading-snug">6. Completa la bolla</h4>
+                                        <p class="text-xs text-slate-300 mt-1">Mettiti alla prova col simulatore di quota pasta: scegli le confezioni e calcola quanti pacchi inserire negli scatoloni!</p>
+                                    </div>
+                                    <span class="mt-3 text-xs font-bold text-amber-300 flex items-center gap-1">Prepara scatolone →</span>
+                                </div>
                             </button>
                         </div>
                     </div>
