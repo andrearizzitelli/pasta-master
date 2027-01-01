@@ -895,7 +895,7 @@
                                 <div class="flex-1 min-w-0 flex flex-col justify-between">
                                     <div>
                                         <h4 class="font-display text-lg font-bold text-amber-300 leading-snug">6. Completa la bolla</h4>
-                                        <p class="text-xs text-slate-300 mt-1">Mettiti alla prova col simulatore di quota pasta: scegli le confezioni e calcola quanti pacchi inserire negli scatoloni!</p>
+                                        <p class="text-xs text-slate-300 mt-1">Mettiti alla prova col simulatore di quota pasta: scegli le confezioni e calcola quanti pacchi inserire negli scatoloni.</p>
                                     </div>
                                     <span class="mt-3 text-xs font-bold text-amber-300 flex items-center gap-1">Prepara scatolone →</span>
                                 </div>
@@ -925,7 +925,7 @@
                                         ` : ''}
                                     </div>
                                     <p class="text-xs sm:text-sm text-emerald-50 mt-1">
-                                        Ti guida passo passo nella preparazione dell'ordine reale con aiuti personalizzabili
+                                        Ti guida passo passo nella preparazione dell'ordine reale con aiuti personalizzabili.
                                     </p>
                                 </div>
                             </div>
@@ -1574,7 +1574,7 @@
                             <div class="mb-6">
                                 <h4 class="font-bold text-slate-800 text-sm mb-3 flex items-center gap-2">
                                     <span class="w-6 h-6 rounded-full bg-slate-800 text-white text-xs flex items-center justify-center">1</span>
-                                    Individua e clicca la confezione giusta sullo scaffale:
+                                    Individua e clicca la confezione giusta:
                                 </h4>
                                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
                                     ${line.candidateImages.map(cand => {
@@ -1595,7 +1595,7 @@
                             <div class="bg-slate-100 rounded-2xl p-4 sm:p-5 border border-slate-300">
                                 <h4 class="font-bold text-slate-800 text-sm mb-1 flex items-center gap-2">
                                     <span class="w-6 h-6 rounded-full bg-slate-800 text-white text-xs flex items-center justify-center">2</span>
-                                    Quanti pacchi aggiungi nello scatolone per fare <span class="text-amber-700 underline">${line.requestedKg} kg</span>?
+                                    Quanti pacchi aggiungi nello scatolone per fare <span class="font-display text-xl sm:text-2xl font-extrabold text-amber-700 underline decoration-2 underline-offset-2">${line.requestedKg} kg</span>?
                                 </h4>
                                 <p class="text-xs text-slate-500 mb-4 ml-8">
                                     Ricorda il peso del formato selezionato (1 kg, 500 g oppure 400 g per il senza glutine arrotondando in eccesso).
@@ -3250,7 +3250,7 @@
                                     <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-amber-100 text-emerald-900 border border-amber-300">🧭</span> Bolla Guidata — Carica Bolla
                                 </h2>
                                 <p class="text-xs sm:text-sm text-emerald-50 mt-1">
-                                    Configura gli aiuti, importa la bolla da foto o inserisci manualmente cliente, team e formati, poi avvia il prelievo guidato.
+                                    Fai una foto per importare la bolla o inserisci manualmente cliente, team e formati, configura gli aiuti, poi avvia il prelievo guidato.
                                 </p>
                             </div>
                             <div class="bg-white/10 border border-white/20 rounded-2xl px-4 py-2.5 text-center shrink-0">
@@ -3261,15 +3261,6 @@
                     </div>
 
                     ${renderBvOcrSectionHTML()}
-
-                    <div class="bg-white rounded-2xl p-3.5 sm:p-4 border-2 border-emerald-200 shadow-xs space-y-2.5">
-                        <h3 class="font-bold text-slate-800 text-sm flex items-center gap-1.5">
-                            <span>🎛️</span> Personalizzazione Aiuti
-                        </h3>
-                        <div id="bv-aids-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                            ${renderBvAidsPanelRowsHTML()}
-                        </div>
-                    </div>
 
                     <div class="bg-white rounded-3xl p-5 border-2 border-amber-200 shadow-xs space-y-4">
                         <div>
@@ -3287,7 +3278,7 @@
                                    type="text"
                                    value="${escapeHTML(bvState.cliente)}"
                                    oninput="setBvCliente(this.value)"
-                                   placeholder="Es. ROSSI GIUSEPPE"
+                                   placeholder="Es. ROSSI MARIO"
                                    class="w-full px-4 py-3 rounded-2xl border-2 ${clienteWarn ? 'border-amber-500 ring-2 ring-amber-300/60 bg-amber-50' : 'border-slate-300 bg-amber-50/40'} focus:border-amber-500 focus:outline-none text-base font-bold uppercase text-slate-900">
                         </div>
 
@@ -3361,6 +3352,15 @@
 
                         <div id="bv-order-summary">
                             ${renderBvOrderSummaryHTML()}
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-3.5 sm:p-4 border-2 border-emerald-200 shadow-xs space-y-2.5">
+                            <h3 class="font-bold text-slate-800 text-sm flex items-center gap-1.5">
+                                <span>🎛️</span> Personalizzazione Aiuti
+                            </h3>
+                            <div id="bv-aids-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                ${renderBvAidsPanelRowsHTML()}
+                            </div>
                         </div>
 
                         <button type="button"
