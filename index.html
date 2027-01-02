@@ -484,6 +484,77 @@
             }
         }
         applyTheme();
+        
+        // =====================================================================
+        // LOG ANONIMO ALLENAMENTI A CASA (GOOGLE APPS SCRIPT + CODA OFFLINE)
+        // =====================================================================
+        const TRACK_ENDPOINT = "https://script.google.com/macros/s/AKfycbzNtZxCXykTkn1BC2sh82OvQA4uA5jmJg8kGBZWr-yg61gqjH_t6MhHP1mOnrCZu2ay/exec";
+        const TRACK_QUEUE_KEY = "pasta_master_track_queue_v1";
+        const APP_VERSION = "v4";
+
+        function getTrackQueue() {
+            try {
+                return JSON.parse(localStorage.getItem(TRACK_QUEUE_KEY) || "[]");
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveTrackQueue(queue) {
+            try {
+                localStorage.setItem(TRACK_QUEUE_KEY, JSON.stringify(queue.slice(-50)));
+            } catch (e) {}
+        }
+
+        function sendTrackPayload(payload) {
+            return fetch(TRACK_ENDPOINT, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify(payload)
+            });
+        }
+
+        function trackEvent(evento, modalita = "", esito = "", errori = "") {
+            if (!TRACK_ENDPOINT) return;
+
+            const payload = {
+                evento: String(evento),
+                modalita: String(modalita),
+                esito: String(esito),
+                errori: String(errori),
+                versione: APP_VERSION
+            };
+
+            if (!navigator.onLine) {
+                const q = getTrackQueue();
+                q.push(payload);
+                saveTrackQueue(q);
+                return;
+            } 
+
+            sendTrackPayload(payload).catch(() => {
+                const q = getTrackQueue();
+                q.push(payload);
+                saveTrackQueue(q);
+            });
+        }
+
+        function flushTrackQueue() {
+            if (!navigator.onLine) return;
+            const queue = getTrackQueue();
+            if (queue.length === 0) return;
+
+            const remaining = [];
+            const promises = queue.map(item =>
+                sendTrackPayload(item).catch(() => remaining.push(item))
+            );
+
+            Promise.all(promises).then(() => saveTrackQueue(remaining));
+        }
+
+        window.addEventListener("online", flushTrackQueue);
+        window.addEventListener("DOMContentLoaded", flushTrackQueue);
 
         let sfxEnabled = true;
         let musicEnabled = false;
@@ -1376,6 +1447,11 @@
             const pct = Math.round((correct / total) * 100);
             const points = correct * 10;
 
+            const errorKeys = Array.isArray(quizState.errors)
+                ? [...new Set(quizState.errors)].join(';')
+                : '';
+            trackEvent('quiz_completato', quizState.mode || '', `${correct}/${total} (${pct}%)`, errorKeys);
+
             let phraseList = APP_CONFIG.frasiQuiz.scarso;
             let medal = "💪";
             if (pct === 100) { phraseList = APP_CONFIG.frasiQuiz.perfetto; medal = "🏆"; }
@@ -1700,13 +1776,22 @@
 
             let correctLines = 0;
             const totalLines = bollaState.lines.length;
+            const errorKeys = [];
 
             const detailsHTML = bollaState.lines.map((line, idx) => {
                 const chosenItem = PASTA_DATABASE.find(p => p.id === line.selectedPastaId);
                 const isFormaOk = line.selectedPastaId === line.item.id;
                 const isPacksOk = line.addedPacks === line.expectedPacks;
                 const isLinePerfect = isFormaOk && isPacksOk;
-                if (isLinePerfect) correctLines++;
+                if (isLinePerfect) {
+                    correctLines++;
+                } else {
+                    const keyBase = line.item.codice || line.item.id || `riga_${idx + 1}`;
+                    const reasons = [];
+                    if (!isFormaOk) reasons.push('forma');
+                    if (!isPacksOk) reasons.push('pacchi');
+                    errorKeys.push(`${keyBase}:${reasons.join('+')}`);
+                }
 
                 const expectedTotalGrams = line.expectedPacks * line.item.peso;
                 const expectedTotalKgStr = (expectedTotalGrams / 1000).toFixed(expectedTotalGrams % 1000 === 0 ? 0 : 1).replace('.', ',');
@@ -1752,7 +1837,14 @@
                 `;
             }).join('');
 
-            const pct = Math.round((correctLines / totalLines) * 100);
+            const pct = totalLines > 0 ? Math.round((correctLines / totalLines) * 100) : 0;
+            trackEvent(
+                'simulazione_bolla',
+                `${totalLines} righe`,
+                `${correctLines}/${totalLines} (${pct}%)`,
+                [...new Set(errorKeys)].join(';')
+            );
+
             let phraseList = APP_CONFIG.frasiBolla.scarso;
             let icon = "😠";
             if (pct === 100) { phraseList = APP_CONFIG.frasiBolla.perfetto; icon = "🤝"; }
